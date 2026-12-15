@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ワークのタネ</title>
+<meta name="claude:search" content="研修・会議・面談・セルフワークで使えるワークの道具箱の試作。使い方、トピック、形式、理論から探せる。カードを使ったワークショップ手法6種を1画面で試せる。プランニングポーカー、デリゲーション・ポーカー、ムービング・モチベーターズ、数字並べ（ito風）、価値観カード、発想・制約カードを、端末を回しながら遊べる。各手法の背景、使われる場面、効く理由、注意点の説明と架空のプレー例があり、1on1用の共有カードやデリゲーション・ボードも作れる。赤と白のカードテーブル風の画面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#2b2b2b,#ececec);--sub:light-dark(#6b6b6b,#a8a8a8);--red:#cb1d2b;--card:light-dark(#ffffff,#222);--line:light-dark(#e3e0dc,#3a3a3a);--table:light-dark(#f4f1ec,#1d1d1d);--amber:#f2b544}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Meiryo",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 16px;cursor:pointer;font-weight:700}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input[type=text]{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
+header p{margin:0 0 20px;max-width:60ch;opacity:.92}
+.hdr{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header button.home{background:none;border:0;color:#fff;padding:0;text-align:left;min-height:0}
+header .ver{font-size:13px;opacity:.85}
+</style>
+<header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
+<div><button class="home" data-home><h1>ワークのタネ</h1></button>
+<p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
+<span class="ver">版 0.15（2026-12-15）</span>
+</div></header>
+
+<style>
+.players{background:var(--table);border-bottom:1px solid var(--line)}
+.players .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.players label{font-weight:700}
+.players input{flex:1 1 280px}
+.timer{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.timer span{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.timer.end span{color:var(--red)}
+.fin{font-weight:900;color:var(--red)}
+.players small{color:var(--sub);font-size:13px;flex-basis:100%}
+</style>
+<section class="players band" id="pband" style="padding-block:16px" hidden><div class="wrap">
+<label for="pl" class="pin">参加者</label>
+<input type="text" id="pl" class="pin" value="Aさん, Bさん, Cさん, Dさん">
+<div class="timer" id="tm"><span id="tmd">3:00</span><button class="mini" data-t="1">1分</button><button class="mini" data-t="3">3分</button><button class="mini" data-t="5">5分</button><button class="mini" data-t="10">10分</button><button class="mini go" id="tmgo">スタート</button><button class="mini" id="tmrs">リセット</button></div>
+<small class="pin">読点かカンマで区切って入力（サンプル名が入っています）。</small>
+</div></section>
+
+<style>
+main h2{font-size:clamp(26px,3.5vw,36px);line-height:1.1;margin:0 0 4px}
+.origin{color:var(--sub);font-size:14px;margin:0 0 20px}
+.how{background:var(--table);border-radius:16px;padding:16px;margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.meta span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border-radius:12px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
+.steps b{font-size:17px}
+.steps span{font-size:14px;color:var(--sub);line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:12px}
+.hand{display:flex;flex-wrap:wrap;gap:12px;margin-block:16px}
+.c{width:104px;min-height:144px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3px 0 var(--line);text-align:left;font-weight:700}
+.c b{font-size:30px;line-height:1;color:var(--red)}
+.c span{font-size:13px;font-weight:400;color:var(--sub);line-height:1.4}
+button.c{padding:10px}
+button.c.on{border-color:var(--red);box-shadow:0 3px 0 var(--red);outline:3px solid var(--amber)}
+.c.hi{border-color:var(--red);background:light-dark(#fff1f1,#3a1c1e)}
+.c.wide{width:150px}
+.pass{border:3px dashed var(--red);border-radius:16px;padding:28px 20px;text-align:center;margin-block:16px}
+.pass strong{display:block;font-size:28px;margin-bottom:12px}
+.note{font-size:14px;color:var(--sub)}
+.say{font-size:20px;font-weight:700;border-left:6px solid var(--red);padding:4px 0 4px 14px;margin-block:16px}
+.big{width:min(100%,520px);min-height:260px;border-radius:20px;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;padding:28px;font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.35;box-shadow:0 8px 0 rgba(0,0,0,.2);margin-block:16px}
+.big.k{background:var(--ink);color:var(--bg)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.list li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--table);border-radius:10px;padding:8px 12px}
+.list li .n{flex:1 1 120px;font-weight:700}
+.mini{min-height:44px;min-width:44px;padding:4px 10px}
+.mm{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-block:16px}
+.mm .c{width:auto;transition:transform .2s}
+.mm .c.up{transform:translateY(-14px);border-color:#2a8a4a}
+.mm .c.dn{transform:translateY(14px);border-color:var(--red)}
+.ctl{display:flex;gap:4px;margin-top:8px}
+.ctl button{flex:1;min-height:36px;padding:0;border-width:1px;font-size:14px}
+.rec{margin-top:24px}
+.rec h3{margin:0 0 8px;font-size:18px}
+.ok{color:#2a8a4a}.ng{color:var(--red)}
+.home .q{font-size:clamp(22px,3vw,28px);margin:0 0 12px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:24px}
+.mode{display:grid;gap:2px;text-align:left;padding:16px 18px;border-radius:14px;min-height:84px}
+.mode b{font-size:20px}.mode span{font-weight:400;font-size:14px;color:var(--sub)}
+.mode[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.mode[aria-pressed=true] span{color:#fff}
+.seg.by{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:8px}
+.chip{border-width:1px;border-radius:99px;padding:4px 14px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.chip em{font-style:normal;font-weight:400;font-size:13px;color:var(--sub)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}.chip[aria-pressed=true] em{color:var(--bg)}
+.lab{font-size:14px;color:var(--sub);min-width:4em}
+details.cond{margin-block:8px 4px}details.cond summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.cnt{font-size:20px;margin:24px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.wcard{display:grid;gap:6px;align-content:start;text-align:left;border-radius:16px;padding:16px 18px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.wcard:hover{border-color:var(--red)}
+.wcard b{font-size:20px;line-height:1.3}.wcard>span:not(.tag):not(.chips){font-weight:400;color:var(--sub)}
+.wcard .tag{justify-self:start;background:var(--red);color:#fff;border-radius:6px;padding:0 8px;font-size:13px}
+.wcard.th .tag{background:var(--ink);color:var(--bg)}
+.wcard small{font-weight:400;font-size:13px;color:var(--sub);line-height:1.5}
+.wcard .not{color:var(--ink)}
+.chips i,.meta2 i{font-style:normal;font-weight:400;font-size:13px;background:var(--table);border-radius:6px;padding:1px 8px}
+.chips i.mat,.meta2 i.mat{background:var(--amber);color:#2b2b2b}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.bar .seg{margin:0}
+.meta2{margin-bottom:16px}
+.players{position:sticky;top:0;z-index:5}
+.blk{border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin-block:14px}
+.blk h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:19px}
+.blk .num{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:inline-grid;place-items:center;font-size:15px;font-weight:900}
+.blk label{display:block;margin:8px 0 2px;font-weight:700}
+.blk label.chk{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px}
+.blk input[type=text],.blk select{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink);font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.cmp>div{background:var(--table);border-radius:12px;padding:10px 14px}
+.cmp ul{margin:6px 0 0;padding-left:1.2em}.cmp small{color:var(--sub)}
+.rrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.4fr);gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.rrow{grid-template-columns:1fr}}
+.share{background:var(--table);border-style:dashed}
+.share h3{font-size:17px}
+.share label.chk{display:inline-flex;margin:0 12px 0 0}
+.sharepre{white-space:pre-wrap;background:var(--card);border-radius:10px;padding:10px 12px;font:14px/1.6 inherit;max-height:260px;overflow:auto}
+.fieldnote{background:var(--amber);color:#2b2b2b;border-radius:12px;padding:10px 16px;margin-bottom:16px;font-weight:700}
+.fsteps{list-style:none;padding:0;margin:16px 0;display:grid;gap:12px;counter-reset:f}
+.fsteps li{counter-increment:f;border:2px solid var(--line);border-radius:16px;padding:14px 18px 14px 64px;position:relative}
+.fsteps li::before{content:counter(f);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
+.fh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.fh b{font-size:19px}.fsteps p{margin:6px 0}
+.ccnote{display:grid;gap:4px;border-left:6px solid var(--amber);background:var(--table);border-radius:0 12px 12px 0;padding:10px 16px;margin-bottom:16px}
+.ccnote span{font-size:14px}
+.jg{margin:18px 0 6px;font-size:16px;color:var(--sub)}
+.jcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.jc{display:grid;gap:2px;align-content:start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);text-align:left}
+.jc>span{font-size:13px;color:var(--sub);font-weight:400}
+.jc .jb{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.jc .jb button{flex:1;min-height:36px;padding:0 4px;font-size:13px;border-width:1px}
+.jc .jb button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.jc.y{border-color:var(--red)}.jc.n{opacity:.55}.jc.m{border-style:dashed}
+.jc.star.on{border-color:var(--red);outline:3px solid var(--amber)}
+.pill{border-radius:99px;padding:2px 12px;background:var(--table);font-size:14px;font-weight:700}
+.pill.y{background:var(--red);color:#fff}.pill.m{border:1px dashed var(--ink)}
+.tpage{max-width:880px}
+.tag2{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 10px;font-size:13px;margin:0}
+.tpage h2{font-size:clamp(28px,4vw,40px);margin:6px 0 16px}
+.tpage section{margin-block:18px}.tpage h3{font-size:19px;margin:0 0 8px}
+.easy{background:var(--red);color:#fff;border-radius:16px;padding:18px 22px}.easy h3{color:#fff;opacity:.9;font-size:15px}
+.easy p{margin:4px 0;font-size:clamp(17px,2.2vw,20px);font-weight:700;line-height:1.6}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:center}
+.fig{margin:0;background:var(--table);border-radius:16px;padding:12px}.fig svg{width:100%;height:auto;display:block}
+.like{background:var(--table);border-radius:16px;padding:16px 20px;margin:0!important}
+.tryit{border:2px dashed var(--red);border-radius:16px;padding:14px 20px}.tryit ol{margin:0;padding-left:1.3em}.tryit li{margin:4px 0}
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.myth{border:2px solid var(--line);border-radius:14px;padding:12px 16px}.myth p{margin:4px 0}.mq{font-weight:900;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+details.deep{border-top:2px solid var(--line);padding-top:8px;margin-top:20px}details.deep summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.first{background:var(--table);border-radius:16px;padding:6px 18px 14px;margin-bottom:20px}details.first summary{cursor:pointer;font-weight:900;font-size:18px;min-height:44px;display:flex;align-items:center}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.steps3>div{display:flex;gap:10px;background:var(--card);border-radius:12px;padding:12px}.steps3 b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.steps3 p{margin:0}.steps3 strong{display:block}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px 16px;margin:14px 0 6px}.gloss div{display:flex;gap:8px}.gloss dt{font-weight:900;flex:none}.gloss dd{margin:0;color:var(--sub)}
+.actbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--amber);color:#2b2b2b;border-radius:12px;padding:8px 14px;margin-top:20px;font-weight:700}
+.actbar button{background:#fff;color:#2b2b2b;border-color:#2b2b2b}
+.cnt small{font-size:14px;font-weight:400;color:var(--sub);margin-left:6px}
+.nays{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.nay{border:2px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:6px;align-content:start;box-shadow:0 4px 0 var(--line)}
+.nay h3{margin:0;font-size:19px;line-height:1.35}.nay p{margin:0;font-size:14px;color:var(--sub)}.nay .scene{font-size:13px;font-weight:700;color:var(--red)}
+.nfirst{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.nfirst>span{font-size:13px;font-weight:900}
+.nfirst button{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left}.nfirst small{font-weight:400;opacity:.85;font-size:13px}
+@media(max-width:600px){.modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mode{min-height:64px;padding:8px;text-align:center}.mode b{font-size:15px}.mode span{font-size:11px}.seg.by button{font-size:14px;padding:6px 8px;min-width:0;flex:1}.seg.by{display:flex;width:100%}}
+.llrow{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,2fr) 44px;gap:6px;margin-bottom:6px}.llrow input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:4px 8px;background:var(--card);color:var(--ink);font-size:16px;width:100%}
+#llfig svg{width:100%;height:auto}
+@media(max-width:600px){.llrow{grid-template-columns:minmax(0,1fr) 64px 44px;padding-bottom:8px;border-bottom:1px solid var(--line)}.llrow [data-c="2"]{grid-column:1/-1;grid-row:2}}
+details.deep .by{color:var(--sub);margin:4px 0 8px}
+details.deep h4{margin:18px 0 6px;font-size:16px;border-left:4px solid var(--red);padding-left:8px}
+details.deep p,details.deep li{line-height:1.75}
+.core{display:grid;gap:8px;margin:0}.core div{background:var(--table);border-radius:10px;padding:10px 14px}.core dt{font-weight:900}.core dd{margin:2px 0 0}
+.refs{font-size:14px;color:var(--sub)}
+.leadline{font-size:17px;max-width:70ch;margin:0 0 16px}
+.f2grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.f2grid .blk{margin:0}
+.roles{display:grid;gap:6px;margin:0}.roles div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.roles dt{font-weight:900}.roles dd{margin:0}
+.hook{border-color:var(--red);background:light-dark(#fff6f6,#2a1a1b)}.hook h3{color:var(--red)}
+.sth{margin:22px 0 0;font-size:19px}
+.debrief ol{margin:0 0 8px;padding-left:1.3em}.debrief li{margin:4px 0}
+.counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.counter .cnt{display:grid;gap:2px;place-items:center;min-height:90px;border-radius:14px}.counter .cnt b{font-size:30px;color:var(--red)}.counter .cnt span{font-size:13px;font-weight:700}
+.empty{background:var(--table);border-radius:16px;padding:8px 20px 16px;margin-top:20px}
+
+.lead{background:var(--table);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.lead p{margin:0 0 10px;max-width:72ch}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.scale div{background:var(--card);border-radius:8px;padding:8px 6px;display:grid;gap:2px;text-align:center;border-top:4px solid var(--red)}
+.scale b{color:var(--red);font-size:20px}.scale span{font-weight:700;font-size:14px}.scale small{font-size:12px;color:var(--sub);line-height:1.35}
+@media(max-width:640px){.scale{grid-template-columns:repeat(4,minmax(0,1fr))}}
+textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;margin-top:4px}
+details.ex{border:2px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:20px}
+details.ex summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.c.sm{width:auto;min-width:76px;min-height:84px}.c.sm b{font-size:20px}
+.talk{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.talk li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:start}
+.talk b{background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 8px;font-size:14px;text-align:center}
+.talk span{background:var(--table);border-radius:0 12px 12px 12px;padding:6px 12px}
+.board{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+.board th,.board td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.board td:first-child,.board th:first-child{text-align:left;min-width:12em}
+.dot{color:var(--red);font-size:20px}
+.scroll{overflow-x:auto}
+.share-set{border-top:2px solid var(--line);margin-top:24px;padding-top:12px}
+.share-set h3{margin:0}
+.share-set label{display:flex;gap:6px;align-items:center;min-height:44px}
+.sharecard{border-radius:16px;background:var(--red);color:#fff;padding:18px 22px;margin-top:12px;max-width:560px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.sharecard b{display:block;font-size:18px;margin-bottom:6px}.sharecard p{margin:4px 0}
+button:disabled{opacity:.4;cursor:default}
+
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.seg button{border:0;border-radius:0;min-width:96px}
+.seg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.info section{background:var(--table);border-radius:14px;padding:16px 20px}
+.info section:first-child{grid-column:1/-1}
+.info h3{margin:0 0 8px;font-size:18px}
+.info p{margin:0;max-width:70ch}
+.info ul{margin:0;padding-left:1.2em}
+.info .at{background:light-dark(#fff1f1,#3a1c1e);border:2px solid var(--red)}
+.info .at .note{margin-bottom:6px}
+</style>
+<main class="band"><div class="wrap" id="stage"></div></main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+</style>
+<footer class="band"><div class="wrap">
+版 0.15（2026-12-15）。最新版の置き場所：社内資料/フォーマット系/Claude outputs/ワークのタネ/。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const players=()=>$('#pl').value.split(/[,、，]/).map(s=>s.trim()).filter(Boolean);
+const stage=$('#stage');
+
+/* ===== 分類 ===== */
+const MODES=[['lead','場を進行する','研修・会議・ワークショップ'],['pair','2人で話す','1on1・面談'],['self','ひとりで考える','事前準備・セルフワーク']];
+const TOP=[['self','自分を知る'],['career','キャリアを描く'],['meaning','仕事の意味を見直す'],['team','チームを知る'],['delegate','任せる・頼む'],['feedback','伝える・フィードバック'],['idea','アイデアを出す'],['decide','決める・見積もる'],['retro','振り返る・次に生かす'],['learn','仕事を覚える・引き継ぐ'],['support','部下を支える・育てる'],['light','光と空間を伝える']];
+const FMT=[['card','カードゲーム','引く・並べる・組み合わせる・伏せて出す'],['sheet','シートワーク','枠に書く・図や曲線を描く'],['compare','比べるワーク','前後・二つの視点を並べる'],['talk','体験型ワーク','場で体を動かし、役になり、気づきを持ち帰る'],['meet','会議の型','いつもの会議に差し込める進め方']];
+const WHO=['新人','若手','中堅','管理職','経営'];
+const COND=[['t10','10分以内'],['noprep','準備なし'],['one','1台で'],['kit','実機あり']];
+const PREP=['準備なし','準備少し','準備あり'];
+/* ===== ワークの定義 ===== */
+const G=[
+ {id:'pp',name:'プランニングポーカー',sub:'同時に出して、ずれを話す',fmt:'card',kind:'app',top:['decide'],modes:['lead'],who:['全員'],min:10,time:'1つのお題で5〜10分',people:'3〜8人',prep:1,dev:'1台を回す',one:1,kit:0,mat:'試作',not:'出した数字を評価や約束に使う場',th:['anchor'],pl:1},
+ {id:'dp',name:'デリゲーション・ポーカー',sub:'どこまで任せるかを揃える',fmt:'card',kind:'app',top:['delegate','decide'],modes:['lead','pair'],who:['管理職','全員'],min:10,time:'1つの決めごとで5〜10分',people:'2〜8人',prep:1,dev:'1台を回す',one:1,kit:0,mat:'試作',not:'正式な権限をその場で決める場（ゲームの合意だけで権限は変わらない）',th:['psafe'],pl:1},
+ {id:'mm',name:'ムービング・モチベーターズ',sub:'自分の動機を並べる',fmt:'card',kind:'app',top:['self','meaning'],modes:['self','pair','lead'],who:['全員','管理職'],min:10,time:'1人10分',people:'1人から（見せ合うなら2〜6人）',prep:0,dev:'各自（1台でも可）',one:1,kit:0,mat:'試作',not:'人事評価の面談',th:['sdt']},
+ {id:'ito',name:'数字並べ（ito風）',sub:'言葉だけで順番を当てる',fmt:'card',kind:'app',top:['team'],modes:['lead'],who:['全員','新人'],min:10,time:'1回10分',people:'3〜8人',prep:0,dev:'1台を回す',one:1,kit:0,mat:'試作',not:'業務の決定や評価',th:['psafe'],pl:1},
+ {id:'val',name:'価値観カード',sub:'選んで5つに絞る',fmt:'card',kind:'app',top:['self','team','career'],modes:['self','pair','lead'],who:['全員'],min:15,time:'1人10〜15分',people:'1人から',prep:0,dev:'各自（1台でも可）',one:1,kit:0,mat:'試作',not:'他人の選択を評価する場',th:['sdt']},
+ {id:'os',name:'発想・制約カード',sub:'1枚引いて考えを崩す',fmt:'card',kind:'app',top:['idea'],modes:['lead','self'],who:['全員'],min:3,time:'1枚3分',people:'何人でも',prep:1,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'案を絞り込む段階',th:[]}
+];
+/* ===== 理論 ===== */
+const TH=[
+ {id:'exp',name:'経験学習モデル',by:'David A. Kolb（1984）',sum:'人は経験したことを振り返り、そこから自分なりの考えを引き出し、次に試すことで学ぶ、という考え方です。',pts:['具体的な経験','振り返り（内省的観察）','考えにまとめる（抽象的概念化）','次に試す（能動的実験）'],at:'振り返りの場で「出来事を話す」だけで終わらず、「次に何を試すか」まで進むための土台になります。',src:'Kolb, D. A. (1984). Experiential Learning.'},
+ {id:'psafe',name:'心理的安全性',by:'Amy C. Edmondson（1999）',sum:'チームの中で、質問や反対意見、失敗の報告をしても、責められたり恥をかかされたりしないと、メンバーが共通して感じている状態のことです。',pts:['個人の性格ではなく、チームの状態','仲が良いこと・甘いこととは別','学習行動（質問、相談、失敗の共有）と関係する'],at:'カードを同時に出す、人物を伏せて投票する、などの仕組みは、立場の影響を減らして発言しやすくする工夫です。',src:'Edmondson, A. (1999). Psychological Safety and Learning Behavior in Work Teams. Administrative Science Quarterly.'},
+ {id:'sdt',name:'自己決定理論',by:'Edward L. Deci、Richard M. Ryan',sum:'人の意欲は、外からの報酬だけでなく、内側から湧く動機に支えられる、という考え方です。特に3つの基本的な欲求が満たされると、意欲が高まるとされます。',pts:['自律性：自分で選んでいる感覚','有能感：できるようになっている感覚','関係性：人とつながっている感覚'],at:'動機や価値観を言葉にするワークは、「何があればこの人の意欲が続くか」を本人と周りが知る手がかりになります。',src:'Deci, E. L., & Ryan, R. M. の一連の研究（代表的な文献は要確認）'},
+ {id:'anchor',name:'アンカリング',by:'Amos Tversky、Daniel Kahneman（1974）',sum:'最初に示された数字や意見が「基準」になり、その後の判断がそれに引っ張られる傾向のことです。',pts:['関係のない数字にも引っ張られることがある','先に話した人、立場が上の人の意見が基準になりやすい'],at:'全員が同時にカードを出すのは、誰かの数字が基準になる前に、それぞれの判断を出すための工夫です。',src:'Tversky, A., & Kahneman, D. (1974). Judgment under Uncertainty: Heuristics and Biases. Science.'},
+ {id:'jc',name:'ジョブクラフティング',by:'Amy Wrzesniewski、Jane E. Dutton（2001）',sum:'働く人が、自分の仕事の中身や人との関わり方、仕事の捉え方を自分で少しずつ作り変えることで、仕事の意味ややりがいを変えていく、という考え方です。',pts:['作業の見直し（何を、どうやるか）','人との関わりの見直し（誰と、どう関わるか）','捉え方の見直し（この仕事は何のためか）'],at:'「仕事の意味を見直す」トピックの土台になります。ワークは準備中です。',src:'Wrzesniewski, A., & Dutton, J. E. (2001). Crafting a Job. Academy of Management Review.'},
+ {id:'se',name:'自己効力感',by:'Albert Bandura（1977）',sum:'「自分はそれをうまくやれる」という見込みのことです。「やればこうなる」という見込み（結果予期）と、「自分にできる」という見込み（効力予期）は別のものとされます。',pts:['自分でやり遂げた経験','人がやるのを見る経験（代理体験）','言葉による励まし・説得','体や気持ちの状態'],at:'若手が動けないとき、「どこに自信がないのか」を分けて考える手がかりになります。ワークは準備中です。',src:'Bandura, A. (1977). Self-efficacy: Toward a Unifying Theory of Behavioral Change. Psychological Review.'}
+];
+const tName=id=>(TOP.find(t=>t[0]===id)||[,''])[1];
+const fName=id=>(FMT.find(t=>t[0]===id)||[,''])[1];
+/* ===== 状態 ===== */
+let st={view:'home',id:null,tab:'play',mode:'',by:'top',top:'',fmt:'',who:'',cond:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('wt-home')||'{}'),{view:'home'})}catch(e){}
+const saveSt=()=>{try{localStorage.setItem('wt-home',JSON.stringify({mode:st.mode,by:st.by,top:st.top,fmt:st.fmt,who:st.who,cond:st.cond}))}catch(e){}};
+let cur='pp',mode='play';
+let setTimer=()=>{};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const I={
+ pp:{bg:'ソフトウェア開発では、作業の見積もりがよく外れたり、声の大きい人の数字に全員が引っ張られたりする問題がありました。James Grenning が2002年、専門家が匿名で予測を重ねる「ワイドバンド・デルファイ法」を、チームで手早くできる形に改良して名付けました。Mike Cohn の著書（2005年）で広まりました。',
+  use:['スクラムのスプリント計画で、作業の大きさを見積もる','新しい案件で、関係者の見え方をそろえる'],
+  why:['全員が同時にめくるので、先に話した人の数字に引っ張られにくい（アンカリングを防ぐ）','数字が割れたときの話し合いで、隠れた前提やリスクが早く見つかる','価値は数字の正確さより、認識をそろえることにある'],
+  at:['案件キックオフで、プログラミングや現場調整の大変さをすり合わせる','新人とベテランの「見え方の差」を話題にする'],
+  care:['出した数字を評価や約束に使うと、本音で出せなくなる','「分からない」カードに逃げ続けないよう、使い方を先に決めておく']},
+ dp:{bg:'Jurgen Appelo が著書『Management 3.0』で紹介した手法です。「任せる／任せない」の二択ではなく任せ方には段階があり、場面によって適切な段階が違う、という考えに立っています。背景には、マネージャーもメンバーも仕事の全体像を部分的にしか知らないので、決める力を分散した方がよい、という考え方があります。',
+  use:['マネージャーとチームが、決めごとの領域ごとに「誰がどこまで決めるか」を合意する','合意した結果をボードに貼り、見える化して共有する'],
+  why:['同時に出すので、立場に引っ張られにくい','「任されていると思っていた」「確認してほしかった」という暗黙の期待のずれが表に出る'],
+  at:['現場判断、施主対応、機材選定など、誰が決めるかが曖昧になりやすい領域の整理','新人にどこまで任せるかを、本人も交えて決める'],
+  care:['上司が同席すると本音が出にくいことがある','合意できない場面は深追いせず、次に進む']},
+ mm:{bg:'Jurgen Appelo が、ダニエル・ピンク、スティーブン・ライス、エドワード・デシの研究をもとに、10の内発的な動機をカードにまとめたものです。人の動機と、組織の変化がその動機にどう影響するかを振り返るために作られました。',
+  use:['1on1やチームづくりで、互いの「やりがい」を知る','組織変更や新しい進め方の導入前に、各自の動機への影響を話す'],
+  why:['「やる気」という曖昧なものが、カードで具体的な言葉になる','並べるので、比べて考えることが自然に起きる','変化への反応の理由を言葉にできる'],
+  at:['異動、体制変更、新しいツールを入れるときの対話','メンバーが仕事のどこにやりがいを感じているかの相互理解'],
+  care:['内面に触れるワークなので、どこまで見せるかは本人が決める','人事評価の面談には使わない']},
+ ito:{bg:'中村充さんが作った、協力型のパーティーゲームです。もとは仕事用ではなく遊びのためのゲームで、数字を言葉で表して、話し合いながら順番に並べます。',
+  use:['家族や友人との遊び','社内交流やアイスブレイク'],
+  why:['同じ言葉でも、人によって基準が違うことが体験的に分かる','協力型なので、勝ち負けで傷つく人がいない','全員が必ず話す'],
+  at:['ワークショップの冒頭10分のウォームアップ','「明るい」「派手」「落ち着いた」など、照明の感覚的な言葉のずれに気づく練習（仮説）'],
+  care:['お題によっては個人的すぎることがある','遊びのゲームなので、研修で使うなら振り返りの問いを足す必要がある']},
+ val:{bg:'価値観を表す言葉が書かれたカードから、大事なものを選んで優先順位をつけるワークです。Wevox バリューズカードなど、いくつかの製品があります。テーマを決めることで、その場面で大事にしている価値観が見えるようになります。',
+  use:['チームづくりや新しいチームの立ち上げ','キャリア面談','会社やチームの価値観（MVV）を考える場'],
+  why:['5つに絞らないといけない制約があるので、悩む過程で本音が出る','手放したカードの話も、深い話題になる'],
+  at:['大型案件のキックオフで、チームとして大事にしたいことを共有する','MVVを自分の言葉に置き換える場'],
+  care:['正解がないので、他人の選択を評価しない','上司の価値観に寄せた選び方になりやすい']},
+ os:{bg:'音楽家のブライアン・イーノと画家のピーター・シュミットが、1975年に作ったカードです。スタジオで行き詰まったときに1枚引き、短い指示で発想を切り替えるために作られました。',
+  use:['作曲、デザイン、創作の行き詰まり','アイデア出しで、考えが同じところを回り始めたとき'],
+  why:['自分の考え方の癖から、強制的に外してくれる','制約があることで、かえって発想が増える'],
+  at:['演出案や企画の発散段階（パイロットのアイデア出し）','制約カードで、予算や施工条件など現実の制約の中で考える練習'],
+  care:['案を絞り込む段階で使うと混乱する','引いた1枚にこだわりすぎない']}
+};
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+function info(id){
+ const g=G.find(x=>x.id===id),d=I[id];
+ return `<h2>${g.name}</h2><div class="info">
+<section><h3>生まれた背景と意図</h3><p>${d.bg}</p></section>
+<section><h3>使われる場面</h3>${li(d.use)}</section>
+<section><h3>なぜ効くのか</h3>${li(d.why)}</section>
+<section class="at"><h3>学びの場づくりでの使いどころ</h3><p class="note">試作者の仮説です。</p>${li(d.at)}</section>
+<section><h3>気をつけること</h3>${li(d.care)}</section>
+<section><h3>向かない場面</h3><p>${g.not}</p></section></div>`;
+}
+/* ===== 一覧の絞り込み ===== */
+const match=(w,f)=>(!f.mode||w.modes.includes(f.mode))&&(!f.top||w.top.includes(f.top))&&(!f.fmt||w.fmt===f.fmt)&&(!f.who||w.who.includes(f.who)||w.who.includes('全員'))&&(!f.cond.t10||w.min<=10)&&(!f.cond.noprep||w.prep===0)&&(!f.cond.one||w.one)&&(!f.cond.kit||w.kit);
+const curF=()=>({mode:st.mode,top:st.by==='top'?st.top:'',fmt:st.by==='fmt'?st.fmt:'',who:st.who,cond:st.cond});
+function wcard(w){return `<button class="wcard" data-open="${w.id}"><span class="tag">${fName(w.fmt)}${w.kind==='field'?'・実地':''}</span><b>${w.name}</b><span>${w.sub}</span>
+<span class="chips"><i>${w.time}</i><i>${w.people}</i><i>${PREP[w.prep]}</i><i>${w.dev}</i><i class="mat">${w.mat}</i></span>
+<small>トピック：${w.top.map(tName).join('・')}</small><small class="not">向かない：${w.not}</small></button>`}
+function home(){
+ const f=curF(),list=G.filter(w=>match(w,f));
+ const chip=(on,attr,label,n)=>`<button class="chip" aria-pressed="${on}" ${attr}>${label}${n===undefined?'':`<em>${n||'準備中'}</em>`}</button>`;
+ let pick='';
+ if(st.by==='top')pick=chip(!st.top,'data-top=""','すべて')+TOP.map(([id,n])=>chip(st.top===id,`data-top="${id}"`,n,G.filter(w=>match(w,{...f,top:id})).length)).join('');
+ if(st.by==='fmt')pick=chip(!st.fmt,'data-fmt=""','すべて')+FMT.map(([id,n,d])=>chip(st.fmt===id,`data-fmt="${id}" title="${d}"`,n,G.filter(w=>match(w,{...f,fmt:id})).length)).join('');
+ let body='';
+ if(st.by==='th'){
+  body=`<h2 class="cnt">理論・考え方 ${TH.length}件</h2><div class="cards">${TH.map(t=>{const ws=G.filter(w=>w.th.includes(t.id));return `<button class="wcard th" data-theory="${t.id}"><span class="tag">理論</span><b>${t.name}</b><span>${t.by}</span><small>${t.sum}</small><small class="not">関連するワーク：${ws.map(w=>w.name).join('、')||'準備中'}</small></button>`}).join('')}</div>`;
+ }else if(list.length){
+  body=`<h2 class="cnt">${list.length===G.length?`すべてのワーク ${G.length}件`:`合うワーク ${list.length}件<small>（全${G.length}件中）</small>`}</h2><div class="cards">${list.map(wcard).join('')}</div>`;
+ }else{
+  const tries=[];
+  if(f.mode)tries.push(['使い方','mode','']);if(f.top)tries.push(['トピック','top','']);if(f.fmt)tries.push(['形式','fmt','']);if(f.who)tries.push(['誰向け','who','']);
+  COND.forEach(([k,n])=>{if(st.cond[k])tries.push([n,'cond:'+k])});
+  const opts=tries.map(([n,k])=>{const g={...f,cond:{...f.cond}};if(k.startsWith('cond:'))g.cond[k.slice(5)]=0;else g[k]='';const c=G.filter(w=>match(w,g)).length;return c?`<button class="chip" data-relax="${k}">「${n}」を外す（${c}件）</button>`:''}).join('');
+  body=`<div class="empty"><h2 class="cnt">この条件に合うワークは、まだありません</h2><p>${opts?'次の条件を外すと候補が出ます。':'このトピックのワークは準備中です。'}</p><div class="row">${opts}</div></div>`;
+ }
+ stage.innerHTML=`<section class="home">
+<h2 class="q">どう使いますか？</h2>
+<p class="note" style="margin:-6px 0 10px">選ばなくても大丈夫です。選ぶと、その使い方に合うワークだけに絞られます（もう一度押すと外れます）。</p>
+<div class="modes">${MODES.map(([id,n,d])=>`<button class="mode" aria-pressed="${st.mode===id}" data-mode-pick="${id}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>
+<p class="note" style="margin:0 0 6px">何から探しますか？</p><div class="seg by" role="tablist">${[['top','トピック'],['nay','やりたいこと'],['fmt','形式'],['th','理論']].map(([k,n])=>`<button role="tab" aria-selected="${st.by===k}" data-by="${k}">${n}</button>`).join('')}</div>
+${st.by==='th'?'':`<div class="chips pick">${pick}</div>
+<details class="cond"${st.who||Object.values(st.cond).some(Boolean)?' open':''}><summary>条件で絞る</summary>
+<div class="chips"><span class="lab">誰向け</span>${chip(!st.who,'data-who=""','すべて')}${WHO.map(n=>chip(st.who===n,`data-who="${n}"`,n)).join('')}</div>
+<div class="chips"><span class="lab">条件</span>${COND.map(([k,n])=>chip(!!st.cond[k],`data-cond="${k}"`,n)).join('')}</div></details>`}
+${actBar()}${body}</section>`;
+}
+function actBar(){
+ if(st.by==='th'||st.by==='nay')return'';
+ const a=[];if(st.mode)a.push('使い方：'+MODES.find(m=>m[0]===st.mode)[1]);if(st.by==='top'&&st.top)a.push('トピック：'+tName(st.top));if(st.by==='fmt'&&st.fmt)a.push('形式：'+fName(st.fmt));if(st.who)a.push('誰向け：'+st.who);COND.forEach(([k,n])=>{if(st.cond[k])a.push(n)});
+ return a.length?`<div class="actbar"><span>絞り込み中：${a.join('／')}</span><button data-clear>条件をすべて外して、全部見る</button></div>`:'';
+}
+function theory(id){
+ const t=TH.find(x=>x.id===id),ws=G.filter(w=>w.th.includes(id));
+ stage.innerHTML=`<div class="bar"><button data-home>← ワーク一覧へ</button></div>
+<h2>${t.name}</h2><p class="origin">${t.by}</p>
+<div class="info"><section><h3>どんな考え方か</h3><p>${t.sum}</p></section>
+<section><h3>ポイント</h3>${li(t.pts)}</section>
+<section class="at"><h3>ワークとのつながり</h3><p>${t.at}</p></section>
+<section><h3>この考え方に関わるワーク</h3>${ws.length?`<div class="row">${ws.map(w=>`<button data-open="${w.id}">${w.name}</button>`).join('')}</div>`:'<p>準備中です。</p>'}</section>
+<section><h3>出典</h3><p>${t.src}</p></section></div>`;
+}
+function workPage(){
+ const w=G.find(x=>x.id===cur);
+ if(mode==='info')stage.innerHTML=info(cur);
+ else if(mode==='th'){const ts=TH.filter(t=>w.th.includes(t.id));stage.innerHTML=`<h2>${w.name}</h2>`+(ts.length?`<div class="cards">${ts.map(t=>`<button class="wcard th" data-theory="${t.id}"><span class="tag">理論</span><b>${t.name}</b><span>${t.by}</span><small>${t.sum}</small></button>`).join('')}</div>`:'<p>このワークにつながる理論の説明は準備中です。</p>')}
+ else R[cur]();
+ if(w.cc&&mode==='play')stage.insertAdjacentHTML('afterbegin',`<div class="ccnote"><b>キャリア系のワークを使うときの約束</b><span>話したくないことは話さなくていい／人の選択を評価しない／ここで出た話は外に持ち出さない／面談で使うときは、目的を伝えて同意を得てから</span></div>`);
+ stage.insertAdjacentHTML('afterbegin',`<div class="bar"><button data-home>← ワーク一覧へ</button><div class="seg" role="tablist">${[['play',w.kind==='field'?'進め方':'やってみる'],['info','説明'],['th','理論']].map(([k,n])=>`<button role="tab" aria-selected="${mode===k}" data-mode="${k}">${n}</button>`).join('')}</div></div>
+<div class="chips meta2"><i>${fName(w.fmt)}</i><i>${w.time}</i><i>${w.people}</i><i>${PREP[w.prep]}</i><i>${w.dev}</i><i>トピック：${w.top.map(tName).join('・')}</i><i class="mat">${w.mat}</i></div>`);
+}
+function render(){
+ stage.oninput=null;stage.onchange=null;stage.onclick=null;
+ const pb=$('#pband');pb.hidden=st.view!=='work';
+ if(st.view==='work'){const w=G.find(x=>x.id===cur);document.querySelectorAll('.pin').forEach(e=>e.hidden=!w.pl)}
+ if(st.view==='home')home();else if(st.view==='theory')theory(st.id);else workPage();
+ window.scrollTo&&window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-clear],[data-home],[data-open],[data-theory],[data-mode],[data-mode-pick],[data-by],[data-top],[data-fmt],[data-who],[data-cond],[data-relax]');if(!t)return;
+ const d=t.dataset;
+ if('clear' in d){Object.assign(st,{mode:'',top:'',fmt:'',who:'',cond:{}})}
+ else if('home' in d){st.view='home'}
+ else if(d.open){st.view='work';cur=d.open;mode='play'}
+ else if(d.theory){st.view='theory';st.id=d.theory}
+ else if(d.mode){mode=d.mode}
+ else if(d.modePick!==undefined){st.mode=st.mode===d.modePick?'':d.modePick}
+ else if(d.by){st.by=d.by}
+ else if(d.top!==undefined){st.top=d.top}
+ else if(d.fmt!==undefined){st.fmt=d.fmt}
+ else if(d.who!==undefined){st.who=d.who}
+ else if(d.cond){st.cond[d.cond]=st.cond[d.cond]?0:1}
+ else if(d.relax){const k=d.relax;if(k.startsWith('cond:'))st.cond[k.slice(5)]=0;else st[k]=''}
+ else return;
+ e.stopPropagation();saveSt();render();
+},true);
+
+/* 秘密に1人ずつ選ぶ共通部品 */
+function secret(box,ps,opts,done,cardCls=''){
+ const res={};let i=0,show=false;
+ const draw=()=>{
+  if(i>=ps.length){done(res);return}
+  const p=esc(ps[i]);
+  box.innerHTML=show?`<p class="say">${p}：カードを1枚選んでください</p><div class="hand">${opts.map((o,k)=>`<button class="c ${cardCls}" data-k="${k}"><b>${esc(o.v)}</b><span>${esc(o.d||'')}</span></button>`).join('')}</div>`
+   :`<div class="pass"><strong>${p} に端末を渡してください</strong><button class="go" id="sh">${p} が見る</button><p class="note">あと ${ps.length-i} 人</p></div>`;
+ };
+ box.onclick=e=>{
+  if(e.target.closest('#sh')){show=true;draw();return}
+  const c=e.target.closest('[data-k]');if(!c)return;
+  res[ps[i]]=+c.dataset.k;i++;show=false;draw();
+ };
+ draw();
+}
+
+const HW={
+ pp:[['3〜8人','1つのお題で5〜10分'],[['お題を決める','見積もる作業を1つ読み上げる'],['こっそり選ぶ','端末を回し、各自が大きさのカードを1枚選ぶ'],['一斉にめくる','全員のカードが同時に表になる'],['ずれを話す','一番大きい人と小さい人が理由を話す'],['数字を決める','出し直してそろえ、チームの数字を1つ決める']]],
+ dp:[['3〜8人','1つの場面で5〜10分'],[['場面を選ぶ','誰が決めるかが曖昧な場面を1つ選ぶ'],['こっそり選ぶ','どこまで任せるべきかを7段階から1枚'],['一斉にめくる','段階のずれが見える'],['理由を話す','一番任せる人と、一番任せない人が話す'],['合意する','出し直して、決めた段階を書き残す']]],
+ mm:[['1人ずつ（2〜6人で見せ合う）','1人10分'],[['並べる','10枚を ← → で、大事でない（左）から大事（右）へ'],['変化を決める','異動や新しい仕事の進め方など'],['上下に動かす','▲ 満たされる ／ ▼ 損なわれる'],['見せて話す','記録して、並びの理由を話す']]],
+ ito:[['3〜8人','1回10分'],[['お題を決める','お題を引くか、自分たちで書く'],['数字を見る','端末を回し、1〜100の数字をこっそり見る'],['言葉で伝える','数字は言わず、お題に沿ったたとえで表す'],['並べる','▲▼ で小さい順に並べる'],['めくる','順番が合っていれば全員の勝ち']]],
+ val:[['1人ずつ（2〜6人で見せ合う）','1人10〜15分'],[['テーマを決める','どんな場面の価値観かを決める'],['10枚選ぶ','気になる言葉をタップ'],['5枚に絞る','一番悩むところ'],['並べる','大事な順に ▲▼'],['話す','選んだ理由と、手放した言葉の話']]],
+ os:[['何人でも','1枚3分'],[['お題を決める','アイデア出しのお題を書く'],['1枚引く','発想か制約を選んで引く'],['3分で考える','カードに従うと案がどう変わるか'],['また引く','行き詰まったら次の1枚']]]
+};
+const H=id=>{if(!HW[id])return'';const [m,st]=HW[id];return `<div class="how"><p class="meta"><span>人数：${m[0]}</span><span>時間：${m[1]}</span></p><ol class="steps">${st.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol></div>`};
+const R={};
+
+/* 共通：プレー例・コピー */
+const EX={
+ pp:{lead:'お題：3分のショー演出をプログラミングする作業',cards:[['Aさん','3'],['Bさん','5'],['Cさん','13'],['Dさん','5']],talk:[['Cさん（13）','音と同期させるなら、タイムコードの調整で半日はかかると思った'],['Aさん（3）','前の案件のプリセットが使い回せると思っていた'],['進行役','使い回せる範囲を確認してから、もう一度出してみましょう'],['2回目','5・5・8・5 に近づいた。残りの差は「音源の確定時期」の不安だと分かった']]},
+ dp:{lead:'決めごと：現場での機材の最終選定（マネージャーのAさんと、担当のBさん・Cさん）',cards:[['Aさん','2'],['Bさん','5'],['Cさん','6']],talk:[['Bさん（5）','現場を見ているのは担当なので、助言だけもらえれば決められる'],['Aさん（2）','予算に響くので、自分で決めて納得してもらうつもりだった'],['話し合い','予算内なら「5 助言する」、予算を超えるなら「4 合意する」と決めた'],['ボード','「機材の最終選定」を 5 の列に貼り、条件をメモした']]},
+ mm:{lead:'1on1の例：事前にBさんが並べて、結果をマネージャーに共有',cards:[['大事','熟達'],['大事','好奇心'],['大事','目的'],['▲','自由'],['▼','秩序']],talk:[['変化','大型案件のリーダーを任される'],['マネージャー','秩序が下がるのは、どんなところが心配？'],['Bさん','段取りが崩れたときに、ひとりで抱えそうで不安'],['決めたこと','進行管理は最初の1か月、一緒に週1回見直す']]},
+ ito:{lead:'お題：現場で起きたら焦る度合い',cards:[['Cさん','?'],['Bさん','?'],['Aさん','?']],talk:[['Aさん','本番10分前に1台点かない、くらい'],['Bさん','搬入口の場所を間違える、くらい'],['Cさん','お弁当が1個足りない、くらい'],['めくると','C 12 ／ A 65 ／ B 72。Bさんは「搬入口のミスで全部遅れた経験がある」と話した']]},
+ val:{lead:'テーマ：チームで成果を出すために、自分が大事にしたいこと',cards:[['1','信頼'],['2','丁寧さ'],['3','学び'],['4','挑戦'],['5','協力']],talk:[['Aさん','信頼が一番。現場では任せ合えないと回らないから'],['手放した言葉','スピード'],['Aさん','本当は大事だけど、急ぐと現場で事故が起きるので5つから外した'],['周りから','「スピード」を残した人と話すと、同じ現場でも見え方が違うと分かった']]},
+ os:{lead:'お題：冬の遊園地の入口を、もっと記憶に残る場所にする',cards:[['発想','一番目立たせたい場所を、あえて暗くしてみる']],talk:[['最初の案','ゲートをイルミネーションで明るく飾る'],['カードを引いて','ゲートの手前はあえて暗く、くぐった瞬間に光が広がる'],['さらに制約','「器具は10台まで」を引き、光が広がる演出を足元の数台に絞った']]}
+};
+const EXV=id=>{const e=EX[id];if(!e)return'';return `<details class="ex"><summary>プレー例を見る</summary><p class="note">架空の例です。</p><p><b>${e.lead}</b></p><div class="hand">${e.cards.map(([n,v])=>`<div class="c sm"><b>${v}</b><span>${n}</span></div>`).join('')}</div><ul class="talk">${e.talk.map(([w,t])=>`<li><b>${w}</b><span>${t}</span></li>`).join('')}</ul></details>`};
+const copy=(btn,text)=>{try{navigator.clipboard.writeText(text).then(()=>{btn.textContent='コピーしました'},()=>{btn.textContent='コピーできませんでした'})}catch(e){btn.textContent='コピーできませんでした'}};
+
+/* 1 プランニングポーカー */
+let ppS={log:[]};
+R.pp=()=>{
+ const V=[['0'],['1'],['2'],['3'],['5'],['8'],['13'],['21'],['?','分からない'],['休','休憩したい']].map(([v,d])=>({v,d}));
+ stage.innerHTML=`<h2>プランニングポーカー</h2>
+<p class="origin">元の手法：James Grenning（2002）。Mike Cohn『アジャイルな見積りと計画づくり』（2005）で広まった。</p>
+${H('pp')}${EXV('pp')}
+<label for="ppq"><b>お題リスト</b>（1行に1つ。進行役が事前に書いておく）</label>
+<textarea id="ppq" rows="4">3分のショー演出をプログラミングする作業
+既存施設の照明を、色温度だけ変えられるように改修する作業
+引き渡し前の操作説明会の準備</textarea>
+<p class="note">サンプルのお題です。数字は「相対的な大きさ」で、時間ではありません。</p>
+<div class="row"><button class="go" id="ppgo">1つ目のお題からはじめる</button></div><div id="ppb"></div><div class="rec" id="ppr"></div>`;
+ const T=()=>$('#ppq').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const sum=()=>{$('#ppr').innerHTML=ppS.log.length?`<h3>お題ごとの結果</h3><ul class="list">${ppS.log.map(r=>`<li><span class="n">${esc(r.t)}</span><span class="fin">決定 ${esc(r.f)}</span><span class="note">${r.v.map(esc).join('・')}（${r.spread}）</span></li>`).join('')}</ul>`:''};
+ const play=k=>{
+  const ps=players(),ts=T();if(ps.length<2||!ts[k])return;
+  $('#ppb').innerHTML=`<p class="say">お題 ${k+1}/${ts.length}：${esc(ts[k])}</p><div id="ppx"></div>`;
+  secret($('#ppx'),ps,V,res=>{
+   const nums=ps.map(p=>+V[res[p]].v).filter(n=>!isNaN(n));
+   const mx=Math.max(...nums),mn=Math.min(...nums);
+   $('#ppx').innerHTML=`<div class="hand">${ps.map(p=>{const v=V[res[p]].v,n=+v;const h=!isNaN(n)&&mx!==mn&&(n===mx||n===mn);return `<div class="c ${h?'hi':''}"><b>${esc(v)}</b><span>${esc(p)}${h?(n===mx?'<br>いちばん大きい':'<br>いちばん小さい'):''}</span></div>`}).join('')}</div>
+<p>${mx===mn?'全員そろいました。そろった理由も一言ずつ。':'赤い枠の2人が、なぜその大きさにしたかを話してください。'}</p>
+<p><b>話し合って、チームとしての数字を1つ決めてください</b>（そろわなければ出し直します）</p>
+<div class="row">${V.slice(0,8).map(o=>`<button class="mini" data-f="${o.v}">${o.v}</button>`).join('')}<button id="ppre">出し直す</button></div>`;
+   $('#ppre').onclick=()=>play(k);
+   $('#ppx').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ppS.log.push({t:ts[k],f:b.dataset.f,v:ps.map(p=>p+' '+V[res[p]].v),spread:mx===mn?'最初から一致':`最初の差 ${mn}〜${mx}`});sum();if(k+1<ts.length)play(k+1);else $('#ppb').innerHTML='<p class="say">全部のお題が終わりました。下の一覧で、最初の差が大きかったお題から振り返ってみてください。</p>'});
+  });
+ };
+ $('#ppgo').onclick=()=>{ppS.log=[];sum();play(0)};
+ sum();
+};
+
+/* 2 デリゲーション・ポーカー */
+const DL=[['1','伝える','自分が決めて伝える'],['2','売り込む','自分が決め、納得してもらう'],['3','相談する','意見を聞いてから自分が決める'],['4','合意する','一緒に話して決める'],['5','助言する','助言はするが、相手が決める'],['6','確認する','相手が決め、あとで聞く'],['7','任せる','完全に任せる']];
+let dpS={board:{}};
+R.dp=()=>{
+ const L=DL.map(([v,n,d])=>({v,d:n+'：'+d}));
+ stage.innerHTML=`<h2>デリゲーション・ポーカー</h2>
+<p class="origin">元の手法：Jurgen Appelo『Management 3.0』。任せ方を7段階で表し、結果を「デリゲーション・ボード」に残す。</p>
+<div class="lead"><p><b>何をするゲーム？</b> 「この決めごとは、マネージャー（任せる側）がどこまで任せるか」を、マネージャーとメンバーが一緒にカードで出し合います。任せる・任せないの二択ではなく7段階で考えるので、「任されていると思っていた」「相談してほしかった」というずれが見つかります。</p>
+<div class="scale">${DL.map(([v,n,d])=>`<div><b>${v}</b><span>${n}</span><small>${d}</small></div>`).join('')}</div>
+<p class="note">左ほど任せる側（マネージャー）が決め、右ほど任される側（メンバー）が決めます。</p></div>
+${H('dp')}${EXV('dp')}
+<label for="dpq"><b>決めごとのリスト</b>（1行に1つ）</label>
+<textarea id="dpq" rows="5">現場での機材の最終選定
+施主に出す演出案の中身
+新人を担当する現場
+プログラムデータの保存ルール
+本番中のトラブル対応の判断</textarea>
+<p class="note">サンプルです。チームで5〜10分、付箋で書き出してから入れるのがおすすめです。</p>
+<div class="row"><button class="go" id="dpgo">1つ目からはじめる</button><button id="dpbd">ボードだけ見る</button></div><div id="dpb"></div><div class="rec" id="dpr"></div>`;
+ const T=()=>$('#dpq').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const board=()=>{const ts=T();$('#dpr').innerHTML=`<h3>デリゲーション・ボード</h3><div class="scroll"><table class="board"><thead><tr><th>決めごと</th>${DL.map(([v,n])=>`<th>${v}<br>${n}</th>`).join('')}</tr></thead><tbody>${ts.map(t=>`<tr><td>${esc(t)}</td>${DL.map((_,i)=>`<td>${dpS.board[t]===i?'<span class="dot">●</span>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">合意した段階に ● がつきます。壁に貼るように、チームで見える場所に置いておくのが元の使い方です。</p>`};
+ const play=k=>{
+  const ps=players(),ts=T();if(ps.length<2||!ts[k])return;
+  $('#dpb').innerHTML=`<p class="say">決めごと ${k+1}/${ts.length}：${esc(ts[k])}</p><div id="dpx"></div>`;
+  secret($('#dpx'),ps,L,res=>{
+   const vs=ps.map(p=>res[p]),mx=Math.max(...vs),mn=Math.min(...vs);
+   $('#dpx').innerHTML=`<div class="hand">${ps.map(p=>{const k2=res[p],h=mx!==mn&&(k2===mx||k2===mn);return `<div class="c wide ${h?'hi':''}"><b>${L[k2].v}</b><span>${esc(L[k2].d)}<br><br>${esc(p)}</span></div>`}).join('')}</div>
+<p>${mx===mn?'全員一致です。':'開きは '+(mx-mn)+' 段階。一番任せる人と、一番任せない人が理由を話してください。'}</p>
+<p><b>話し合って合意した段階を選んでください</b></p><div class="row">${DL.map(([v,n],i)=>`<button class="mini" data-a="${i}">${v} ${n}</button>`).join('')}</div><div class="row"><button id="dpre">出し直す</button></div>`;
+   $('#dpre').onclick=()=>play(k);
+   $('#dpx').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{dpS.board[ts[k]]=+b.dataset.a;board();if(k+1<ts.length)play(k+1);else $('#dpb').innerHTML='<p class="say">全部の決めごとがボードに載りました。数週間使ってみて、合わなければ見直します。</p>'});
+  },'wide');
+ };
+ $('#dpgo').onclick=()=>play(0);
+ $('#dpbd').onclick=board;
+ if(Object.keys(dpS.board).length)board();
+};
+
+/* 3 ムービング・モチベーターズ */
+const MMD=[['好奇心','考えること、新しいことを知ること'],['名誉','自分の価値観に沿って行動できること'],['受容','周りに受け入れられ、認められること'],['熟達','腕を磨き、難しいことができること'],['力','周りに影響を与えられること'],['自由','自分のやり方で進められること'],['関係性','仲間とのつながりがあること'],['秩序','ルールや段取りが整っていること'],['目的','仕事に意味や目的を感じられること'],['地位','立場や評価が上がること']];
+let mm={o:MMD.map((_,i)=>i),s:{},rec:[]};
+R.mm=()=>{
+ stage.innerHTML=`<h2>ムービング・モチベーターズ</h2>
+<p class="origin">元の手法：Jurgen Appelo『Management 3.0』。内発的な動機10枚を並べる。</p>
+${H('mm')}${EXV('mm')}
+<div class="row"><label for="mmn"><b>名前</b></label><input type="text" id="mmn" value="Bさん" style="max-width:220px"><label for="mmc"><b>変化</b></label><input type="text" id="mmc" value="大型案件のリーダーを任される" style="flex:1 1 240px"></div>
+<p class="note">名前と変化はサンプルです。1on1では、本人が事前にこの画面で並べ、下の「共有カード」を作ってマネージャーに送る使い方ができます。</p>
+<div class="mm" id="mmb"></div>
+<div class="row"><button id="mmrs">並びを戻す</button></div>
+<div class="share-set"><h3>共有カードを作る</h3><p class="note">何を見せるかは本人が選べます。</p>
+<div class="row"><label><input type="checkbox" id="mmo1" checked> 大事な上位3つ</label><label><input type="checkbox" id="mmo2"> 10枚すべての並び</label><label><input type="checkbox" id="mmo3" checked> 変化への反応（▲▼）</label></div>
+<label for="mmm"><b>ひとこと</b>（任意）</label><input type="text" id="mmm" placeholder="例：リーダーは挑戦したいが、段取りの面で相談したい">
+<div id="mmcard"></div><div class="row"><button class="go" id="mmcp">テキストをコピー</button><button id="mmsv">この場の記録に残す</button></div></div>
+<div class="rec" id="mmr"></div>`;
+ const txt=()=>{const top=[...mm.o].reverse(),up=mm.o.filter(k=>mm.s[k]>0).map(k=>MMD[k][0]),dn=mm.o.filter(k=>mm.s[k]<0).map(k=>MMD[k][0]);const L=[`【ムービング・モチベーターズ】${$('#mmn').value}`];
+  if($('#mmo1').checked)L.push('大事な上位3つ：'+top.slice(0,3).map(k=>MMD[k][0]).join('、'));
+  if($('#mmo2').checked)L.push('並び（大事な順）：'+top.map(k=>MMD[k][0]).join(' ＞ '));
+  if($('#mmo3').checked)L.push(`変化「${$('#mmc').value}」で 上がる：${up.join('、')||'なし'}／下がる：${dn.join('、')||'なし'}`);
+  if($('#mmm').value.trim())L.push('ひとこと：'+$('#mmm').value.trim());return L};
+ const card=()=>{$('#mmcard').innerHTML=`<div class="sharecard">${txt().map((l,i)=>i?`<p>${esc(l)}</p>`:`<b>${esc(l)}</b>`).join('')}</div>`};
+ const draw=()=>{
+  $('#mmb').innerHTML=mm.o.map((k,i)=>{const s=mm.s[k]||0;return `<div class="c ${s>0?'up':s<0?'dn':''}"><b style="font-size:20px">${MMD[k][0]}</b><span>${MMD[k][1]}</span><div class="ctl"><button data-m="l" data-i="${i}" aria-label="左へ">←</button><button data-m="u" data-k="${k}" aria-label="上へ">▲</button><button data-m="d" data-k="${k}" aria-label="下へ">▼</button><button data-m="r" data-i="${i}" aria-label="右へ">→</button></div></div>`}).join('');
+  $('#mmr').innerHTML=mm.rec.length?`<h3>この場の記録</h3><ul class="list">${mm.rec.map(r=>`<li><span>${r.map(esc).join('<br>')}</span></li>`).join('')}</ul>`:'';
+  card();
+ };
+ $('#mmb').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
+  if(m==='l'||m==='r'){const i=+b.dataset.i,j=m==='l'?i-1:i+1;if(j<0||j>9)return;[mm.o[i],mm.o[j]]=[mm.o[j],mm.o[i]]}
+  else{const k=+b.dataset.k,v=(mm.s[k]||0)+(m==='u'?1:-1);mm.s[k]=Math.max(-1,Math.min(1,v))}
+  draw()};
+ stage.querySelectorAll('#mmo1,#mmo2,#mmo3,#mmm,#mmn,#mmc').forEach(el=>el.oninput=card);
+ $('#mmcp').onclick=e=>copy(e.target,txt().join('\n'));
+ $('#mmsv').onclick=()=>{mm.rec.unshift(txt());mm.o=MMD.map((_,i)=>i);mm.s={};draw()};
+ $('#mmrs').onclick=()=>{mm.o=MMD.map((_,i)=>i);mm.s={};draw()};
+ draw();
+};
+
+/* 4 数字並べ */
+const ITH=['現場で起きたら焦る度合い','好きな光の暖かさ（低い＝青白い、高い＝電球色）','冬のイベントの日に着ていく服の厚さ','朝の強さ','行ってみたい夜景の遠さ','やってみたい仕事のスケールの大きさ','打ち合わせ前の緊張の度合い','差し入れでもらったら嬉しいお菓子の豪華さ'];
+let ito=null;
+R.ito=()=>{
+ stage.innerHTML=`<h2>数字並べ（ito風）</h2>
+<p class="origin">元のゲーム：「ito」（作者：中村充）。協力型で、数字を言葉で表して順番に並べる。</p>
+${H('ito')}${EXV('ito')}
+<label for="itq"><b>お題</b></label><input type="text" id="itq" value="${ITH[0]}">
+<div class="row"><button class="mini" id="itr">お題を引き直す</button><button class="go" id="itgo">数字を配る</button></div>
+<p class="note">お題はこの試作用に書いたものです。</p><div id="itb"></div>`;
+ $('#itr').onclick=()=>$('#itq').value=ITH[Math.floor(Math.random()*ITH.length)];
+ $('#itgo').onclick=()=>{
+  const ps=players();if(ps.length<2)return;
+  const nums=shuf([...Array(100)].map((_,i)=>i+1)).slice(0,ps.length);
+  ito={ps,num:Object.fromEntries(ps.map((p,i)=>[p,nums[i]])),ord:[...ps],i:0,show:false,open:false};
+  drawIto();
+ };
+ const drawIto=()=>{
+  const b=$('#itb');if(!ito)return;
+  if(ito.i<ito.ps.length){const p=esc(ito.ps[ito.i]);
+   b.innerHTML=ito.show?`<div class="pass"><strong>${p} の数字</strong><div class="c" style="margin:auto"><b>${ito.num[ito.ps[ito.i]]}</b><span>お題：${esc($('#itq').value)}</span></div><p><button class="go" id="itn">覚えたので隠す</button></p></div>`
+   :`<div class="pass"><strong>${p} に端末を渡してください</strong><button class="go" id="its">${p} が見る</button></div>`;
+   return}
+  const ok=ito.ord.every((p,k)=>k===0||ito.num[ito.ord[k-1]]<ito.num[p]);
+  b.innerHTML=`<p class="say">言葉で伝え合って、小さい順に並べてください</p><ul class="list">${ito.ord.map((p,k)=>`<li><span class="n">${k+1}. ${esc(p)}${ito.open?`：<span class="${k===0||ito.num[ito.ord[k-1]]<ito.num[p]?'ok':'ng'}">${ito.num[p]}</span>`:''}</span><button class="mini" data-u="${k}" aria-label="上へ">▲</button><button class="mini" data-d="${k}" aria-label="下へ">▼</button></li>`).join('')}</ul>
+<div class="row">${ito.open?`<p class="say ${ok?'ok':'ng'}">${ok?'成功！全員の勝ちです。':'惜しい。赤い数字のところで順番がずれました。どの言葉で読み違えたか話してみてください。'}</p>`:'<button class="go" id="ito">めくる</button>'}</div>`;
+ };
+ $('#itb').onclick=e=>{
+  if(e.target.closest('#its')){ito.show=true;drawIto();return}
+  if(e.target.closest('#itn')){ito.show=false;ito.i++;drawIto();return}
+  if(e.target.closest('#ito')){ito.open=true;drawIto();return}
+  const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');
+  if(u||d){const k=+(u||d).dataset[u?'u':'d'],j=u?k-1:k+1;if(j<0||j>=ito.ord.length)return;[ito.ord[k],ito.ord[j]]=[ito.ord[j],ito.ord[k]];drawIto()}
+ };
+};
+
+/* 5 価値観カード */
+const VW=['挑戦','誠実','自由','安定','成長','美しさ','協力','正確さ','遊び心','責任','学び','独創性','信頼','スピード','丁寧さ','貢献','好奇心','自律','調和','達成','感謝','公平','楽しさ','安心','影響力','表現','探究','継続','誇り','思いやり'];
+let val={sel:[],step:1,rec:[]};
+R.val=()=>{
+ stage.innerHTML=`<h2>価値観カード</h2>
+<p class="origin">元の手法：価値観カードを選んで優先順位をつけるワーク（Wevox バリューズカードなど）。</p>
+${H('val')}${EXV('val')}
+<div class="row"><label for="vn"><b>名前</b></label><input type="text" id="vn" value="Aさん" style="max-width:220px"><label for="vq"><b>テーマ</b></label><input type="text" id="vq" value="チームで成果を出すために、自分が大事にしたいこと" style="flex:1 1 260px"></div>
+<p class="note">名前とテーマはサンプルです。30の言葉はこの試作用に選んだもので、市販のカードの言葉とは異なります。</p>
+<div id="vb"></div><div class="rec" id="vr"></div>`;
+ const txt=()=>[`【価値観カード】${$('#vn').value}`,`テーマ：${$('#vq').value}`,'大事な順：'+val.sel.join(' ＞ '),'手放した言葉：'+((val.keep||[]).filter(w=>!val.sel.includes(w)).join('、')||'なし')].concat($('#vm')&&$('#vm').value.trim()?['ひとこと：'+$('#vm').value.trim()]:[]);
+ const draw=()=>{
+  const b=$('#vb'),n=val.sel.length;
+  if(val.step<3){const lim=val.step===1?10:5,pool=val.step===1?VW:val.keep;
+   b.innerHTML=`<p class="say">${val.step===1?'気になる言葉を10枚まで':'5枚に絞ってください'}（${n}/${lim}）</p><div class="hand">${pool.map(w=>`<button class="c ${val.sel.includes(w)?'on':''}" style="min-height:72px;width:96px" data-w="${w}"><b style="font-size:20px">${w}</b></button>`).join('')}</div>
+<div class="row"><button class="go" id="vnx" ${val.step===1?(n<5?'disabled':''):(n!==5?'disabled':'')}>${val.step===1?'絞り込みへ':'並べ替えへ'}</button>${val.step===2?'<button id="vbk">選び直す</button>':''}<button id="vrs">最初からやり直す</button></div>`;
+  }else{
+   b.innerHTML=`<p class="say">大事な順に並べてください</p><ul class="list">${val.sel.map((w,k)=>`<li><span class="n">${k+1}. ${w}</span><button class="mini" data-u="${k}" aria-label="上へ">▲</button><button class="mini" data-d="${k}" aria-label="下へ">▼</button></li>`).join('')}</ul>
+<label for="vm"><b>ひとこと</b>（任意）</label><input type="text" id="vm" placeholder="例：信頼が一番。現場では任せ合えないと回らないから">
+<div id="vcard"></div>
+<div class="row"><button class="go" id="vcp">共有テキストをコピー</button><button id="vsv">記録して次の人へ</button><button id="vrs">最初からやり直す</button></div>`;
+   const card=()=>{$('#vcard').innerHTML=`<div class="sharecard">${txt().map((l,i)=>i?`<p>${esc(l)}</p>`:`<b>${esc(l)}</b>`).join('')}</div>`};
+   card();$('#vm').oninput=card;
+  }
+  $('#vr').innerHTML=val.rec.length?`<h3>記録（テーマ：${esc($('#vq').value)}）</h3><ul class="list">${val.rec.map(r=>`<li><span class="n">${esc(r.n)}</span><span>${r.w.join(' ＞ ')}</span></li>`).join('')}</ul>`:'';
+ };
+ $('#vb').onclick=e=>{
+  const c=e.target.closest('[data-w]');
+  if(c){const w=c.dataset.w,i=val.sel.indexOf(w),lim=val.step===1?10:5;if(i>=0)val.sel.splice(i,1);else if(val.sel.length<lim)val.sel.push(w);draw();return}
+  if(e.target.closest('#vnx')){if(val.step===1){val.keep=[...val.sel];val.sel=val.sel.length===5?[...val.sel]:[];}val.step++;draw();return}
+  if(e.target.closest('#vbk')){val.step=1;val.sel=[...val.keep];draw();return}
+  if(e.target.closest('#vrs')){val={sel:[],step:1,rec:val.rec};draw();return}
+  if(e.target.closest('#vcp')){copy(e.target,txt().join('\n'));return}
+  if(e.target.closest('#vsv')){val.rec.unshift({n:$('#vn').value||'名前なし',w:[...val.sel]});val={sel:[],step:1,rec:val.rec};draw();return}
+  const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');
+  if(u||d){const k=+(u||d).dataset[u?'u':'d'],j=u?k-1:k+1;if(j<0||j>=val.sel.length)return;[val.sel[k],val.sel[j]]=[val.sel[j],val.sel[k]];draw();const m=$('#vm');}
+ };
+ draw();
+};
+
+/* 6 発想・制約カード */
+const OS=['一番目立たせたい場所を、あえて暗くしてみる','光ではなく、影を主役にする','色を1色だけにする','動きを止めてみる','逆の順番でやってみる','半分にする','最初に捨てた案を、もう一度机に戻す','通りすがりの人の目で見る','子どもに説明するとしたら、何と言う？','隣の部署ならどうする？','季節を変えてみる','手で触れられるとしたら？','一番小さな単位から考える','やらないことを3つ決める','時間を10分の1にする','一番古いやり方を使う','音を消して考える','失敗を「わざと」に見せるには？','見る人が動くとしたら？','終わった後に何が残るか'];
+const CS=['予算が半分','電源は1系統だけ','施工は2日','器具は10台まで','色は白だけ','操作はボタン1つ','雨の日に使う','子どもが操作する','音は使えない','演出は30秒以内','昼間でも見せたい','既存の器具だけで'];
+let os={h:[]};
+R.os=()=>{
+ stage.innerHTML=`<h2>発想・制約カード</h2>
+<p class="origin">元の手法：Brian Eno と Peter Schmidt の「Oblique Strategies」（1975年）。行き詰まったら1枚引いて、書かれた指示から考え直す。</p>
+${H('os')}${EXV('os')}
+<label for="osq"><b>お題</b></label><input type="text" id="osq" value="冬の遊園地の入口を、もっと記憶に残る場所にする">
+<p class="note">お題はサンプルです。</p>
+<div class="row"><button class="go" id="osa">発想カードを引く</button><button class="go" id="osb" style="background:var(--ink);border-color:var(--ink);color:var(--bg)">制約カードを引く</button><button id="osr">リセット</button></div>
+<div id="osc"></div><div class="rec" id="osh"></div>`;
+ const draw=(t,k)=>{
+  if(t){os.h.unshift({t,k});}
+  $('#osc').innerHTML=os.h[0]?`<div class="big ${os.h[0].k==='c'?'k':''}">${esc(os.h[0].t)}</div>`:'<div class="big" style="opacity:.25">ここにカードが出ます</div>';
+  $('#osh').innerHTML=os.h.length>1?`<h3>引いたカード</h3><ul class="list">${os.h.slice(1).map(x=>`<li><span class="n">${x.k==='c'?'制約':'発想'}</span><span>${esc(x.t)}</span></li>`).join('')}</ul>`:'';
+ };
+ $('#osa').onclick=()=>draw(OS[Math.floor(Math.random()*OS.length)],'o');
+ $('#osb').onclick=()=>draw(CS[Math.floor(Math.random()*CS.length)],'c');
+ $('#osr').onclick=()=>{os.h=[];draw()};
+ draw();
+};
+
+/* ===== v0.6 追加：振り返る・次に生かす ほか ===== */
+G.push(
+ {id:'ho',name:'ひとつの受け渡し、二つの見え方',sub:'渡した側と受け取った側の前提を並べる',fmt:'compare',kind:'app',top:['retro','learn'],modes:['lead'],who:['全員'],min:20,time:'20分',people:'3〜5人',prep:1,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'重大事故の調査、人事上の対立、当事者が題材にすることに同意できない場面',th:['exp','psafe']},
+ {id:'rep',name:'うまくいった条件の再現',sub:'成功を支えた条件を、次の案件でも作る',fmt:'sheet',kind:'app',top:['retro','team'],modes:['lead','pair','self'],who:['全員'],min:20,time:'20〜30分',people:'1人から6人',prep:0,dev:'共有画面1台（ひとりでも可）',one:1,kit:0,mat:'試作',not:'失敗の原因をはっきりさせる必要がある場面',th:['ai','exp']},
+ {id:'aar',name:'AAR（アフター・アクション・レビュー）',sub:'4つの問いで短く振り返る',fmt:'talk',kind:'field',top:['retro'],modes:['lead'],who:['全員','管理職'],min:25,time:'15〜30分',people:'3〜10人',prep:1,dev:'紙かホワイトボード（アプリは手順とタイマー）',one:1,kit:0,mat:'試作',not:'責任追及や人事評価の場',th:['exp','psafe']},
+ {id:'w3',name:'What? So What? Now What?',sub:'事実 → 意味 → 次の一歩',fmt:'talk',kind:'field',top:['retro','decide'],modes:['lead','pair'],who:['全員'],min:25,time:'10〜45分',people:'2〜20人',prep:0,dev:'紙・付箋（アプリは手順とタイマー）',one:1,kit:0,mat:'試作',not:'すぐに結論を出す必要がある緊急対応',th:['exp','ladder']},
+ {id:'pm',name:'始める前の失敗会議（プレモータム）',sub:'失敗したと仮定して、先に手を打つ',fmt:'talk',kind:'field',top:['retro','decide'],modes:['lead'],who:['全員','管理職'],min:25,time:'20〜30分',people:'3〜10人',prep:1,dev:'紙・付箋（アプリは手順とタイマー）',one:1,kit:0,mat:'試作',not:'計画がまだない段階、中止がすでに決まった案件',th:['hind','psafe']},
+ {id:'lt',name:'光の提案、条件を一つ変えたら？',sub:'条件が変わったとき、何を守り何を変えるか',fmt:'compare',kind:'app',top:['idea','light'],modes:['lead'],who:['全員','新人','若手'],min:20,time:'20分',people:'3〜6人',prep:1,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'正しい計算や安全判断を確定する場、画面だけで実際の光を評価する場',th:[]}
+);
+TH.push(
+ {id:'ai',name:'アプリシエイティブ・インクワイアリー',by:'David L. Cooperrider ほか（1980年代〜）',sum:'問題点を探して直すのではなく、うまくいっているときの理由を探り、それを広げることで組織を変えていく考え方です。',pts:['うまくいった経験を聞くところから始める','「何が問題か」より「何があるとうまくいくか」を問う','問いの向け方が、組織の向かう先に影響する'],at:'「うまくいった条件の再現」の土台です。失敗の振り返りだけでは見えない、続けるべきことが見つかります。',src:'Cooperrider, D. L. & Whitney, D. ほか（具体的な文献は要確認）。起源はクリーブランド・クリニックの組織診断（1980年代初め）とされる。'},
+ {id:'hind',name:'予見的後知恵（プロスペクティブ・ハインドサイト）',by:'Mitchell, Russo, Pennington（1989）／Gary Klein（2007）',sum:'これから起きることを「もう起きた」と仮定して考えると、理由を思いつきやすくなる、という知見です。これを使ったのがプレモータムです。',pts:['「失敗するかも」ではなく「失敗した」と仮定する','「すでに起きた」と考えると、理由を多く思いつけるという研究がある','言いにくいリスクを出しやすくなる'],at:'案件の始めに使い、前回の振り返りの学びを持ち込む場にもできます。',src:'Klein, G. (2007). Performing a Project Premortem. Harvard Business Review. Mitchell, D. J., Russo, J. E., & Pennington, N. (1989)（書誌の詳細は要確認）。'},
+ {id:'ladder',name:'推論のはしご',by:'Chris Argyris（ピーター・センゲ『学習する組織』で広まる）',sum:'人は、見たことから意味を選び、思い込みを足し、結論や行動に一気に駆け上がりがちだ、という考え方です。はしごを一段ずつ確かめると、すれ違いが減ります。',pts:['事実（何を見たか）','解釈（それをどう受け取ったか）','結論と行動（だから何をするか）'],at:'What? So What? Now What? は、このはしごを一段ずつ上がる手順になっています。',src:'Argyris, C.／Senge, P. (1990). The Fifth Discipline（書誌の詳細は要確認）。'}
+);
+TH.find(t=>t.id==='exp').at='振り返りの場で「出来事を話す」だけで終わらず、「次に何を試すか」まで進むための土台です。AAR、What? So What? Now What?、ひとつの受け渡し・二つの見え方は、それぞれこの循環の一部を助けます。';
+Object.assign(I,{
+ ho:{bg:'米陸軍のAAR（アフター・アクション・レビュー）や、NASAが紹介している「Pause and Learn」など、出来事とその背景を対話で振り返る考え方を参考にした、社内向けの独自ワークです。効果は検証していません。近い研究として、医療の申し送りの型（I-PASS）を導入して、防げたはずの有害事象が減ったという報告があります（Starmer ほか、NEJM 2014）。',
+  use:['最近あった小さな受け渡し（図面、機材リスト、施主の要望など）の振り返り','部署をまたぐ引き継ぎの改善'],
+  why:['「誰が悪かったか」ではなく「前提がどう違ったか」を見るので、責める話になりにくい','並べると、どちらも筋が通っていたのに食い違ったことが分かる','最後に「次に変えること」を1つだけ決めるので、行動につながる'],
+  at:['案件後の振り返りの入口。大型案件がなくても、小さな受け渡しで試せる','設計・施工・制御の間の受け渡し'],
+  care:['名前は書かない。「知らなかった人」の一覧を作らない','当事者2人の同意がない出来事は題材にしない','責任追及に傾いたら、進行役が止める']},
+ rep:{bg:'アプリシエイティブ・インクワイアリー（AI）という、うまくいっていることから組織を変えていく考え方を参考にした独自ワークです。AIは1980年代初め、クリーブランド・クリニックの組織診断から生まれたとされます。',
+  use:['案件がうまくいった後の振り返り','チームの強みの確認'],
+  why:['失敗の振り返りだけでは、続けるべきことが残らない','成功を「あの人がすごかった」ではなく「条件」として書くので、ほかの案件でも再現しやすい'],
+  at:['うまくいった案件の段取りを、次の案件に持ち込む','新人に「うまくいく現場の条件」を伝える材料'],
+  care:['特定の人の美談だけで説明しない','うまくいかなかった案件の話を禁じる場にはしない']},
+ aar:{bg:'1970年代に米陸軍が、兵士が失敗と成功の両方から学ぶために開発した振り返りの方法です。その後、多くの企業が取り入れました。一方で、企業のAARは1回きりの会議で終わると、同じ失敗を何度も「発見」しがちだという指摘もあります（HBR 2005「Learning in the Thick of It」）。',
+  use:['訓練や案件の直後の短い振り返り','定期的な振り返り会'],
+  why:['「狙い」と「実際」を比べるので、話が感想で終わりにくい','リーダーも振り返る側に入るので、立場の差が出にくい'],
+  at:['大型案件の振り返りの型として','前回のAARの「次はどうする」を、次の案件のキックオフで読み返す'],
+  care:['責任追及や評価の場にしない','記録を残して、次の案件の始めに読み返さないと、学びが続かない']},
+ w3:{bg:'Liberating Structures という、会議や対話の33の型の1つです。組織学習の研究者クリス・アージリスの「推論のはしご」に着想を得ています。スクラムの振り返りなどで広く使われています。',
+  use:['出来事の後の振り返り','会議の締めくくりの短い振り返り'],
+  why:['事実・意味・次の一歩を分けるので、いきなり結論や文句に飛ばない','短くも長くもできる（10分〜1時間程度）'],
+  at:['「文句は出るが学びにならない」振り返りへの対策','打ち合わせの最後の10分'],
+  care:['急ぎすぎない。振り返りの時間を削らない','事実と解釈を混ぜない']},
+ pm:{bg:'心理学者のゲイリー・クラインが、2007年にハーバード・ビジネス・レビューで紹介した方法です。「失敗した」と仮定してから理由を考えると、普段は言いにくいリスクが出やすくなります。',
+  use:['プロジェクトの開始時','大きな判断の前'],
+  why:['「失敗するかも」ではなく「失敗した」と仮定すると、理由を思いつきやすくなる','言いにくいことを言うのが「上手い」とされる場になる'],
+  at:['案件キックオフ','前回の振り返りの学びを読み返す場として使う（振り返りと次の案件をつなぐ）'],
+  care:['新しい企画をつぶす会にしない。必ず対策まで扱う','リーダーから率直に話す']},
+ lt:{bg:'シナリオを使って、案が条件の変化に耐えるかを確かめる考え方を参考にした、社内向けの独自ワークです。長期のシナリオプランニングを再現するものではなく、効果は検証していません。',
+  use:['新しい企画会議','若手の提案練習'],
+  why:['最初の案を残したまま条件を変えるので、「何を守り、何を変えたか」が比べられる','判断の違いが、好みではなく理由として話せる'],
+  at:['演出案のブラッシュアップ','施主の条件変更への備え'],
+  care:['画面の上だけで光の良し悪しを決めない','制約に耐えることだけでなく、条件を交渉する選択肢も残す']}
+});
+Object.assign(HW,{
+ ho:[['3〜5人','20分＋準備20〜30分'],[['出来事を選ぶ','最近の小さな受け渡しを1件。当事者2人の同意を取る'],['前提を並べる','渡した側・受け取った側が、当時前提にしていたことを書く'],['違いを確かめる','並べて、どこが違ったかを話す'],['次を決める','次の受け渡しで変えることを1つだけ決める']]],
+ rep:[['1人から6人','20〜30分'],[['場面を選ぶ','うまくいった場面を1つ'],['条件を書く','それを支えた条件を、人・段取り・道具・タイミングなどで'],['再現できるか','次の案件でも作れるかを1つずつ考える'],['持ち帰る','次に作る条件を1つ選ぶ']]],
+ lt:[['3〜6人','20分＋準備30〜60分'],[['条件を確認','案件と条件を読む'],['最初の案','案と、守りたいことを書く'],['条件を変える','変更条件を1枚引く'],['案を直す','守ったこと・変えたことを書く'],['比べる','前後を並べ、仕事で試すことを決める']]]
+});
+Object.assign(EX,{
+ ho:{lead:'出来事：本番前の機材リストを、設計から現場へ渡した',cards:[['渡した側','最新版は共有フォルダにある'],['受け取った側','添付が最新版だと思った']],talk:[['違い','「最新版の場所」の前提が食い違っていた。どちらも筋は通っていた'],['次に変えること','ファイル名に日付を入れ、渡すときに「これが最新版」と一言添える'],['確かめる時期','次の案件のキックオフ']]},
+ rep:{lead:'うまくいった場面：短い工期で、点灯試験が一度で通った',cards:[['段取り','前日に全員で手順を読んだ'],['情報','図面が1か所にまとまっていた'],['人','制御担当が最初から現場にいた']],talk:[['再現できる？','手順の読み合わせは「作れる」、制御担当の常駐は「工夫すれば」'],['持ち帰る','次の案件でも、前日に手順を読み合わせる']]},
+ aar:{lead:'例：イベントの初日の振り返り（15分）',cards:[['狙い','18時に全灯'],['実際','18時12分に全灯'],['理由','最終確認が1つ後ろにずれた']],talk:[['続けること','前日の通し確認'],['変えること','最終確認を開場の30分前に前倒しする'],['読み返す場所','次のイベントのキックオフ資料に貼る']]},
+ w3:{lead:'例：打ち合わせ後の10分',cards:[['What?','施主が3回、色温度について質問した'],['So What?','サンプルの見せ方が伝わっていなかった'],['Now What?','次回は実機で2案を並べて見せる']],talk:[['ポイント','いきなり「説明が下手だった」と結論に飛ばず、見たことから順に上がる']]},
+ pm:{lead:'例：冬のライトアップ案件のキックオフ',cards:[['失敗の理由','電源工事が間に合わなかった'],['失敗の理由','施主の確認者が途中で変わった'],['失敗の理由','雨で見え方が変わった']],talk:[['手を打つ','電源工事の日程を最初の打ち合わせで確定する'],['前回の学び','前回のAARの「最終確認を前倒し」をここで読み返した']]},
+ lt:{lead:'案件：公園入口の冬の演出',cards:[['最初の案','ゲートを明るく照らす'],['変更条件','設置できる場所が半分に'],['直した案','足元の数台で、くぐった瞬間に光が広がる']],talk:[['守ったこと','入口で「わくわくする」最初の印象'],['変えたこと','明るさで見せる → 変化で見せる'],['仕事で試すこと','次の提案で「条件が変わったら」の案も1つ添える']]}
+});
+/* 共通部品：セクション、入力、共有 */
+const sec=(n,t,m,inner,cls='')=>`<section class="blk ${cls}"><h3><span class="num">${n}</span>${t}${m?` <button class="mini" data-tmr="${m}">${m}分</button>`:''}</h3>${inner}</section>`;
+const ta=(id,label,val,ph='',rows=3)=>`<label for="${id}">${label}</label><textarea id="${id}" rows="${rows}" placeholder="${esc(ph)}">${esc(val||'')}</textarea>`;
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function shareSet(box,title,get,defOff=[]){
+ const off={};defOff.forEach(l=>off[l]=true);
+ const draw=()=>{const it=get().filter(([,v])=>v&&String(v).trim());
+  const txt=[`【${title}】${today()}`].concat(it.filter(([l])=>!off[l]).map(([l,v])=>`■ ${l}\n${v}`)).join('\n\n');
+  box.innerHTML=`<h3>共有する内容を選ぶ</h3><p class="note">チェックを外した項目は、コピーする文章に入りません。Slack、メール、Notionなど、どこにでも貼れます。</p><div class="row">${it.map(([l])=>`<label class="chk"><input type="checkbox" data-off="${esc(l)}" ${off[l]?'':'checked'}> ${esc(l)}</label>`).join('')||'<span class="note">まだ入力がありません</span>'}</div><pre class="sharepre">${esc(txt)}</pre><div class="row"><button class="go" data-cp>結果をコピー</button></div>`;
+  box.querySelectorAll('[data-off]').forEach(c=>c.onchange=()=>{off[c.dataset.off]=!c.checked;draw()});
+  box.querySelector('[data-cp]').onclick=e=>copy(e.target,txt);
+ };
+ return draw;
+}
+/* ひとつの受け渡し、二つの見え方 */
+let hoS={};
+R.ho=()=>{
+ stage.innerHTML=`<h2>ひとつの受け渡し、二つの見え方</h2><p class="origin">AARやNASAの「Pause and Learn」を参考にした、社内向けの独自ワーク（効果は未検証）。</p>
+${H('ho')}${EXV('ho')}
+${sec(1,'出来事を1つだけ選ぶ',3,ta('hoev','何を、どこからどこへ渡したか（人の名前は書かない）',hoS.ev,'例：本番前の機材リストを、設計から現場へ渡した',2)+`<label class="chk"><input type="checkbox" id="hook" ${hoS.ok?'checked':''}> 当事者2人が、この出来事を題材にすることに同意している</label>`)}
+${sec(2,'当時の前提を並べる',6,`<div class="cols"><div>${ta('hoa','<b>渡した側</b>が前提にしていたこと（1行に1つ）',hoS.a,'例：最新版は共有フォルダにある、と伝わっていると思っていた',5)}</div><div>${ta('hob','<b>受け取った側</b>が前提にしていたこと（1行に1つ）',hoS.b,'例：添付された図面が最新版だと思っていた',5)}</div></div><p class="note">はっきりしないことは「（不明）」「（記憶が違う）」と書いて残して構いません。</p>`)}
+${sec(3,'違いを確かめる',5,`<div id="hocmp"></div>`+ta('hod','違っていた前提（話し合って合意したものだけ）',hoS.d,'',3))}
+${sec(4,'次の受け渡しで変えることを1つ決める',6,ta('hon','変えること',hoS.n,'例：ファイル名に日付を入れ、渡すときに「これが最新版」と一言添える',2)+`<div class="cols"><div><label for="how">担当（本人が合意した場合だけ）</label><input type="text" id="how" value="${esc(hoS.w||'')}"></div><div><label for="hot">確かめる時期（任意）</label><input type="text" id="hot" value="${esc(hoS.t||'')}" placeholder="例：次の案件のキックオフ"></div></div>`)}
+<section class="blk share" id="hosh"></section>
+<div class="row"><button id="hors">入力を消して最初から</button></div>`;
+ const v=id=>$('#'+id).value;
+ const cmp=()=>{const a=lines(v('hoa')),b=lines(v('hob'));$('#hocmp').innerHTML=a.length||b.length?`<div class="cols cmp"><div><b>渡した側</b><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b>受け取った側</b><ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:'<p class="note">2で書いた前提が、ここに並びます。</p>'};
+ const sh=shareSet($('#hosh'),'ひとつの受け渡し、二つの見え方',()=>[['出来事',v('hoev')],['渡した側の前提',v('hoa')],['受け取った側の前提',v('hob')],['違っていた前提',v('hod')],['次に変えること',v('hon')],['担当',v('how')],['確かめる時期',v('hot')]]);
+ stage.oninput=()=>{hoS={ev:v('hoev'),ok:$('#hook').checked,a:v('hoa'),b:v('hob'),d:v('hod'),n:v('hon'),w:v('how'),t:v('hot')};cmp();sh()};
+ $('#hors').onclick=()=>{hoS={};R.ho()};
+ cmp();sh();
+};
+/* うまくいった条件の再現 */
+let repS={ev:{}};
+R.rep=()=>{
+ stage.innerHTML=`<h2>うまくいった条件の再現</h2><p class="origin">アプリシエイティブ・インクワイアリーの考え方を参考にした独自ワーク（効果は未検証）。</p>
+${H('rep')}${EXV('rep')}
+${sec(1,'うまくいった場面を1つ選ぶ',5,ta('rsc','どんな場面が、どううまくいったか',repS.sc,'例：短い工期で、点灯試験が一度で通った',2))}
+${sec(2,'それを支えた条件を書く',7,ta('rc','条件（1行に1つ）。人の名前より「何があったか」で',repS.c,'例：前日に全員で手順を読んだ\n例：図面が1か所にまとまっていた',5)+'<p class="note">切り口の例：段取り／情報／道具・機材／タイミング／人の関わり方</p>')}
+${sec(3,'次の案件でも作れるか',7,'<div id="rrows"></div>')}
+${sec(4,'持ち帰る条件を1つ選ぶ',3,ta('rt','次に作る条件と、使う場面',repS.t,'例：次の案件でも、前日に手順を読み合わせる',2))}
+<section class="blk share" id="rsh"></section>
+<div class="row"><button id="rrs">入力を消して最初から</button></div>`;
+ const v=id=>$('#'+id).value,OPT=['作れる','工夫すれば作れる','難しい'];
+ const rows=()=>{const cs=lines(v('rc'));$('#rrows').innerHTML=cs.length?cs.map((c,i)=>{const e=repS.ev[c]||{};return `<div class="rrow"><b>${esc(c)}</b><select data-rs="${i}" aria-label="再現できるか">${['',...OPT].map(o=>`<option ${e.s===o?'selected':''} value="${o}">${o||'選ぶ'}</option>`).join('')}</select><input type="text" data-rh="${i}" value="${esc(e.h||'')}" placeholder="どうやって作る？"></div>`}).join(''):'<p class="note">2で書いた条件が、ここに並びます。</p>'};
+ const col=()=>{const cs=lines(v('rc'));cs.forEach((c,i)=>{const s=stage.querySelector(`[data-rs="${i}"]`),h=stage.querySelector(`[data-rh="${i}"]`);if(s)repS.ev[c]={s:s.value,h:h.value}})};
+ const sh=shareSet($('#rsh'),'うまくいった条件の再現',()=>[['うまくいった場面',v('rsc')],['支えた条件',lines(v('rc')).map(c=>{const e=repS.ev[c]||{};return `- ${c}${e.s?`（${e.s}${e.h?`：${e.h}`:''}）`:''}`}).join('\n')],['持ち帰る条件',v('rt')]]);
+ stage.oninput=e=>{col();repS.sc=v('rsc');repS.c=v('rc');repS.t=v('rt');if(e.target.id==='rc')rows();sh()};
+ stage.onchange=e=>{if(e.target.dataset.rs!==undefined){col();sh()}};
+ $('#rrs').onclick=()=>{repS={ev:{}};R.rep()};
+ rows();sh();
+};
+/* 光の提案、条件を一つ変えたら？ */
+const LC=['設置できる場所が半分になる','電源が1系統だけになる','予算が半分になる','雨の日も同じ印象にしたい','昼間にも魅力を出したい','来場者が想定の3倍になる','器具は10台まで','近隣から「まぶしい」と声が出た','施工が2日しかない','音が使えない','子どもが操作する','既存の器具だけで'];
+let ltS={hist:[],c:'公園入口の冬の演出。来場者が最初にくぐるゲートまわり。夕方から22時まで点灯。'};
+R.lt=()=>{
+ stage.innerHTML=`<h2>光の提案、条件を一つ変えたら？</h2><p class="origin">シナリオで案の強さを確かめる考え方を参考にした、社内向けの独自ワーク（効果は未検証）。</p>
+${H('lt')}${EXV('lt')}
+${sec(1,'案件と条件を確認する',3,ta('lc','案件の説明',ltS.c,'',2)+'<p class="note">サンプルの案件です。実際の案件名は入れず、架空の説明か、社内で共有してよい範囲で書いてください。</p>')}
+${sec(2,'最初の案',5,`<div class="cols"><div>${ta('lp','案（短く）',ltS.p,'例：ゲートを明るく照らして目立たせる',3)}</div><div>${ta('lk','守りたいこと',ltS.k,'例：入口で「わくわくする」最初の印象',3)}</div></div>`)}
+${sec(3,'条件を一つ変える',0,`<div class="row"><button class="go" id="ldraw">変更条件を1枚引く</button><input type="text" id="lx" value="${esc(ltS.x||'')}" placeholder="引くか、自分たちで書く" style="flex:1 1 240px"></div>`)}
+${sec(4,'案を直す',5,ta('lp2','直した案',ltS.p2,'',3)+`<div class="cols"><div>${ta('lkept','守ったこと',ltS.kp,'',2)}</div><div>${ta('lchg','変えたこと',ltS.ch,'',2)}</div></div>`)}
+${sec(5,'前後を比べる',5,'<div id="lcmp"></div>'+ta('ltry','仕事で試すこと（任意）',ltS.tr,'例：次の提案で「条件が変わったら」の案も1つ添える',2)+'<div class="row"><button id="lnext">この結果を残して、別の条件でもう一度</button></div>')}
+<div id="lhist"></div>
+<section class="blk share" id="lsh"></section>
+<div class="row"><button id="lrs">入力を消して最初から</button></div>`;
+ const v=id=>$('#'+id).value;
+ const cmp=()=>{$('#lcmp').innerHTML=`<div class="cols cmp"><div><b>変える前</b><p>${esc(v('lp'))||'—'}</p><small>守りたいこと：${esc(v('lk'))||'—'}</small></div><div><b>変えた後</b>${v('lx')?`<p class="note">条件：${esc(v('lx'))}</p>`:''}<p>${esc(v('lp2'))||'—'}</p><small>守ったこと：${esc(v('lkept'))||'—'}／変えたこと：${esc(v('lchg'))||'—'}</small></div></div>`;
+  $('#lhist').innerHTML=ltS.hist.length?`<div class="rec"><h3>これまでの条件</h3><ul class="list">${ltS.hist.map(h=>`<li><span class="n">${esc(h.x)}</span><span>${esc(h.p2)}</span><span class="note">守った：${esc(h.kp)}／変えた：${esc(h.ch)}</span></li>`).join('')}</ul></div>`:''};
+ const save=()=>{Object.assign(ltS,{c:v('lc'),p:v('lp'),k:v('lk'),x:v('lx'),p2:v('lp2'),kp:v('lkept'),ch:v('lchg'),tr:v('ltry')})};
+ const sh=shareSet($('#lsh'),'光の提案、条件を一つ変えたら？',()=>[['案件',v('lc')],['最初の案',v('lp')],['守りたいこと',v('lk')],['これまでの条件と案',ltS.hist.map(h=>`- 条件「${h.x}」→ ${h.p2}（守った：${h.kp}／変えた：${h.ch}）`).join('\n')],['変更条件',v('lx')],['直した案',v('lp2')],['守ったこと',v('lkept')],['変えたこと',v('lchg')],['仕事で試すこと',v('ltry')]]);
+ stage.oninput=()=>{save();cmp();sh()};
+ $('#ldraw').onclick=()=>{const rest=LC.filter(x=>x!==v('lx'));$('#lx').value=rest[Math.floor(Math.random()*rest.length)];save();cmp();sh()};
+ $('#lnext').onclick=()=>{save();if(!ltS.x&&!ltS.p2)return;ltS.hist.push({x:ltS.x||'（条件なし）',p2:ltS.p2||'',kp:ltS.kp||'',ch:ltS.ch||''});Object.assign(ltS,{x:'',p2:'',kp:'',ch:''});R.lt()};
+ $('#lrs').onclick=()=>{ltS={hist:[],c:''};R.lt()};
+ cmp();sh();
+};
+/* 実地で行うワーク */
+const FW={
+ aar:{need:['最初に狙っていた結果が分かるもの（企画書、工程表など）','ホワイトボードか模造紙、付箋'],steps:[['狙いを確かめる',3,'最初に何を目指していたか（目標や基準）を確認する','何が起きるはずだった？'],['実際を並べる',7,'実際に起きたことを、評価をはさまずに時系列で出す','実際に何が起きた？'],['違いの理由を探す',10,'狙いと実際の差について理由を出し合う。人ではなく、条件や段取りに目を向ける','なぜ違った？'],['次を決める',5,'続けることと変えることを決め、次の案件の始めに読み返す場所を決める','次はどうする？']],tips:['リーダーも自分の判断を振り返る側に入る','記録は次の案件のキックオフで読み返す。読み返さないと、同じ失敗をまた「発見」することになる','誰が悪かったかを決める場にしない']},
+ w3:{need:['付箋とペン','ホワイトボードか模造紙（3つの欄を作る）'],steps:[['What?（何があった）',5,'事実と観察だけを出す。解釈はまだ入れない','何を見た？ 何が起きた？'],['So What?（それは何を意味する）',10,'出た事実から、パターン、気づき、仮説を探す','そこから何が言える？'],['Now What?（では次に何をする）',10,'次の一歩を具体的に決める','次に何をする？']],tips:['まずひとりで書き、ペア、全体と広げると話しやすい','事実と解釈を混ぜない（推論のはしごを一段ずつ上がる）','会議の締めなら、全体で10分でもできる']},
+ pm:{need:['計画の概要（1枚）','付箋とペン','前回の振り返りの記録（あれば）'],steps:[['計画を確認する',3,'これから始める案件の計画を共有する',''],['失敗したと仮定する',2,'「この案件は大失敗に終わった」と宣言する','なぜ失敗した？'],['理由を書き出す',5,'各自が黙って、失敗した理由を書けるだけ書く',''],['ひとつずつ出す',8,'1人1つずつ順番に読み上げ、全部出るまで回す。リーダーから始める',''],['手を打つ',7,'大きそうな理由を選んで、今できる対策を決める。前回の振り返りの記録もここで読み返す','']],tips:['言いにくいことを言うのが「上手い」とされる場にする','新しい企画をつぶす会にしない。必ず対策まで扱う','前回の振り返りの「次はどうする」をここで読み返すと、学びがつながる']}
+};
+const fS={};
+function field(id){
+ const g=G.find(x=>x.id===id),f=FW[id];fS[id]=fS[id]||[];
+ stage.innerHTML=`<h2>${g.name}</h2><p class="origin">${I[id].bg.split('。')[0]}。</p>
+<div class="fieldnote">これは実地で行うワークです。アプリには手順とタイマーだけがあります。話し合いは紙やホワイトボードで行ってください。</div>
+${EXV(id)}
+<div class="lead"><b>準備するもの</b>${li(f.need)}</div>
+<ol class="fsteps">${f.steps.map(([t,m,d,q],i)=>`<li><div class="fh"><b>${t}</b><button class="mini" data-tmr="${m}">${m}分のタイマー</button></div><p>${d}</p>${q?`<p class="say">${q}</p>`:''}<textarea rows="2" data-memo="${i}" placeholder="メモ（任意）" aria-label="${t}のメモ">${esc(fS[id][i]||'')}</textarea></li>`).join('')}</ol>
+<div class="lead"><b>進めるときのコツ</b>${li(f.tips)}</div>
+<div class="row"><button class="go" id="fcp">メモをコピー</button><button id="frs">メモを消す</button></div>`;
+ stage.oninput=e=>{const i=e.target.dataset.memo;if(i!==undefined)fS[id][i]=e.target.value};
+ $('#fcp').onclick=e=>copy(e.target,[`【${g.name}】${today()}`].concat(f.steps.map(([t],i)=>(fS[id][i]||'').trim()?`■ ${t}\n${fS[id][i].trim()}`:'').filter(Boolean)).join('\n\n'));
+ $('#frs').onclick=()=>{fS[id]=[];field(id)};
+}
+R.aar=()=>field('aar');R.w3=()=>field('w3');R.pm=()=>field('pm');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tmr]');if(b)setTimer(+b.dataset.tmr,true)});
+
+/* ===== v0.7 追加：仕事カードソート ===== */
+G.push({id:'jcs',name:'仕事カードソート',sub:'惹かれる仕事・惹かれない仕事を分けて話す',fmt:'card',kind:'app',top:['career','self','meaning'],modes:['self','pair','lead'],who:['全員','新人','若手','中堅'],min:20,time:'20〜30分',people:'1人から（面談なら2人）',prep:0,dev:'各自（1台でも可）',one:1,kit:0,mat:'試作',not:'人事配置や評価を決める場（本人の気づきのためのワーク）',th:['cardsort','sdt'],cc:1});
+G.find(x=>x.id==='mm').cc=1;G.find(x=>x.id==='val').cc=1;
+TH.push({id:'cardsort',name:'職業カードソート（質的アセスメント）',by:'労働政策研究・研修機構（JILPT）「OHBYカード」ほか',sum:'職業が書かれたカードを分けたり並べ替えたりしながら、自分の興味や大事にしていることを、自分の言葉で組み立てていく方法です。検査のように点数で診断するのではなく、対話のきっかけとして使います。',pts:['「選ぶ」「選ばない」「考え中」に分ける','選んだ理由・選ばなかった理由を話す','相談者と支援者の対話を進める道具として使う'],at:'「仕事カードソート」は、職業の代わりに社内の仕事をカードにした応用です。OHBYカードそのものではありません。',src:'労働政策研究・研修機構「新版OHBYカード」（2024年改訂、48枚）。下村英雄「『新版OHBYカード』とキャリアコンサルティング」第135回労働政策フォーラム（2024年11月28日）。'});
+const JC=[
+ ['企画・提案',[['施主へのヒアリング','何を望んでいるかを聞き出す'],['コンセプトづくり','光で何を伝えるかを言葉にする'],['提案資料・プレゼン','案を伝わる形にする'],['照明パース・イメージ制作','完成の見え方を絵にする'],['見積もり','費用を積み上げる'],['コンペへの参加','勝つための案を練る']]],
+ ['設計',[['照明計画','どこに、どんな光を置くか'],['器具の選定','性能・価格・納期で選ぶ'],['図面作成','配置図・系統図を描く'],['照度・配光の検討','明るさを数字で確かめる'],['電源・配線の計画','電気の流れを組む'],['設計者・ゼネコンとの調整','図面のすり合わせ']]],
+ ['制御・プログラミング',[['制御システムの構成','機器のつなぎ方を決める'],['演出のプログラミング','光の動きを作る'],['音楽と光の同期','曲に合わせて演出を組む'],['タイマー・スケジュール設定','いつ点けていつ消すか'],['新しい機材や技術の検証','使えるか試す'],['ツールやアプリの自作','作業を楽にする道具を作る']]],
+ ['現場・施工',[['現場の段取り','人・物・時間を手配する'],['機材の搬入・設置','運び、取り付ける'],['結線・通線確認','つながっているかを確かめる'],['点灯試験・調整','現場で見え方を直す'],['夜間・本番の立ち会い','その場で対応する'],['トラブル対応','止まったものを動かす']]],
+ ['運用・保守',[['施主への操作説明','使い方を教える'],['マニュアル作成','引き継げる形に残す'],['定期点検・修理','長く使えるように保つ'],['季節ごとの演出替え','運用中の見せ方を変える'],['問い合わせ対応','困りごとに答える']]],
+ ['人と組織',[['部署間の調整','つなぐ、通訳する'],['協力会社とのやり取り','外の人と動く'],['後輩への指導','教える、任せる'],['案件の振り返り','次に生かす'],['勉強会・ナレッジ共有','知っていることを広げる'],['採用・会社説明','仲間を増やす']]],
+ ['管理・その他',[['工程管理','スケジュールを守る'],['予算管理','お金を守る'],['書類・申請','手続きを通す'],['安全管理','事故を防ぐ'],['展示会・広報','会社を外に見せる'],['光の作品づくり','自分たちの表現をする'],['新しい事業を考える','次の仕事を作る']]]
+];
+const PILE=[['y','惹かれる'],['n','惹かれない'],['m','考え中']];
+let jcS={p:{},star:[],why:{},nwhy:{},more:'',less:'',add:[],note:''};
+R.jcs=()=>{
+ const all=()=>JC.flatMap(([g,cs])=>cs.map(c=>c[0])).concat(jcS.add);
+ const cnt=k=>all().filter(n=>jcS.p[n]===k).length;
+ const card=(n,d)=>{const k=jcS.p[n]||'';return `<div class="jc ${k}"><b>${esc(n)}</b>${d?`<span>${esc(d)}</span>`:''}<div class="jb">${PILE.map(([id,l])=>`<button class="mini" aria-pressed="${k===id}" data-jp="${esc(n)}" data-k="${id}">${l}</button>`).join('')}</div></div>`};
+ const ys=all().filter(n=>jcS.p[n]==='y'),ns=all().filter(n=>jcS.p[n]==='n');
+ jcS.star=jcS.star.filter(n=>ys.includes(n));
+ stage.innerHTML=`<h2>仕事カードソート</h2><p class="origin">労働政策研究・研修機構の「OHBYカード」などの職業カードソートの手順を参考に、職業の代わりに照明会社の仕事をカードにした独自ワーク（カードは叩き台）。</p>
+${H('jcs')}${EXV('jcs')}
+${sec(1,'カードを3つに分ける',10,`<p class="note">直感で大丈夫です。迷ったら「考え中」に。</p><div class="row"><span class="pill y">惹かれる ${cnt('y')}</span><span class="pill n">惹かれない ${cnt('n')}</span><span class="pill m">考え中 ${cnt('m')}</span><span class="pill">未分類 ${all().length-cnt('y')-cnt('n')-cnt('m')}</span></div>
+${JC.map(([g,cs])=>`<h4 class="jg">${g}</h4><div class="jcs">${cs.map(([n,d])=>card(n,d)).join('')}</div>`).join('')}
+${jcS.add.length?`<h4 class="jg">追加したカード</h4><div class="jcs">${jcS.add.map(n=>card(n,'')).join('')}</div>`:''}
+<div class="row"><input type="text" id="jadd" placeholder="足りない仕事をカードに追加" style="flex:1 1 220px"><button id="jaddb">追加</button></div>`)}
+${sec(2,'「惹かれる」から、特に気になる5枚を選ぶ',3,ys.length?`<div class="jcs">${ys.map(n=>`<button class="jc star ${jcS.star.includes(n)?'on':''}" data-st="${esc(n)}"><b>${esc(n)}</b><span>${jcS.star.includes(n)?'選んだ':'タップで選ぶ'}</span></button>`).join('')}</div><p class="note">${jcS.star.length}/5枚</p>`:'<p class="note">1で「惹かれる」に入れたカードが、ここに並びます。</p>')}
+${sec(3,'理由を言葉にする',7,(jcS.star.length?`<p><b>惹かれる理由</b></p>${jcS.star.map((n,i)=>`<label for="jw${i}">${esc(n)}</label><input type="text" id="jw${i}" data-why="${esc(n)}" value="${esc(jcS.why[n]||'')}" placeholder="何に惹かれる？ どんな場面を思い出す？">`).join('')}`:'<p class="note">2で選んだカードの欄が出ます。</p>')+(ns.length?`<p style="margin-top:14px"><b>惹かれない理由</b>（話せる範囲で、1〜2枚）</p>${ns.slice(0,8).map((n,i)=>`<label for="jn${i}">${esc(n)}</label><input type="text" id="jn${i}" data-nwhy="${esc(n)}" value="${esc(jcS.nwhy[n]||'')}" placeholder="任意">`).join('')}`:''))}
+${sec(4,'今の仕事と重ねる',5,`<div class="cols"><div><label for="jmore">増やしたい仕事</label><input type="text" id="jmore" value="${esc(jcS.more)}"></div><div><label for="jless">減らしたい仕事</label><input type="text" id="jless" value="${esc(jcS.less)}"></div></div><label for="jnote">気づいたこと（任意）</label><input type="text" id="jnote" value="${esc(jcS.note)}">`)}
+<section class="blk share" id="jsh"></section>
+<div class="row"><button id="jrs">最初からやり直す</button></div>`;
+ const sh=shareSet($('#jsh'),'仕事カードソート',()=>[['特に気になる5枚',jcS.star.map(n=>`- ${n}${jcS.why[n]?`：${jcS.why[n]}`:''}`).join('\n')],['惹かれる仕事',ys.join('、')],['惹かれない仕事と理由',Object.entries(jcS.nwhy).filter(([n,w])=>w&&ns.includes(n)).map(([n,w])=>`- ${n}：${w}`).join('\n')],['増やしたい仕事',jcS.more],['減らしたい仕事',jcS.less],['気づいたこと',jcS.note]],['惹かれない仕事と理由','減らしたい仕事']);
+ stage.onclick=e=>{
+  const b=e.target.closest('[data-jp]');if(b){const n=b.dataset.jp,k=b.dataset.k;jcS.p[n]=jcS.p[n]===k?'':k;const y=window.scrollY;R.jcs();window.scrollTo&&window.scrollTo(0,y);return}
+  const t=e.target.closest('[data-st]');if(t){const n=t.dataset.st,i=jcS.star.indexOf(n);if(i>=0)jcS.star.splice(i,1);else if(jcS.star.length<5)jcS.star.push(n);const y=window.scrollY;R.jcs();window.scrollTo&&window.scrollTo(0,y);return}
+  if(e.target.closest('#jaddb')){const v=$('#jadd').value.trim();if(v&&!all().includes(v)){jcS.add.push(v);const y=window.scrollY;R.jcs();window.scrollTo&&window.scrollTo(0,y)}return}
+  if(e.target.closest('#jrs')){jcS={p:{},star:[],why:{},nwhy:{},more:'',less:'',add:[],note:''};R.jcs()}
+ };
+ stage.oninput=e=>{const d=e.target.dataset;if(d.why!==undefined)jcS.why[d.why]=e.target.value;if(d.nwhy!==undefined)jcS.nwhy[d.nwhy]=e.target.value;if(e.target.id==='jmore')jcS.more=e.target.value;if(e.target.id==='jless')jcS.less=e.target.value;if(e.target.id==='jnote')jcS.note=e.target.value;sh()};
+ sh();
+};
+Object.assign(I,{jcs:{bg:'労働政策研究・研修機構（JILPT）が開発した「OHBYカード」などの職業カードソート技法を参考にしています。OHBYカードは職業のイラストを48枚のカードにしたもので、「選択する」「選択しない」「考え中」に分けながら、自分の言葉でキャリアの考えを組み立てるための道具です。このワークでは、職業の代わりに照明会社の仕事をカードにしました。',
+ use:['キャリア面談・1on1の入口','若手研修でのキャリアの棚卸し','異動や担当替えの前の対話'],
+ why:['点数で診断せず、本人の言葉で理由を話すので、納得しやすい','「惹かれない」理由からも、大事にしていることが見える','仕事の名前が目の前にあるので、話のきっかけを作りやすい'],
+ at:['今の担当業務と、本人が惹かれる仕事のずれを話すきっかけ','新人が社内の仕事の幅を知る教材としても使える'],
+ care:['人事配置や評価の材料にしない。本人の気づきのためのワーク','面談で使うときは、目的を伝えて同意を得てから','「惹かれない」仕事の理由は、話したくなければ話さなくてよい']}});
+Object.assign(HW,{jcs:[['1人から（面談なら2人）','20〜30分'],[['分ける','42枚を「惹かれる」「惹かれない」「考え中」に'],['5枚選ぶ','「惹かれる」から特に気になる5枚'],['理由を話す','惹かれる理由、惹かれない理由'],['今と重ねる','増やしたい仕事・減らしたい仕事を1つずつ']]]});
+Object.assign(EX,{jcs:{lead:'例：入社3年目の1on1（事前にひとりで分けてから持ち寄る）',cards:[['惹かれる','演出のプログラミング'],['惹かれる','施主への操作説明'],['惹かれない','見積もり']],talk:[['本人','操作説明で、施主の顔がぱっと明るくなるのが好き'],['上司','プログラミングと説明、どちらも「人に届く瞬間」が共通してる？'],['増やしたい','引き渡しの操作説明を、次の案件から担当してみる']]}});
+
+/* ===== v0.8：初心者向けの見せ方 ===== */
+const FIG={
+ exp:`<svg viewBox="0 0 360 300" role="img" aria-label="経験学習の4つの段階が円を描いて回る図"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+<path d="M180 62 A110 110 0 0 1 290 160" fill="none" stroke="var(--red)" stroke-width="3" marker-end="url(#ar)"/><path d="M286 182 A110 110 0 0 1 192 262" fill="none" stroke="var(--red)" stroke-width="3" marker-end="url(#ar)"/><path d="M166 262 A110 110 0 0 1 72 182" fill="none" stroke="var(--red)" stroke-width="3" marker-end="url(#ar)"/><path d="M70 160 A110 110 0 0 1 160 62" fill="none" stroke="var(--red)" stroke-width="3" marker-end="url(#ar)"/>
+<g font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)"><rect x="120" y="22" width="120" height="40" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="180" y="47">① やってみる</text>
+<rect x="250" y="150" width="104" height="40" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="302" y="175">② ふりかえる</text>
+<rect x="120" y="248" width="120" height="40" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="180" y="273">③ まとめる</text>
+<rect x="6" y="150" width="104" height="40" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="58" y="175">④ 次に試す</text></g>
+<text x="180" y="160" text-anchor="middle" font-size="13" fill="var(--sub)">ぐるぐる回すと</text><text x="180" y="180" text-anchor="middle" font-size="13" fill="var(--sub)">身についていく</text></svg>`,
+ amo:`<svg viewBox="0 0 360 220" role="img" aria-label="能力、やる気、機会の3つの円が重なり、重なったところで力が発揮される図">
+<g opacity=".9"><circle cx="135" cy="85" r="70" fill="var(--red)" fill-opacity=".18" stroke="var(--red)" stroke-width="2"/><circle cx="225" cy="85" r="70" fill="var(--amber)" fill-opacity=".25" stroke="#c98a10" stroke-width="2"/><circle cx="180" cy="150" r="70" fill="var(--ink)" fill-opacity=".1" stroke="var(--ink)" stroke-width="2"/></g>
+<g font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)"><text x="105" y="70">A 能力</text><text x="105" y="90" font-size="12" font-weight="400">できる</text><text x="255" y="70">M やる気</text><text x="255" y="90" font-size="12" font-weight="400">やりたい</text><text x="180" y="190">O 機会</text><text x="180" y="208" font-size="12" font-weight="400">やれる時間・環境</text>
+<text x="180" y="112" font-size="13">力が出る</text></g></svg>`
+};
+Object.assign(TH.find(t=>t.id==='exp'),{
+ easy:['人は「やってみる」だけでは、なかなか学べません。','やったことを振り返り、「つまりこういうことか」とまとめ、次に試してみる。','この4つをぐるぐる回すことで、経験が力に変わる、という考え方です。'],
+ like:'料理で考えると分かりやすいです。レシピどおり作ってみた（やってみる）→ 味が濃かった（ふりかえる）→ 塩は最後に入れればいい（まとめる）→ 次は最後に入れてみる（次に試す）。',
+ fig:'exp',
+ tryit:['最近の仕事を1つ思い出してください','① 何をした？ ② どうだった？ ③ つまり何が分かった？ ④ 次は何を変える？','4つを一言ずつ書くだけで、経験学習が1周します'],
+ myth:[['振り返り＝反省会','うまくいったことからも学べます。失敗探しだけにすると、続けるべきことが残りません。'],['経験を積めば自然に育つ','振り返りがないと、同じ失敗をくり返しがちです。①から④へ自分で進むのは意外と難しいので、場や問いで助けます。']],
+ atx:'現場の点灯試験のあと、「時間どおりに点いたか」だけで終わらず、「なぜ遅れたか」「次は何を前倒しするか」まで話すと、次の現場に生きます。',
+ deep:'デイビッド・コルブが1984年の著書『Experiential Learning』で示しました。この4段階の考え方は、研修やOJTの設計で広く使われています。なお、コルブの考えをもとにした「学習スタイル」の分類（人によって得意な段階が違う、という話）には、研究者から批判もあります。',
+ read:[['Kolb, D. A. (1984). Experiential Learning: Experience as the Source of Learning and Development.','原典'],['松尾睦『職場が生きる 人が育つ「経験学習」入門』（ダイヤモンド社、2011年）','日本語の入門書（書誌は要確認）']]
+});
+TH.push({id:'amo',name:'AMO理論',by:'人材マネジメントの研究（Appelbaum ほか、2000年 など）',
+ sum:'人が仕事で力を発揮するには、能力（A）、やる気（M）、機会（O）の3つがそろう必要がある、という考え方です。',
+ pts:['A：能力（Ability）','M：やる気（Motivation）','O：機会（Opportunity）'],at:'部下育成がうまくいかないとき、研修（能力）だけでなく、腹落ち（やる気）や時間・環境（機会）を見直す手がかりになります。',src:'Appelbaum, E., Bailey, T., Berg, P., & Kalleberg, A. L. (2000). Manufacturing Advantage（書誌の詳細は要確認）。',
+ easy:['人が仕事で力を出すには、3つがそろう必要があります。','A＝できる（能力）、M＝やりたい（やる気）、O＝やれる（時間や環境）。','うまくいかないとき、「能力が足りない」とだけ考えないための考え方です。'],
+ like:'自転車で考えると分かりやすいです。乗り方を知っている（A）、乗りたい（M）、自転車と走れる道がある（O）。どれか1つでも欠けると、走り出せません。',
+ fig:'amo',
+ tryit:['今うまくいっていないことを1つ思い浮かべてください（自分のことでも、チームのことでも）','それは A（できない）、M（やりたいと思えない）、O（時間・環境がない）のどれが一番の原因でしょう？','原因によって、打つ手が変わります。Aなら練習、Mなら意味の共有、Oなら仕事の量や仕組みの見直し'],
+ myth:[['研修をすれば解決する','研修で上がるのは主にA（能力）です。管理職が1on1をしない理由が、時間がない（O）や、意味を感じていない（M）なら、研修だけでは変わりません。'],['やる気がないのは本人のせい','M（やる気）は、仕事の意味が伝わっているか、認められているかなど、周りの関わりでも変わります。']],
+ atx:'「管理職が部下の育成に手が回らない」とき、育成の研修（A）を増やす前に、育成の時間が仕事に組み込まれているか（O）、育成の意味が腹落ちしているか（M）を確かめます。',
+ deep:'もともとは、人事の施策がうまく働くための着眼点として整理された考え方です。キャリアコンサルティングの分野でも、管理職が部下のキャリア支援を担えるようにするには、能力だけでなく、やる気と機会もそろえる必要がある、という形で紹介されています。今までのやり方を手放す「アンラーニング」も大事だとされます。',
+ read:[['Appelbaum, E., Bailey, T., Berg, P., & Kalleberg, A. L. (2000). Manufacturing Advantage: Why High-Performance Work Systems Pay Off.','原典とされる文献（要確認）'],['Boxall, P., & Purcell, J. Strategy and Human Resource Management.','人材マネジメントの教科書（版は要確認）']]});
+/* 初心者向けの理論ページ */
+const theoryOld=theory;
+theory=function(id){
+ const t=TH.find(x=>x.id===id);if(!t.easy)return theoryOld(id);
+ const ws=G.filter(w=>w.th.includes(id));
+ stage.innerHTML=`<div class="bar"><button data-home>← ワーク一覧へ</button></div>
+<article class="tpage"><p class="tag2">理論・考え方</p><h2>${t.name}</h2>
+<section class="easy"><h3>3行でいうと</h3>${t.easy.map(x=>`<p>${x}</p>`).join('')}</section>
+<div class="tgrid">${FIG[t.fig]?`<figure class="fig">${FIG[t.fig]}</figure>`:''}
+<section class="like"><h3>たとえるなら</h3><p>${t.like}</p></section></div>
+<section class="tryit"><h3>1分でやってみる</h3><ol>${t.tryit.map(x=>`<li>${x}</li>`).join('')}</ol></section>
+<section><h3>よくある誤解</h3><div class="myths">${t.myth.map(([m,a])=>`<div class="myth"><p class="mq">「${m}」？</p><p>${a}</p></div>`).join('')}</div></section>
+<section><h3>ATの仕事だと</h3><p>${t.atx}</p></section>
+<section><h3>この考え方を体験できるワーク</h3>${ws.length?`<div class="row">${ws.map(w=>`<button class="go" data-open="${w.id}">${w.name}</button>`).join('')}</div>`:'<p class="note">準備中です。</p>'}</section>
+${deepHTML(t)}
+</article>`;
+};
+/* はじめての方へ */
+const FIRST=`<details class="first"${(()=>{try{return localStorage.getItem('wt-first')?'':' open'}catch(e){return ' open'}})()}><summary>はじめての方へ</summary>
+<div class="steps3"><div><b>1</b><p><strong>使い方を選ぶ</strong>みんなで進めるか、2人で話すか、ひとりで考えるか</p></div><div><b>2</b><p><strong>ワークを選ぶ</strong>トピックや「やりたいこと」から。所要時間と人数も見られます</p></div><div><b>3</b><p><strong>「説明」を読んでから「やってみる」</strong>目的と注意を先に読むと、迷いません</p></div></div>
+<dl class="gloss"><div><dt>ワーク</dt><dd>話し合いや作業の小さな型のこと</dd></div><div><dt>進行役</dt><dd>場を回す人。答えを出す人ではありません</dd></div><div><dt>ふりかえり</dt><dd>やったことを見直して、次に生かすこと</dd></div><div><dt>シェア</dt><dd>気づいたことを、話せる範囲で共有すること</dd></div><div><dt>1on1</dt><dd>上司と部下が1対1で話す時間</dd></div></dl>
+<p class="note">理論のページは「3行でいうと」から読めば大丈夫です。</p></details>`;
+const homeOld=home;
+home=function(){homeOld();stage.querySelector('.home').insertAdjacentHTML('afterbegin',FIRST);const d=stage.querySelector('details.first');d.ontoggle=()=>{try{localStorage.setItem('wt-first','1')}catch(e){}}};
+
+/* ===== v0.9：困りごとから探す ===== */
+const NAY=[
+ {q:'会議での発言を増やしたい',scene:'会議・打ち合わせ',first:'pp',also:['w3','ito','one24'],tip:'全員が同時に出す仕組みにすると、立場や声の大きさに左右されにくくなります。'},
+ {q:'全員の考えを、短い時間で集めたい',scene:'会議・研修',first:'one24',also:['pp'],tip:'ひとり → ペア → 4人 → 全体と広げると、全員の考えが短時間で出そろいます。'},
+ {q:'振り返りを、次の一歩につなげたい',scene:'案件のあと',first:'w3',also:['aar','rep','kpt'],tip:'「何があった → それは何を意味する → 次に何をする」と段を分けると、話が次の一歩に向かいます。'},
+ {q:'定例の振り返りを、手軽に続けたい',scene:'定例会議',first:'kpt',also:['w3'],tip:'続けること・課題・次に試すこと、の3つだけなら、短い時間でも続けやすくなります。'},
+ {q:'学びを、次の案件に持ち越したい',scene:'案件のあと・始まり',first:'aar',also:['pm'],tip:'振り返りの「次はどうする」を、次の案件の始めに読み返すのがポイントです。'},
+ {q:'受け渡しを、もっとスムーズにしたい',scene:'部署をまたぐ仕事',first:'ho',also:['aar'],tip:'お互いの「前提」を並べると、すれ違いの理由が見えてきます。'},
+ {q:'うまくいったことを、次にも生かしたい',scene:'案件のあと',first:'rep',also:['w3'],tip:'「何があったからうまくいったか」を条件として書くと、ほかの案件でも再現しやすくなります。'},
+ {q:'新しい案件を、安心して始めたい',scene:'案件の始まり',first:'pm',also:['pp'],tip:'先に「うまくいかなかったとしたら？」を考えておくと、手を打てます。'},
+ {q:'アイデアを広げたい',scene:'企画会議',first:'os',also:['lt'],tip:'1枚のカードで、いつもの考え方から一歩外に出ます。'},
+ {q:'条件が変わっても、ぶれない案にしたい',scene:'企画・提案',first:'lt',also:['os'],tip:'条件をわざと変えてみると、案の芯が見えてきます。'},
+ {q:'誰が決めるかを、はっきりさせたい',scene:'チーム・案件の始まり',first:'dp',also:[],tip:'任せる・任せないの二択ではなく、7段階で考えると、すり合わせがしやすくなります。'},
+ {q:'見通しの感覚を、チームでそろえたい',scene:'案件の始まり',first:'pp',also:['pm'],tip:'数字が割れたところに、まだ話していない前提があります。'},
+ {q:'新しいメンバーと、打ち解けたい',scene:'チームの立ち上げ',first:'ito',also:['val'],tip:'協力型のゲームなら、勝ち負けを気にせず全員が自然に話せます。'},
+ {q:'部下の考えや気持ちを、もっと知りたい',scene:'1on1・面談',first:'mm',also:['val','jcs','listen'],tip:'カードを並べてもらうと、言葉にしにくいことも話しやすくなります。'},
+ {q:'1on1を、もっと話しやすくしたい',scene:'1on1',first:'jcs',also:['grow','scale'],tip:'話のきっかけになる道具があると、お互いに肩の力が抜けます。'},
+ {q:'1on1で、目標や次の一歩を話したい',scene:'1on1',first:'grow',also:['scale'],tip:'目標 → 今 → 選択肢 → やること、の順に話すと、自然に次の一歩までたどり着きます。'},
+ {q:'部下との関わり方を、見直したい',scene:'管理職',first:'joy',also:['listen','amo'],tip:'自分が部下だった頃に「嬉しかったこと」から考えると、無理なく始められます。'},
+ {q:'聴く力を、伸ばしたい',scene:'管理職・研修',first:'listen',also:['grow'],tip:'返し方を2つだけに絞って練習すると、「気持ち」を聴くコツがつかめます。'},
+ {q:'育成がうまく進まない理由を、整理したい',scene:'管理職',first:'amo',also:['joy'],tip:'能力・やる気・機会に分けると、打つ手が見えてきます。'},
+ {q:'変わりたいことに、取り組みたい',scene:'ひとりで・管理職',first:'itc',also:['scale'],tip:'変われない理由には、たいてい大事にしている何かが隠れています。'},
+ {q:'自分のキャリアを、整理したい',scene:'ひとりで・面談',first:'jcs',also:['ll','wcm','val'],tip:'まず「惹かれるもの」と「大事にしたいこと」を言葉にするところから。'},
+ {q:'これまでの仕事を、振り返りたい',scene:'ひとりで・研修',first:'ll',also:['luck'],tip:'浮き沈みを曲線にすると、何が自分を支えてきたかが見えてきます。'},
+ {q:'仕事に、もっとやりがいを感じたい',scene:'ひとりで・面談',first:'jcraft',also:['mm'],tip:'仕事の中身・人との関わり・捉え方を、少しだけ変えてみます。'},
+ {q:'異動や新しい役割に、備えたい',scene:'変化のとき',first:'s4',also:['scale'],tip:'状況・自分・支え・やり方の4つで点検すると、足りない備えが分かります。'},
+ {q:'先輩の働き方から、学びたい',scene:'若手研修',first:'role',also:['ll'],tip:'話を聞きに行くこと自体が、つながりと学びになります。'}
+];
+const homeOld2=home;
+home=function(){
+ if(st.by!=='nay'){homeOld2();return}
+ const wn=id=>G.find(w=>w.id===id);
+ homeOld2();
+ const sec=stage.querySelector('.home');
+ [...sec.querySelectorAll('.chips.pick,details.cond,.actbar,.cnt,.cards,.empty')].forEach(e=>e.remove());
+ sec.insertAdjacentHTML('beforeend',`<h2 class="cnt">どんなことをしたいですか？</h2><p class="note" style="margin-top:-6px">近いものを選ぶと、まず試すワークが分かります。</p>
+${st.mode?`<div class="actbar"><span>使い方「${MODES.find(m=>m[0]===st.mode)[1]}」に合うワークだけを表示しています</span><button data-clear>使い方の選択を外す</button></div>`:''}
+<div class="nays">${NAY.map((n,i)=>{const ok=[n.first,...n.also].filter(id=>!st.mode||wn(id).modes.includes(st.mode));if(!ok.length)return'';const f=wn(ok[0]),rest=ok.slice(1);return `<div class="nay"><p class="scene">${n.scene}</p><h3>${n.q}</h3><p>${n.tip}</p><div class="nfirst"><span>まずはこれ</span><button class="go" data-open="${f.id}">${f.name}<small>${f.time}</small></button></div>${rest.length?`<div class="chips"><span class="lab">ほかに</span>${rest.map(a=>`<button class="chip" data-open="${a}">${wn(a).name}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`);
+};
+
+/* ===== v0.10：ワークと理論の拡充 ===== */
+G.push(
+ {id:'one24',name:'1-2-4-All',sub:'ひとり → ペア → 4人 → 全体で考えを広げる',fmt:'talk',kind:'field',top:['idea','decide','team'],modes:['lead'],who:['全員'],min:15,time:'12〜15分',people:'4人以上',prep:0,dev:'紙とペン（アプリは手順とタイマー）',one:1,kit:0,mat:'試作',not:'1人の専門家の判断で決めるべきこと',th:['psafe']},
+ {id:'kpt',name:'KPT（ケプト）',sub:'続けること・課題・次に試すこと',fmt:'talk',kind:'field',top:['retro'],modes:['lead','self'],who:['全員'],min:20,time:'15〜30分',people:'1人から10人',prep:0,dev:'付箋とホワイトボード（アプリは手順とタイマー）',one:1,kit:0,mat:'試作',not:'大きな失敗の原因をしっかり調べる必要がある場面',th:['exp']},
+ {id:'listen',name:'状況を聞く／気持ちを聞く',sub:'返し方を2つに絞って聴く練習',fmt:'talk',kind:'field',top:['support','feedback'],modes:['lead'],who:['管理職','中堅'],min:30,time:'30分',people:'3人1組',prep:0,dev:'なし（アプリは手順とタイマー）',one:1,kit:0,mat:'試作',not:'実際の深刻な相談への対応（練習の場として使う）',th:['rogers'],cc:1},
+ {id:'role',name:'ロールモデル・インタビュー',sub:'先輩に話を聞きに行く',fmt:'talk',kind:'field',top:['career','learn'],modes:['self','pair'],who:['新人','若手'],min:30,time:'インタビュー30分＋共有',people:'2人（聞く人と話す人）',prep:1,dev:'質問シート（アプリに質問例あり）',one:1,kit:0,mat:'試作',not:'人事評価や異動の判断の材料集め',th:['se','happen'],cc:1},
+ {id:'grow',name:'GROW 1on1シート',sub:'目標 → 今 → 選択肢 → やること',fmt:'sheet',kind:'app',top:['support','career'],modes:['pair','self'],who:['管理職','全員'],min:20,time:'20〜30分',people:'2人（ひとりでも可）',prep:0,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'部下に答えを言わせるための誘導',th:['grow'],cc:1},
+ {id:'scale',name:'スケーリング（10点満点で今は？）',sub:'できていることから、次の1点を考える',fmt:'sheet',kind:'app',top:['support','self'],modes:['pair','self'],who:['全員','管理職'],min:15,time:'10〜15分',people:'2人（ひとりでも可）',prep:0,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'点数で人を評価する場',th:['sfba'],cc:1},
+ {id:'joy',name:'嬉しかったこと／嫌だったこと',sub:'部下だった頃を思い出して、関わり方を決める',fmt:'sheet',kind:'app',top:['support','team'],modes:['lead','self'],who:['管理職','中堅'],min:25,time:'20〜30分',people:'1人から（管理職同士で共有も可）',prep:0,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'特定の上司を責める場',th:['exp']},
+ {id:'amo',name:'うまくいかない理由をAMOで分ける',sub:'能力・やる気・機会のどれかを見極める',fmt:'sheet',kind:'app',top:['support','decide'],modes:['self','lead','pair'],who:['管理職'],min:20,time:'15〜20分',people:'1人から',prep:0,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'個人を「やる気がない」と決めつける場',th:['amo']},
+ {id:'itc',name:'変われない理由の地図',sub:'変わりたいのに変われない、の裏を見る',fmt:'sheet',kind:'app',top:['self','support'],modes:['self','pair'],who:['管理職','中堅'],min:40,time:'30〜45分',people:'1人（2人で話しながらも可）',prep:0,dev:'各自',one:1,kit:0,mat:'試作',not:'他人を変えるための分析（自分のことに使う）',th:['itc'],cc:1},
+ {id:'ll',name:'ライフラインチャート',sub:'これまでの浮き沈みを曲線にする',fmt:'sheet',kind:'app',top:['career','self'],modes:['self','pair','lead'],who:['全員','若手','中堅'],min:30,time:'20〜40分',people:'1人から',prep:0,dev:'各自（1台でも可）',one:1,kit:0,mat:'試作',not:'つらい出来事を無理に話させる場',th:['exp','happen'],cc:1},
+ {id:'wcm',name:'Must → Can → Will',sub:'求められること → できること → やりたいこと',fmt:'sheet',kind:'app',top:['career','self'],modes:['self','pair'],who:['新人','若手'],min:20,time:'15〜25分',people:'1人から',prep:0,dev:'各自',one:1,kit:0,mat:'試作',not:'Willを無理に言わせる場',th:['se'],cc:1},
+ {id:'luck',name:'偶然が開いた道',sub:'今につながった「偶然」を振り返る',fmt:'sheet',kind:'app',top:['career'],modes:['self','pair','lead'],who:['全員'],min:20,time:'15〜25分',people:'1人から',prep:0,dev:'各自',one:1,kit:0,mat:'試作',not:'',th:['happen'],cc:1},
+ {id:'jcraft',name:'ジョブクラフティング',sub:'仕事を少しだけ自分仕様に変える',fmt:'sheet',kind:'app',top:['meaning','career'],modes:['self','pair'],who:['全員'],min:25,time:'20〜30分',people:'1人から',prep:0,dev:'各自',one:1,kit:0,mat:'試作',not:'仕事を勝手に減らす相談（周りとの調整は別に行う）',th:['jc'],cc:1},
+ {id:'s4',name:'変化の4つの備え',sub:'状況・自分・支え・やり方で点検する',fmt:'sheet',kind:'app',top:['career','self'],modes:['self','pair'],who:['全員','新人'],min:20,time:'15〜25分',people:'1人から',prep:0,dev:'各自',one:1,kit:0,mat:'試作',not:'',th:['s4t'],cc:1}
+);
+G.find(x=>x.id==='mm').top.push('support');G.find(x=>x.id==='dp').top.push('support');
+/* シートワークの共通エンジン */
+const SW={
+ grow:{o:'コーチングの型「GROWモデル」（ジョン・ウィットモアらが広めた）を使ったシートです。',secs:[['G：目標（どうなったらいい？）',5,[['g','目標','例：次の案件で、操作説明を自分で担当できるようになる',2]]],['R：今（今はどうなっている？）',7,[['r','今の状態・事実','例：説明の資料は作れるが、本番で話したことはない',3]]],['O：選択肢（どんなやり方がある？）',7,[['o','思いつくやり方（1行に1つ。良し悪しはまだ決めない）','例：先輩の説明に同席する\n例：社内で練習する',4]]],['W：やること（何を、いつやる？）',5,[['w','最初の一歩','例：来週の現場で、先輩の説明に同席する',2],['wh','いつまでに',' ',1]]]]},
+ scale:{o:'解決志向アプローチ（スティーブ・ド・シェイザー、インスー・キム・バーグ）の「スケーリング・クエスチョン」を使ったシートです。',secs:[['テーマを決める',2,[['t','何について？','例：新しい役割への慣れ具合',1]]],['10点満点で、今は何点？',2,[['p','点数（0〜10）','例：4',1]]],['0点ではない理由',5,[['why','すでにできていること・うまくいっていること','例：分からないことを聞ける人がいる',3]]],['1点上がったら、何が違う？',5,[['up','そのとき、何が起きている？','例：朝の段取りを自分で決められている',3]]],['次の小さな一歩',3,[['next','明日からできること','',2]]]]},
+ joy:{o:'キャリアコンサルタントの管理職支援の講習で行われるワークを参考にしています。',secs:[['部下だった頃、上司にしてもらって嬉しかったこと',7,[['j','嬉しかったこと（1行に1つ）','例：任せた仕事のあとに「助かった」と言われた',4]]],['嫌だったこと',5,[['b','嫌だったこと（1行に1つ。人の名前は書かない）','例：結論だけ急かされて、話を最後まで聞いてもらえなかった',4]]],['自分の関わり方を決める',8,[['keep','続けること・始めること','',2],['stop','やめること','',2]]]]},
+ amo:{o:'人材マネジメントの「AMO理論」を使ったシートです。',secs:[['うまくいっていないこと',3,[['t','何がうまくいっていない？（人ではなく、出来事で）','例：新人の現場デビューが予定より遅れている',2]]],['A：能力（できる？）',4,[['a','知識や技術、経験は足りている？','',2]]],['M：やる気（やりたいと思える？）',4,[['m','意味や目的は伝わっている？ 認められている？','',2]]],['O：機会（やれる時間・環境は？）',4,[['op','時間、任せる場面、道具、相談相手はある？','',2]]],['打つ手',5,[['main','一番の原因はA・M・Oのどれ？','',1],['act','まずやること','',2]]]]},
+ itc:{o:'ロバート・キーガンとリサ・レイヒーの「免疫マップ」をもとにしたシートです。',secs:[['① 変わりたいこと（改善したいこと）',5,[['c1','自分が本当に変えたいこと','例：部下にもっと任せられるようになりたい',2]]],['② 実際にしていること・していないこと',8,[['c2','①と反対になっている、自分の行動','例：結局、最後は自分で直してしまう\n例：細かく途中経過を聞いてしまう',4]]],['③ その裏にある心配・大事にしているもの',10,[['worry','②をやめたら、どんな心配が出てくる？','例：品質が落ちて、施主に迷惑をかけるのが怖い',3],['c3','だから自分は、何を守ろうとしている？','例：自分が「仕事ができる人」でいること',2]]],['④ その奥にある強い思い込み',8,[['c4','「もし〜なら、〜になってしまう」','例：任せて失敗したら、自分の評価が下がる',2]]],['小さな実験',5,[['exp','思い込みを安全に確かめる、小さな実験','例：小さな案件で、途中確認を1回だけにしてみる',2]]]]},
+ wcm:{o:'日本の企業研修でよく使われるWill-Can-Mustを、「求められること」から聞く順番にしたシートです。やりたいことがすぐに浮かばない人でも、視野が広がるにつれて「やりたい」が出てきやすくなります。',secs:[['Must：求められていること',5,[['must','今の仕事・立場で、期待されていること','',3]]],['Can：できること',5,[['can','できるようになったこと、自信のあること','例：入社してから、現場の段取りを任されるようになった',3]]],['Will：やりたいこと',5,[['will','少しでも惹かれること（はっきりしていなくてOK）','',3]]],['重なりを探す',5,[['over','3つが重なりそうなこと','',2],['next','次の一歩','',1]]]]},
+ luck:{o:'ジョン・クランボルツらの「計画的偶発性理論」を使ったシートです。',secs:[['今につながった「偶然」',7,[['ev','思いがけない出来事、たまたまの出会い（1行に1つ）','例：たまたま手伝った現場で、制御の面白さを知った',4]]],['そのとき働いていた力',6,[['pw','好奇心・持続性・柔軟性・楽観性・冒険心のうち、どれが働いていた？','例：好奇心 ― 知らない機材を触ってみた',3]]],['これから偶然を呼び込むには',5,[['act','明日からできる小さな行動','例：ほかの部署の現場を見に行く',2]]]]},
+ jcraft:{o:'エイミー・レズネスキーとジェーン・ダットンの「ジョブクラフティング」を使ったシートです。',secs:[['① 作業を変える',7,[['t1','今の仕事のうち、少しやり方を変えてみたいこと','例：図面の確認に、チェックリストを自作する',3]]],['② 人との関わりを変える',6,[['t2','関わる人や、関わり方を変えてみたいこと','例：施工の人に、早めに相談するようにする',3]]],['③ 捉え方を変える',6,[['t3','この仕事は、誰の何のためにある？','例：配線作業は、来場者の「わあ」をつくる一部',3]]],['試すこと',3,[['try','まず1つ、試すこと','',2]]]]},
+ s4:{o:'ナンシー・シュロスバーグのトランジション（変化）の考え方「4つのS」を使ったシートです。',secs:[['どんな変化？',2,[['ch','これから起きる・今起きている変化','例：来月から新しい部署に異動する',2]]],['Situation：状況',4,[['si','いつまで続く？ 自分で選んだ変化？ ほかにも変化が重なっている？','',3]]],['Self：自分',4,[['se','過去に変化を乗り越えたとき、何が役立った？','',3]]],['Support：支え',4,[['su','頼れる人、相談できる場所は？','',3]]],['Strategies：やり方',4,[['st','どんな工夫で乗り切る？','',3],['next','最初の一歩','',1]]]]}
+};
+const swS={};
+function sheet(id){
+ const g=G.find(x=>x.id===id),d=SW[id];swS[id]=swS[id]||{};const v=swS[id];
+ stage.innerHTML=`<h2>${g.name}</h2><p class="origin">${d.o}</p>${H(id)}${EXV(id)}
+${d.secs.map(([t,m,fs],i)=>sec(i+1,t,m,fs.map(([f,l,ph,r])=>r===1?`<label for="sw_${f}">${l}</label><input type="text" id="sw_${f}" data-sw="${f}" value="${esc(v[f]||'')}" placeholder="${esc(ph.trim())}">`:ta('sw_'+f,l,v[f],ph,r)).join(''))).join('')}
+<section class="blk share" id="swsh"></section><div class="row"><button id="swrs">入力を消して最初から</button></div>`;
+ stage.querySelectorAll('textarea[id^=sw_]').forEach(t=>t.dataset.sw=t.id.slice(3));
+ const items=()=>d.secs.flatMap(([t,,fs])=>fs.map(([f,l])=>[l.split('（')[0],v[f]||'']));
+ const sh=shareSet($('#swsh'),g.name,items);
+ stage.oninput=e=>{const f=e.target.dataset.sw;if(f){v[f]=e.target.value;sh()}};
+ $('#swrs').onclick=()=>{swS[id]={};sheet(id)};
+ sh();
+}
+['grow','scale','joy','amo','itc','wcm','luck','jcraft','s4'].forEach(id=>R[id]=()=>sheet(id));
+/* ライフラインチャート */
+let llS={rows:[['入社した頃','2','初めての現場で緊張した'],['2年目','-1','大きなミスをして落ち込んだ'],['3年目','4','任された案件がうまくいった']]};
+R.ll=()=>{
+ stage.innerHTML=`<h2>ライフラインチャート</h2><p class="origin">キャリア研修やキャリアコンサルティングで広く使われる振り返りのワークです（モチベーショングラフとも）。</p>${H('ll')}${EXV('ll')}
+${sec(1,'時期ごとに、気持ちの高さと出来事を書く',15,`<p class="note">気持ちは −5（とても低い）〜 +5（とても高い）。話したくない出来事は、書かなくて大丈夫です。サンプルが入っています。</p><div id="llrows"></div><div class="row"><button id="lladd">行を足す</button></div>`)}
+${sec(2,'曲線を見る',0,'<div id="llfig" class="fig"></div>')}
+${sec(3,'気づいたことを書く',10,ta('llhi','高いときに共通していること',llS.hi,'例：任されて、自分で決められたとき',2)+ta('lllo','低いときに支えになったもの',llS.lo,'例：同期に話を聞いてもらえた',2)+ta('llnx','これからに生かしたいこと',llS.nx,'',2))}
+<section class="blk share" id="llsh"></section><div class="row"><button id="llrs">入力を消して最初から</button></div>`;
+ const rows=()=>{$('#llrows').innerHTML=llS.rows.map((r,i)=>`<div class="llrow"><input type="text" aria-label="時期" data-ll="${i}" data-c="0" value="${esc(r[0])}" placeholder="時期"><input type="number" min="-5" max="5" aria-label="気持ち" data-ll="${i}" data-c="1" value="${esc(r[1])}"><input type="text" aria-label="出来事" data-ll="${i}" data-c="2" value="${esc(r[2])}" placeholder="出来事"><button class="mini" data-lldel="${i}" aria-label="この行を消す">×</button></div>`).join('')};
+ const fig=()=>{const r=llS.rows.filter(x=>x[0]||x[2]);const W=640,Hh=260,pad=36,n=r.length;if(!n){$('#llfig').innerHTML='<p class="note">行を足すと曲線が出ます。</p>';return}
+  const X=i=>pad+(n===1?(W-2*pad)/2:i*(W-2*pad)/(n-1)),Y=v=>Hh/2-Math.max(-5,Math.min(5,+v||0))*(Hh/2-pad)/5;
+  const pts=r.map((x,i)=>`${X(i)},${Y(x[1])}`).join(' ');
+  $('#llfig').innerHTML=`<svg viewBox="0 0 ${W} ${Hh+40}" role="img" aria-label="ライフラインの曲線"><line x1="${pad}" x2="${W-pad}" y1="${Hh/2}" y2="${Hh/2}" stroke="var(--line)" stroke-width="2"/><text x="6" y="${pad}" font-size="12" fill="var(--sub)">+5</text><text x="6" y="${Hh-pad+4}" font-size="12" fill="var(--sub)">−5</text><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3"/>${r.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[1])}" r="6" fill="var(--red)"/><text x="${X(i)}" y="${Hh+22}" font-size="12" text-anchor="middle" fill="var(--ink)">${esc(x[0]).slice(0,8)}</text>`).join('')}</svg>`};
+ const sh=shareSet($('#llsh'),'ライフラインチャート',()=>[['時期と出来事',llS.rows.filter(x=>x[0]||x[2]).map(x=>`- ${x[0]}（${x[1]}）${x[2]}`).join('\n')],['高いときに共通していること',llS.hi],['低いときに支えになったもの',llS.lo],['これからに生かしたいこと',llS.nx]],['時期と出来事']);
+ stage.oninput=e=>{const d=e.target.dataset;if(d.ll!==undefined){llS.rows[d.ll][d.c]=e.target.value;fig()}if(e.target.id==='llhi')llS.hi=e.target.value;if(e.target.id==='lllo')llS.lo=e.target.value;if(e.target.id==='llnx')llS.nx=e.target.value;sh()};
+ stage.onclick=e=>{const d=e.target.closest('[data-lldel]');if(d){llS.rows.splice(+d.dataset.lldel,1);rows();fig();sh()}if(e.target.closest('#lladd')){llS.rows.push(['','0','']);rows();fig()}if(e.target.closest('#llrs')){llS={rows:[]};R.ll()}};
+ rows();fig();sh();
+};
+/* 実地ワーク追加 */
+Object.assign(FW,{
+ one24:{need:['紙とペン','問い（1つ）'],steps:[['ひとりで考える',1,'問いについて、黙って自分の考えを書く','（例）次の案件で、一番気をつけたいことは？'],['ペアで話す',2,'隣の人と考えを共有し、似ているところ・違うところを話す',''],['4人で話す',4,'ペア同士で合流し、いちばん大事だと思うものを選ぶ',''],['全体で共有',5,'各グループから1つずつ発表する。全部を発表しなくていい','']],tips:['最初の「ひとり」の時間を飛ばさない。ここが発言のハードルを下げる','時間は短めに区切る。話し足りないくらいがちょうどいい','進行役は答えを出さず、時間と問いを守る']},
+ kpt:{need:['付箋3色（またはホワイトボードの3つの欄）','ペン'],steps:[['Keep（続けること）',5,'うまくいったこと、これからも続けたいことを書く','何がよかった？'],['Problem（課題）',5,'うまくいかなかったこと、気になったことを書く。人ではなく出来事で','何が困った？'],['Try（次に試すこと）',8,'KeepとProblemを見ながら、次に試すことを決める','次は何を試す？'],['次回に読み返す',2,'Tryを1つか2つに絞り、次の振り返りの最初に読み返すと決める','']],tips:['Problemだけに時間を使わない。Keepから始めると場が温まる','Tryは「頑張る」ではなく、行動で書く','前回のTryを読み返すところから始めると、続けやすい']},
+ listen:{need:['3人1組（話し手・聴き手・観察者）','タイマー'],steps:[['ルールを確認',3,'聴き手が使ってよい返しは2つだけ：①相手の言葉の言い換え ②「具体的には、どんな経験から？」','アドバイス・自分の話・質問攻めは禁止'],['1回目',6,'話し手は「最近、仕事で気になっていること」を話す。聴き手は2つの返しだけで聴く',''],['ふりかえり',3,'話し手：話しやすかった瞬間は？ 観察者：「状況」ではなく「気持ち」を聴けた場面は？',''],['役を交代',18,'3人全員が聴き手をやるまで、役を回す','']],tips:['優秀なプレーヤーほど、すぐに結論やアドバイスを言いたくなる。それに気づくのが練習の目的','話し手は、話せる範囲のことだけを話す','ここで出た話は、外に持ち出さない']},
+ role:{need:['話を聞きたい先輩（自分で選ぶ）','質問シート（下の質問例）'],steps:[['相手を選んでお願いする',5,'「働き方を参考にしたい」と目的を伝えて、30分もらう',''],['話を聞く',30,'質問例：今の仕事に就いたきっかけは？／一番大変だった時期はどう乗り越えた？／仕事で大事にしていることは？／若い頃の自分に伝えたいことは？',''],['気づきをまとめる',10,'真似したいこと、自分とは違うと思ったことを書く',''],['共有する',10,'研修の場や1on1で、気づきを話す。話を聞いた先輩にお礼を伝える','']],tips:['正解を聞きに行くのではなく、いろいろな働き方を知りに行く','聞いた話を、本人の了解なく広めない','1人ではなく、違うタイプの先輩2〜3人に聞くと視野が広がる']}
+});
+R.one24=()=>field('one24');R.kpt=()=>field('kpt');R.listen=()=>field('listen');R.role=()=>field('role');
+Object.assign(I,{
+ one24:{bg:'Liberating Structuresという会議の型集の1つです。ひとりで考える時間を最初に置き、少しずつ人数を増やしていきます。',use:['会議の冒頭で全員の考えを集める','研修での意見出し'],why:['最初にひとりで考えるので、話すのが苦手な人も考えを持って入れる','少人数から始めるので、発言のハードルが低い'],at:['案件キックオフで、気をつけたいことを全員から集める'],care:['時間を守る','全部を発表させない']},
+ kpt:{bg:'Keep・Problem・Tryの3つで振り返る方法で、日本のソフトウェア開発の現場などで広く使われています。',use:['定例の短い振り返り','小さな案件の後'],why:['3つの欄だけなので、すぐに始められる','Tryで次の行動まで決める'],at:['週次の定例の最後の15分'],care:['Problemを人のせいにしない','Tryを読み返さないと続かない']},
+ listen:{bg:'キャリアコンサルタントの管理職支援の講習で出た「返し方を制限して1on1を練習する」案と、カウンセリングの基本的な考え方（来談者中心療法）をもとにした練習です。',use:['管理職研修','1on1を始める前の練習'],why:['返し方を絞ると、アドバイスしたくなる癖に気づける','「状況」ではなく「気持ち」を聴く感覚がつかめる'],at:['プレーヤーとして優秀な人が、管理職になったときの練習'],care:['練習で出た話は外に持ち出さない','深刻な相談は、練習ではなく専門家へ']},
+ role:{bg:'若手向けのキャリア研修で、事前課題としてよく使われる方法です。先輩社員に話を聞きに行き、自分のキャリアを考える材料にします。',use:['新人・若手研修の事前課題','キャリア面談の前の準備'],why:['働き方の選択肢が具体的に見える','社内のつながりができる'],at:['部署の違う先輩に話を聞き、仕事の全体像を知る'],care:['評価や人事の材料にしない','聞いた話を勝手に広めない']},
+ grow:{bg:'コーチングでよく使われる「GROWモデル」の型です。1980年代にイギリスで、グラハム・アレクサンダーやジョン・ウィットモアらによって広められました。',use:['1on1','目標設定の面談','ひとりで考えを整理する'],why:['目標から話すので、話が前向きになる','選択肢を広げてから選ぶので、本人が決められる'],at:['新しい役割に挑戦する若手との1on1'],care:['上司の答えに誘導しない','選択肢の段階では良し悪しを決めない']},
+ scale:{bg:'解決志向アプローチ（ソリューション・フォーカスト・アプローチ）の代表的な問いです。問題の原因を掘るより、すでにうまくいっていることと、次の小さな一歩に目を向けます。',use:['1on1','自分の状態の確認','変化の途中の振り返り'],why:['「0点ではない理由」を聞くので、できていることに気づける','「1点上がったら」なので、次の一歩が小さく具体的になる'],at:['異動した人の、慣れ具合の確認'],care:['点数で評価しない','点数の高い低いを比べない']},
+ joy:{bg:'キャリアコンサルタント向けの管理職支援の講習で、管理職のイメージを話し合うときに出てくる「嬉しかったことはやろう、嫌だったことはやめよう」という考え方をワークにしました。',use:['新任管理職研修','管理職同士の振り返り'],why:['自分の体験から始めるので、無理がない','「自分がされなかったこと」をするときの手がかりになる'],at:['課長同士で共有して、関わり方のヒントを集める'],care:['特定の人を責める場にしない','嫌だったことは、話せる範囲で']},
+ amo:{bg:'人材マネジメントの「AMO理論」を使っています。人が力を出すには、能力・やる気・機会の3つがそろう必要がある、という考え方です。',use:['部下育成の悩みの整理','チームの課題の整理'],why:['「能力不足」だけを疑わずにすむ','原因によって打つ手を変えられる'],at:['新人の育成が遅れているときに、研修以外の手を考える'],care:['人を決めつけない','本人の話も聞く']},
+ itc:{bg:'ハーバード大学のロバート・キーガンとリサ・レイヒーが考えた「免疫マップ」をもとにしています。変わりたいのに変われないのは、意志が弱いからではなく、別の大事なものを守っているからだ、という考え方です。',use:['管理職の自己変革','ひとりでの内省'],why:['自分を責めずに、変われない理由を見られる','小さな実験で、思い込みを安全に確かめられる'],at:['「任せられない」悩みを持つ管理職'],care:['他人の分析に使わない','深く掘りすぎてつらくなったら止める']},
+ ll:{bg:'キャリア研修やキャリアコンサルティングで広く使われる方法です。横軸に時間、縦軸に気持ちの高さをとって、浮き沈みを曲線にします。',use:['キャリア研修','1on1・面談の準備','ひとりでの振り返り'],why:['高い時期の共通点から、大事にしていることが見える','低い時期を乗り越えた力に気づける'],at:['入社5年目の節目の振り返り'],care:['つらい出来事を無理に話さない','他人の曲線を評価しない']},
+ wcm:{bg:'Will-Can-Mustは日本の企業研修で広く使われている整理の方法です。キャリアコンサルタントの講習では、やりたいことが言えない若手には「Must → Can → Will」の順に聞くとよい、という話が出ています。',use:['若手との面談','新人研修'],why:['求められることから考えるので、答えやすい','視野が広がるにつれて、Willが出てきやすい'],at:['配属1年目の面談'],care:['Willを無理に言わせない','Mustを押しつけない']},
+ luck:{bg:'スタンフォード大学のジョン・クランボルツらが提唱した「計画的偶発性理論」をもとにしています。キャリアの多くは偶然の出来事で決まり、その偶然を生かす行動は自分で起こせる、という考え方です。',use:['キャリア研修','若手との面談'],why:['「計画どおりでなくていい」と思えて気が楽になる','偶然を呼ぶ行動が見えてくる'],at:['照明の仕事に就いたきっかけを話し合う'],care:['偶然を「運がいい人だけの話」にしない']},
+ jcraft:{bg:'エイミー・レズネスキーとジェーン・ダットンが2001年に提唱した考え方をもとにしています。',use:['やりがいを見直したいとき','1on1'],why:['仕事の中身を大きく変えなくても、意味が変わる'],at:['ルーティンになった作業を見直す'],care:['周りとの調整なしに仕事を変えない']},
+ s4:{bg:'ナンシー・シュロスバーグのトランジション（人生の転機）の考え方で、変化への対応力を「状況・自分・支え・やり方」の4つで点検します。',use:['異動・昇進・入社のとき','育児や介護などで働き方が変わるとき'],why:['足りない備えが分かる','過去に乗り越えた経験を思い出せる'],at:['新しい部署に移る人との面談'],care:['プライベートなことは話せる範囲で']}
+});
+Object.assign(HW,{
+ grow:[['2人（ひとりでも可）','20〜30分'],[['G 目標','どうなったらいい？'],['R 今','今はどうなっている？'],['O 選択肢','どんなやり方がある？'],['W やること','何を、いつやる？']]],
+ scale:[['2人（ひとりでも可）','10〜15分'],[['点数をつける','10点満点で今は何点？'],['0点でない理由','できていることを探す'],['1点上がったら','何が違うかを想像する'],['次の一歩','明日からできること']]],
+ joy:[['1人から','20〜30分'],[['嬉しかったこと','部下だった頃を思い出す'],['嫌だったこと','話せる範囲で'],['関わり方を決める','続けること・やめること']]],
+ amo:[['1人から','15〜20分'],[['出来事を書く','人ではなく出来事で'],['A・M・Oで見る','能力・やる気・機会'],['打つ手','一番の原因に合わせて']]],
+ itc:[['1人','30〜45分'],[['変わりたいこと','本当に変えたいこと'],['実際の行動','反対になっている行動'],['裏にある心配','守ろうとしているもの'],['思い込み','「もし〜なら」'],['小さな実験','安全に確かめる']]],
+ ll:[['1人から','20〜40分'],[['書く','時期・気持ち・出来事'],['見る','曲線の山と谷'],['気づく','共通点と支え']]],
+ wcm:[['1人から','15〜25分'],[['Must','求められていること'],['Can','できること'],['Will','やりたいこと'],['重なり','3つが重なるところ']]],
+ luck:[['1人から','15〜25分'],[['偶然を書く','今につながった出来事'],['力を見る','5つの力のどれが働いた？'],['呼び込む','これからの小さな行動']]],
+ jcraft:[['1人から','20〜30分'],[['作業','やり方を変える'],['人','関わり方を変える'],['捉え方','意味を見直す'],['試す','まず1つ']]],
+ s4:[['1人から','15〜25分'],[['変化','何が起きる？'],['4つのS','状況・自分・支え・やり方'],['一歩','最初にやること']]]
+});
+Object.assign(EX,{
+ grow:{lead:'例：入社3年目のBさんとの1on1',cards:[['G','操作説明を任されたい'],['R','資料は作れる'],['W','先輩の説明に同席']],talk:[['上司','どうなったら嬉しい？'],['Bさん','引き渡しの説明を、自分でできるようになりたい'],['上司','そのために、どんなやり方がありそう？（答えは言わずに待つ）']]},
+ itc:{lead:'例：「部下に任せたいのに任せられない」課長',cards:[['① 変わりたい','もっと任せたい'],['② 実際','最後は自分で直す'],['④ 思い込み','失敗したら評価が下がる']],talk:[['気づき','任せられないのは、怠けているからではなく「品質を守りたい」からだった'],['小さな実験','小さな案件で、途中確認を1回だけにしてみる']]},
+ ll:{lead:'例：入社5年目の振り返り',cards:[['1年目','+2'],['2年目','−1'],['3年目','+4']],talk:[['高い時期の共通点','任されて、自分で決められたとき'],['支えになったもの','同期に話を聞いてもらえた']]}
+});
+
+/* ===== v0.10：理論を初心者向けの型に ===== */
+const TX={
+ psafe:{easy:['チームの中で、質問・相談・失敗の報告をしても、責められたり恥をかかされたりしない、とみんなが感じている状態のことです。','仲が良いことや、甘いこととは違います。','この状態だと、チームが学びやすくなることが分かっています。'],like:'工事現場の「ヒヤリハット報告」を思い浮かべてください。報告すると怒られる現場では、小さな異変が上がってこず、大きな事故につながります。言っても大丈夫な現場ほど、事故が防げます。',tryit:['最近の会議を1つ思い出してください','「本当は言いたかったけど言わなかったこと」はありましたか？','言わなかった理由は、相手・場の空気・自分の立場のどれでしたか？'],myth:[['ぬるい職場のこと','高い目標と両立できます。むしろ、言いにくいことを言い合えるから、高い目標に届きます。'],['個人の性格の話','チームの状態の話です。同じ人でも、チームが変わると話せたり話せなかったりします。']],atx:'現場で「この配線、図面と違う気がする」と新人が言えるかどうか。言える現場のほうが、手戻りや事故が減ります。',deep:'ハーバード・ビジネス・スクールのエイミー・エドモンドソンが、1999年の論文で、チームの学習行動との関係を示しました。その後、多くの研究で取り上げられています。',read:[['Edmondson, A. (1999). Psychological Safety and Learning Behavior in Work Teams. Administrative Science Quarterly.','原典'],['エイミー・C・エドモンドソン『恐れのない組織』（英治出版、2021年）','日本語で読める本']]},
+ sdt:{easy:['人のやる気は、ごほうびや罰だけでなく、内側から湧くものにも支えられています。','特に「自分で選んでいる」「できるようになっている」「人とつながっている」の3つがあると、やる気が続きやすいとされます。'],like:'同じ掃除でも、「やれ」と言われてやるのと、自分で「ここをきれいにしよう」と決めてやるのとでは、気持ちが違います。',tryit:['最近、気持ちよく取り組めた仕事を1つ思い出してください','その仕事に「自分で選んだ」「うまくなった」「誰かとつながった」はありましたか？'],myth:[['お金や評価は関係ない','外からの報酬も大事です。ただ、それだけだと、報酬がなくなるとやる気も消えやすくなります。']],atx:'新人に作業を渡すとき、やり方を全部指示するより、「ここは任せる」部分を作ると、やる気が続きやすくなります。',deep:'エドワード・デシとリチャード・ライアンが1980年代から発展させた理論で、「自律性・有能感・関係性」の3つの基本的な欲求を中心に置いています。',read:[['Deci, E. L., & Ryan, R. M. の一連の研究（代表的な文献は要確認）','原典'],['エドワード・L・デシ、リチャード・フラスト『人を伸ばす力』（新曜社）','日本語で読める本（書誌は要確認）']]},
+ anchor:{easy:['最初に出た数字や意見が「基準」になって、そのあとの判断が引っ張られてしまう傾向のことです。','関係のない数字にさえ、引っ張られることがあります。'],like:'「定価1万円のところ、今だけ5千円」と言われると安く感じます。最初の1万円が基準になっているからです。',tryit:['会議で、最初に発言した人の意見に、全体が寄っていったことはありませんか？','もし全員が同時に意見を出していたら、結果は変わっていたでしょうか？'],myth:[['専門家なら引っ張られない','専門家でも影響を受けることが、研究で示されています。']],atx:'工期の見積もりで、上の人が最初に「2週間かな」と言うと、全員がその数字に寄りがちです。全員で同時に出すと、本当の見立ての差が見えます。',deep:'エイモス・トベルスキーとダニエル・カーネマンが1974年の論文で示した、判断のくせ（ヒューリスティック）の1つです。',read:[['Tversky, A., & Kahneman, D. (1974). Judgment under Uncertainty: Heuristics and Biases. Science.','原典'],['ダニエル・カーネマン『ファスト＆スロー』（早川書房）','日本語で読める本']]},
+ jc:{easy:['働く人が、仕事のやり方・人との関わり方・仕事の捉え方を、自分で少しずつ作り変えることです。','仕事の中身を大きく変えなくても、意味ややりがいが変わります。'],like:'病院の清掃の仕事を「床をきれいにする作業」ではなく「患者さんが安心して過ごせる場所をつくる仕事」と捉え直した人たちがいた、という研究が有名です。',tryit:['今の仕事のうち、少しだけやり方を変えられそうなことはありますか？','その仕事は、誰の、何のためにあると言えそうですか？'],myth:[['勝手に仕事を変えること','周りと調整しながら、自分の裁量の中で少し変えることです。']],atx:'配線作業を「来場者の『わあ』をつくる一部」と捉えると、同じ作業でも見え方が変わります。',deep:'エイミー・レズネスキーとジェーン・ダットンが2001年に提唱しました。作業・人間関係・認知（捉え方）の3つの境界を変える、と整理されています。',read:[['Wrzesniewski, A., & Dutton, J. E. (2001). Crafting a Job. Academy of Management Review.','原典']]},
+ se:{easy:['「自分はそれをうまくやれる」という見込みのことです。','「やればこうなる」と分かっていても、「自分にできる」と思えないと、人は動けません。'],like:'自転車に乗れば速く移動できる（結果の見込み）と分かっていても、「自分は乗れない」と思っていたら乗りません。',tryit:['最近、やろうと思ってできなかったことを1つ思い出してください','迷っていたのは「やったらどうなるか」と「自分にできるか」のどちらでしたか？'],myth:[['自信は性格で決まる','経験や周りの関わりで育ちます。小さな成功、人がやるのを見ること、励ましなどで高まります。']],atx:'若手が動けないとき、「どこに自信がないのか」を一緒に分けると、手助けの仕方が見えてきます。',deep:'アルバート・バンデューラが1977年に提唱しました。自己効力感を高めるものとして、自分でやり遂げた経験、人がやるのを見る経験（代理体験）、言葉による励まし、体や気持ちの状態の4つが挙げられています。',read:[['Bandura, A. (1977). Self-efficacy: Toward a Unifying Theory of Behavioral Change. Psychological Review.','原典']]},
+ ai:{easy:['問題点を探して直すのではなく、うまくいっているときの理由を探して、それを広げていく考え方です。','どんな問いを立てるかで、組織の向かう先が変わる、と考えます。'],like:'料理がうまくいった日のことを思い出して、「何がよかったのか」を探すと、次も同じおいしさを再現しやすくなります。',tryit:['最近、仕事がうまくいった場面を1つ思い出してください','そのとき、何があったからうまくいったのでしょう？'],myth:[['問題を見ないふりをすること','問題を無視するのではなく、強みを足場にして解決に向かう方法です。']],atx:'点灯試験が一度で通った案件の「条件」を書き出すと、次の案件でも再現しやすくなります。',deep:'デビッド・クーパーライダーらが1980年代に発展させた組織開発の考え方です。起源はクリーブランド・クリニックの組織診断とされます。',read:[['Cooperrider, D. L. & Whitney, D. ほか（具体的な文献は要確認）','原典']]},
+ hind:{easy:['これから起きることを「もう起きた」と仮定して考えると、理由を思いつきやすくなる、という知見です。','これを会議に使ったのが「プレモータム」です。'],like:'旅行の前に「旅行が最悪だった」と仮定すると、「雨対策を忘れた」「予約が取れていなかった」など、準備すべきことが次々に浮かびます。',tryit:['これから始める仕事を1つ思い浮かべてください','「それは失敗に終わった」と仮定して、理由を3つ書いてみてください'],myth:[['縁起が悪いことを言う会','失敗を避けるための準備の場です。必ず対策まで話します。']],atx:'冬のライトアップの案件の始めに「失敗したとしたら？」と考えると、電源工事の日程など、早めに手を打つべきことが見えてきます。',deep:'1989年の研究で、出来事がすでに起きたものとして考えると、理由をより多く挙げられることが示されました。心理学者のゲイリー・クラインが2007年に、これをプロジェクトの開始時に使う「プレモータム」として紹介しました。',read:[['Klein, G. (2007). Performing a Project Premortem. Harvard Business Review.','プレモータムの紹介'],['Mitchell, D. J., Russo, J. E., & Pennington, N. (1989)（書誌の詳細は要確認）','元になった研究']]},
+ ladder:{easy:['人は、見たことから一部を選び、意味をつけ、思い込みを足して、一気に結論や行動まで駆け上がりがちです。','このはしごを一段ずつ確かめると、すれ違いが減ります。'],like:'同僚があいさつを返さなかった（事実）→ 無視された（意味）→ 嫌われている（思い込み）→ 話しかけるのをやめよう（行動）。実際は、ただ聞こえていなかっただけかもしれません。',tryit:['最近、誰かにイラッとした場面を1つ思い出してください','そのとき「実際に見たこと」と「自分がつけた意味」を分けて書いてみてください'],myth:[['結論を出すのが悪い','結論を出すこと自体は必要です。はしごを一段ずつ確かめてから出す、ということです。']],atx:'施主が何度も質問した → 説明が下手だった、と飛ばずに、「何について質問したか」という事実から確かめます。',deep:'組織学習の研究者クリス・アージリスの考え方で、ピーター・センゲの『学習する組織（The Fifth Discipline）』（1990年）で広く知られるようになりました。',read:[['Senge, P. (1990). The Fifth Discipline.','広めた本'],['Argyris, C. の著作（具体的な文献は要確認）','原典']]},
+ cardsort:{easy:['仕事や職業が書かれたカードを、「選ぶ」「選ばない」「考え中」に分けながら、自分の興味や大事にしていることを言葉にしていく方法です。','点数で診断するのではなく、話のきっかけとして使います。'],like:'服を「着たい」「着ない」「迷う」に仕分けると、自分の好みが見えてくるのに似ています。',tryit:['いま担当している仕事を3つ思い浮かべてください','それぞれ「惹かれる」「惹かれない」「どちらでもない」のどれですか？ 理由は？'],myth:[['向いている仕事を判定する道具','判定ではなく、本人が自分の言葉で考えるための道具です。']],atx:'社内の仕事をカードにすると、「今の担当」と「惹かれる仕事」のずれを、1on1で話すきっかけになります。',deep:'労働政策研究・研修機構（JILPT）が開発した「OHBYカード」は、職業のイラストを48枚のカードにした道具で、2024年に改訂されました。カードを使うことで、相談者と支援者の対話が進むことが重視されています。',read:[['労働政策研究・研修機構「新版OHBYカード」（2024年）','カード'],['下村英雄「『新版OHBYカード』とキャリアコンサルティング」第135回労働政策フォーラム（2024年）','解説']]}
+};
+Object.entries(TX).forEach(([id,o])=>Object.assign(TH.find(t=>t.id===id),o));
+TH.push(
+ {id:'itc',name:'免疫マップ（変革をはばむ免疫機能）',by:'Robert Kegan、Lisa Lahey（2009年）',sum:'変わりたいのに変われないのは、意志が弱いからではなく、別の大事なものを守ろうとしているから、という考え方です。',pts:['変わりたいこと','実際の行動','裏にある心配・守っているもの','強い思い込み'],at:'',src:'Kegan, R., & Lahey, L. L. (2009). Immunity to Change. Harvard Business Press.',
+  easy:['「変わりたいのに変われない」のは、意志が弱いからではありません。','心の中で、別の大事なものを守ろうとしているからです。','その守っているものと、奥にある思い込みを見える化するのが「免疫マップ」です。'],like:'体の免疫が、良かれと思って働きすぎることがあるように、心も「失敗しないように」と自分を守りすぎて、変化を止めてしまうことがあります。',tryit:['「変えたいのに、なかなか変えられないこと」を1つ思い浮かべてください','それを変えたら、どんな心配が出てきそうですか？'],myth:[['根性が足りないだけ','根性ではなく、守っているものに気づくことが出発点です。']],atx:'「部下に任せたいのに、最後は自分で直してしまう」管理職。その裏には「品質を落としたくない」という大事な思いがあるかもしれません。',deep:'ハーバード大学のロバート・キーガンとリサ・レイヒーが、大人の発達の研究をもとに考えた方法です。4列の表（改善目標、阻害行動、裏の目標、強力な固定観念）を書き、最後に思い込みを小さな実験で確かめます。',read:[['Kegan, R., & Lahey, L. L. (2009). Immunity to Change.','原典'],['ロバート・キーガン、リサ・ラスコウ・レイヒー『なぜ人と組織は変われないのか』（英治出版）','日本語で読める本']]},
+ {id:'grow',name:'GROWモデル',by:'Graham Alexander、John Whitmore ほか（1980年代）',sum:'目標・現状・選択肢・意思の順に話を進める、コーチングの代表的な型です。',pts:['G 目標','R 現状','O 選択肢','W 意思'],at:'',src:'Whitmore, J. Coaching for Performance（初版1992年、版は要確認）。',
+  easy:['1on1やコーチングで使う、話の順番の型です。','目標 → 今 → 選択肢 → やること、の順に聞いていくと、相手が自分で次の一歩を決められます。'],like:'カーナビと同じです。行き先（目標）と現在地（今）が分かれば、ルートの候補（選択肢）が出て、どれで行くか（やること）を選べます。',tryit:['自分のことで、やってみたいことを1つ決めてください','G 目標、R 今、O やり方を3つ、W 最初の一歩、の順に一言ずつ書いてみてください'],myth:[['上司が答えに導く型','答えを出すのは本人です。上司は問いを出して待ちます。']],atx:'「操作説明を任されたい」若手との1on1で、目標から順に聞くと、本人が「先輩の説明に同席する」と自分で決められます。',deep:'1980年代のイギリスで、グラハム・アレクサンダーやジョン・ウィットモアらによって広められました。ウィットモアの著書『Coaching for Performance』で広く知られています。',read:[['Whitmore, J. Coaching for Performance.','広めた本'],['ジョン・ウィットモア『はじめのコーチング』（ソフトバンク パブリッシング）','日本語で読める本（書誌は要確認）']]},
+ {id:'sfba',name:'解決志向アプローチ',by:'Steve de Shazer、Insoo Kim Berg（1980年代〜）',sum:'問題の原因を深く探るより、すでにうまくいっていることや、望む未来に目を向けて、小さな一歩を見つける考え方です。',pts:['スケーリング（10点満点で今は？）','例外探し（うまくいったときは何が違う？）','小さな一歩'],at:'',src:'de Shazer, S., Berg, I. K. ほかの著作（具体的な文献は要確認）。',
+  easy:['困りごとの原因を深く掘るより、「すでにうまくいっていること」と「どうなりたいか」に目を向ける考え方です。','そこから、小さな次の一歩を見つけます。'],like:'道に迷ったとき、迷った理由を考え込むより、「さっき分かっていた場所」と「行きたい場所」を確かめるほうが早く着けることがあります。',tryit:['今の自分の状態を、10点満点で点数にしてみてください','0点ではないのはなぜですか？ 1点上がったら、何が違っていそうですか？'],myth:[['問題から目をそらすこと','問題を否定するのではなく、解決の手がかりを「できていること」から探す方法です。']],atx:'異動したばかりの人に「何が大変？」だけでなく、「何点くらい慣れた？ 0点じゃないのは何があるから？」と聞くと、話が前を向きます。',deep:'アメリカ・ミルウォーキーのブリーフ・ファミリー・セラピー・センターで、スティーブ・ド・シェイザーとインスー・キム・バーグらが1980年代に発展させました。',read:[['de Shazer, S., Berg, I. K. ほかの著作（要確認）','原典'],['森俊夫・黒沢幸子『解決志向ブリーフセラピー』（ほんの森出版）','日本語で読める本（書誌は要確認）']]},
+ {id:'rogers',name:'来談者中心療法の3条件',by:'Carl Rogers（1957年）',sum:'人の話を聴くときの土台として、受容・共感・自己一致の3つを挙げた考え方です。',pts:['受容（無条件の肯定的関心）','共感的理解','自己一致（純粋さ）'],at:'',src:'Rogers, C. R. (1957). The necessary and sufficient conditions of therapeutic personality change. Journal of Consulting Psychology.',
+  easy:['話を聴くときの土台になる、3つの姿勢です。','①相手をまるごと受け止める ②相手の立場で感じ取ろうとする ③自分を偽らない。','この3つがあると、相手は自分で考えを深めていけます。'],like:'悩みを話したとき、すぐにアドバイスされるより、「そうだったんだね」と最後まで聞いてもらえたほうが、自分で答えに気づけることがあります。',tryit:['次に誰かの話を聞くとき、アドバイスを1回だけ我慢してみてください','代わりに、相手の言葉を言い換えて返してみてください'],myth:[['何でも賛成すること','受け止めることと賛成することは違います。意見が違っても、相手の気持ちは受け止められます。']],atx:'プレーヤーとして優秀な管理職ほど、すぐ結論を言いたくなります。1on1では、まず「気持ち」を受け止めることから始めます。',deep:'心理学者カール・ロジャーズが1957年の論文で示しました。カウンセリングやキャリアコンサルティングの基本的な考え方として、今も広く学ばれています。',read:[['Rogers, C. R. (1957). The necessary and sufficient conditions of therapeutic personality change.','原典']]},
+ {id:'happen',name:'計画的偶発性理論',by:'Kathleen Mitchell、Al Levin、John Krumboltz（1999年）',sum:'キャリアの多くは偶然の出来事で決まり、その偶然を生かす行動は自分で起こせる、という考え方です。',pts:['好奇心','持続性','柔軟性','楽観性','冒険心'],at:'',src:'Mitchell, K. E., Levin, A. S., & Krumboltz, J. D. (1999). Planned Happenstance. Journal of Counseling & Development.',
+  easy:['キャリアの多くは、偶然の出来事で決まります。','でも、その偶然を呼び込み、生かす行動は、自分で起こせます。','そのために役立つのが、好奇心・持続性・柔軟性・楽観性・冒険心の5つです。'],like:'たまたま隣の席になった人に誘われて行った展示会で、今の仕事に出会った。そんな「たまたま」も、誘いに乗ってみたから起きたことです。',tryit:['今の仕事につながった「たまたま」を1つ思い出してください','そのとき、5つの力のうちどれが働いていましたか？'],myth:[['計画しなくていい','計画を捨てるのではなく、計画どおりにいかないことも生かそう、という考え方です。']],atx:'照明の仕事に就いたきっかけを聞くと、「たまたま」が多いはずです。偶然を呼ぶ行動（ほかの現場を見に行くなど）を意識すると、次のチャンスにつながります。',deep:'スタンフォード大学のジョン・クランボルツらが1999年に発表しました。キャリアコンサルティングで広く知られる理論の1つです。',read:[['Mitchell, K. E., Levin, A. S., & Krumboltz, J. D. (1999). Planned Happenstance.','原典'],['J・D・クランボルツ、A・S・レヴィン『その幸運は偶然ではないんです！』（ダイヤモンド社）','日本語で読める本']]},
+ {id:'s4t',name:'トランジションの4つのS',by:'Nancy K. Schlossberg',sum:'人生の転機（トランジション）への対応力を、状況・自分・支え・やり方の4つで捉える考え方です。',pts:['Situation 状況','Self 自分','Support 支え','Strategies やり方'],at:'',src:'Schlossberg, N. K. (1981). A model for analyzing human adaptation to transition. The Counseling Psychologist（書誌の詳細は要確認）。',
+  easy:['異動、昇進、入社、家族の変化など、人生の転機をうまく乗り越えるための考え方です。','「状況・自分・支え・やり方」の4つのSで点検すると、足りない備えが分かります。'],like:'山登りの前に、天気（状況）、体力（自分）、仲間（支え）、ルートと装備（やり方）を確かめるのと同じです。',tryit:['これから起きる変化を1つ思い浮かべてください','4つのSのうち、一番心もとないのはどれですか？'],myth:[['変化に強い人と弱い人がいる','その人の強さだけでなく、状況や支えによって、乗り越えやすさは変わります。']],atx:'新しい部署に移る人と、4つのSで話すと、「相談できる人がまだいない（支え）」のような、手を打てるところが見えてきます。',deep:'ナンシー・シュロスバーグが提唱したトランジション理論の中心となる考え方で、キャリアコンサルティングで広く使われています。',read:[['Schlossberg, N. K. の著作（具体的な文献は要確認）','原典']]}
+);
+
+/* ===== v0.11：薄いトピックの拡充 ===== */
+G.push(
+ {id:'vts',name:'「いい感じ」をほどく（光の対話型鑑賞）',sub:'光を見て、見たことと感じたことを言葉にする',fmt:'talk',kind:'field',top:['light','team','feedback'],modes:['lead'],who:['全員','新人'],min:20,time:'15〜30分',people:'3〜10人',prep:1,dev:'照明の写真か実機（アプリは手順とタイマー）',one:1,kit:1,mat:'試作',not:'光の良し悪しを決める審査',th:['vts']},
+ {id:'three',name:'同じ場所、三つの立場',sub:'来場者・運営・近隣の目で同じ場所を見る',fmt:'compare',kind:'app',top:['light','idea'],modes:['lead','self'],who:['全員','若手'],min:20,time:'20〜30分',people:'1人から6人',prep:1,dev:'共有画面1台（写真があるとよい）',one:1,kit:0,mat:'試作',not:'実際の住民や施主の気持ちを代弁したと考えること',th:[]},
+ {id:'close',name:'閉館までやってみる',sub:'開場から閉館まで、実機で運用を通す',fmt:'talk',kind:'field',top:['light','learn'],modes:['lead'],who:['全員','新人'],min:40,time:'30〜60分',people:'2〜5人（施主側の担当者も）',prep:2,dev:'実機（操作パネルなど）',one:1,kit:1,mat:'試作',not:'正式な操作訓練や検収の代わり',th:['twi']},
+ {id:'sbi',name:'その言葉、何を見て言った？（SBI）',sub:'「雑だった」を、見たことと影響に書き直す',fmt:'compare',kind:'app',top:['feedback','support'],modes:['self','pair','lead'],who:['管理職','中堅','全員'],min:15,time:'10〜20分',people:'1人から（ペアで練習も可）',prep:0,dev:'各自',one:1,kit:0,mat:'試作',not:'実在の部下の評価を書き残す場（練習は架空の場面で）',th:['sbi']},
+ {id:'thanks',name:'ありがとうの手紙',sub:'助かったことを、具体的に言葉にする',fmt:'sheet',kind:'app',top:['feedback','team','meaning'],modes:['self','pair'],who:['全員'],min:15,time:'10〜15分',people:'1人から',prep:0,dev:'各自',one:1,kit:0,mat:'試作',not:'みんなの前で読み上げることを強いる場',th:[]},
+ {id:'need',name:'お願いする／条件を返す',sub:'部署間のお願いと返事を、はっきりさせる',fmt:'talk',kind:'field',top:['delegate','team'],modes:['lead'],who:['全員','管理職'],min:40,time:'30〜50分',people:'2つ以上のチーム',prep:0,dev:'紙とペン（アプリは手順とタイマー）',one:1,kit:0,mat:'試作',not:'立場の差で断れない場',th:['psafe']},
+ {id:'bound',name:'任せる境界線',sub:'金額・急ぎ・経験で、任せ方がどう変わるか',fmt:'sheet',kind:'app',top:['delegate','support'],modes:['lead','pair'],who:['管理職','中堅'],min:20,time:'15〜25分',people:'2人から',prep:0,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'正式な権限規程の決定（話し合いの結果は別途確認する）',th:[]},
+ {id:'jitest',name:'引き継ぎの受信テスト',sub:'手順書だけで、別の人がやってみる',fmt:'talk',kind:'field',top:['learn'],modes:['lead','pair'],who:['全員','新人'],min:30,time:'25〜40分',people:'2〜4人',prep:1,dev:'手順書と、試せる作業（実機があるとよい）',one:1,kit:1,mat:'試作',not:'伝える力のテストとして人を評価すること',th:['twi']},
+ {id:'draw',name:'図面から現場へ',sub:'図面から見え方を予想し、実際と比べる',fmt:'talk',kind:'field',top:['learn','light'],modes:['lead','pair'],who:['新人','若手'],min:25,time:'15〜30分',people:'2〜6人',prep:1,dev:'照明図面と、現場の写真か実際の現場',one:1,kit:1,mat:'試作',not:'写真だけで分からない条件を、分かったことにすること',th:['exp']},
+ {id:'bmc',name:'ビジネスモデル・キャンバス',sub:'事業の仕組みを9つの枠で1枚にする',fmt:'sheet',kind:'app',top:['idea','decide'],modes:['lead','self'],who:['経営','管理職'],min:45,time:'30〜60分',people:'1人から6人',prep:0,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'数字の精査が必要な事業計画そのもの',th:['bmc']},
+ {id:'scen',name:'4つの未来で考える',sub:'不確かなこと2つから、4つの未来を描く',fmt:'sheet',kind:'app',top:['decide','idea'],modes:['lead','self'],who:['経営','管理職'],min:45,time:'30〜60分',people:'1人から8人',prep:0,dev:'共有画面1台',one:1,kit:0,mat:'試作',not:'1つの未来を当てるための予測',th:['scen','hind']}
+);
+Object.assign(SW,{
+ three:{o:'同じ場所を、立場を変えて見るワークです（社内向けの独自ワーク、効果は未検証）。',secs:[['場所と案',3,[['pl','どんな場所？ どんな光の案？','例：公園の入口。ゲートをライトアップする案',2]]],['来場者として',5,[['v1','見えるもの・感じること・困ること','例：遠くからでも入口が分かる。写真を撮りたくなる',3]]],['運営・施主として',5,[['v2','見えるもの・感じること・困ること','例：点灯・消灯の手間、電気代、故障したときの対応',3]]],['近隣の人・通りすがりとして',5,[['v3','見えるもの・感じること・困ること','例：夜の住宅街にまぶしくないか',3]]],['案に生かすこと',5,[['fix','三つを並べて、案に足すこと・変えること','',2]]]]},
+ sbi:{o:'米国のCenter for Creative Leadership（CCL）が広めた「SBI（状況・行動・影響）」の型を使った練習です。題材は架空の場面か、自分自身の体験にしてください。',secs:[['言いたくなった言葉',2,[['raw','最初に浮かんだ言葉（評価や印象のまま）','例：あの説明は雑だった',1]]],['S：状況',3,[['s','いつ、どこで？','例：昨日の施主との打ち合わせで',1]]],['B：行動（見たこと・聞いたこと）',4,[['b','カメラに写るような事実だけ','例：色温度の質問に、資料を見ずに「たぶん大丈夫です」と答えた',2]]],['I：影響',4,[['i','それで何が起きた？ 自分はどう感じた？','例：施主がもう一度同じ質問をして、打ち合わせが10分延びた。私は少し焦った',2]]],['伝える言葉',3,[['say','S・B・Iをつなげた伝え方','例：昨日の打ち合わせで、色温度の質問に資料を見ずに答えていたね。施主がもう一度聞き直していたから、次は資料を開いて答えてみない？',3]]]]},
+ thanks:{o:'ポジティブ心理学で知られる「感謝を書く」ワークを、職場向けにしたものです。',secs:[['誰に（名前は書かなくてもOK）',1,[['to','相手','例：同じ現場のAさん',1]]],['何をしてくれた？',4,[['what','具体的な行動','例：本番前日の夜、配線の確認を一緒にしてくれた',2]]],['それでどう助かった？',4,[['help','自分や仕事に起きたこと','例：安心して本番を迎えられた。ひとりだったら見落としていた',2]]],['伝える？',2,[['send','伝えるなら、どう伝える？（伝えないのもOK）','例：次に会ったときに一言',1]]]]},
+ bound:{o:'デリゲーション・ポーカーの7段階を使って、条件によって任せ方がどう変わるかを考えるワークです。7段階：1伝える 2売り込む 3相談する 4合意する 5助言する 6確認する 7任せる',secs:[['決めごと',2,[['d','何について？','例：現場での機材の追加購入',1]]],['金額で変わる？',5,[['m1','小さい金額なら（段階と理由）','例：6 確認する ― あとで報告してもらえば十分',1],['m2','大きい金額なら','例：3 相談する ― 予算に響くので先に相談してほしい',1]]],['急ぎかどうかで変わる？',5,[['u1','急ぎなら','',1],['u2','急ぎでないなら','',1]]],['経験で変わる？',5,[['e1','経験が浅い人なら','',1],['e2','経験がある人なら','',1]]],['まとめ',3,[['sum','この決めごとの任せ方のルール（案）','',2]]]]},
+ bmc:{o:'アレックス・オスターワルダーとイヴ・ピニュールが考案した「ビジネスモデル・キャンバス」の9つの枠です。',secs:[['誰のための事業？',5,[['cs','顧客：誰に届ける？','例：夜のにぎわいをつくりたい商業施設',2],['vp','価値：何を届ける？','例：季節ごとに変わる、写真を撮りたくなる光の演出',2]]],['どう届ける？',5,[['ch','届け方：どうやって知ってもらい、届ける？','',2],['cr','関係：顧客とどう付き合う？','例：年間契約で、季節ごとに演出を更新',2]]],['お金の流れ',5,[['rs','収入：何でお金をもらう？','',2],['co','コスト：主に何にお金がかかる？','',2]]],['支えるもの',8,[['kr','リソース：必要な人・技術・設備','',2],['ka','主な活動：必ずやること','',2],['kp','パートナー：組む相手','',2]]]]},
+ scen:{o:'シェルなどで使われてきた「シナリオ・プランニング」を、短い時間でできるように縮めたワークです。',secs:[['テーマ',3,[['th','何の未来を考える？（いつ頃まで？）','例：5年後のライトアップ事業',1]]],['不確かで、影響の大きいこと2つ',8,[['x','1つ目（どちらに転ぶか分からないこと）','例：イベントの需要が増えるか、減るか',1],['y','2つ目','例：照明の機材や制御がもっと手軽になるか、ならないか',1]]],['4つの未来',15,[['a','① 1つ目が上向き × 2つ目が上向き','',2],['b','② 1つ目が上向き × 2つ目が下向き','',2],['c','③ 1つ目が下向き × 2つ目が上向き','',2],['d','④ 1つ目が下向き × 2つ目が下向き','',2]]],['どの未来でも効く手',8,[['robust','4つのどの未来でも役に立ちそうなこと','',2],['watch','どの未来に向かっているかを知る目印','',2]]]]}
+});
+['three','sbi','thanks','bound','bmc','scen'].forEach(id=>R[id]=()=>sheet(id));
+Object.assign(FW,{
+ vts:{need:['照明の写真1枚、または実際の照明（実機・現場）','進行役1人'],steps:[['じっくり見る',2,'まず黙って、1〜2分見る',''],['何が起きている？',8,'見えたこと、感じたことを自由に話す','「ここでは何が起きているでしょう？」'],['どこからそう思った？',8,'発言に対して、根拠になる「見えたもの」を聞く','「どこを見て、そう思いましたか？」'],['ほかに見つけられることは？',5,'まだ話していない部分に目を向ける','「ほかに、何か見つけられることはありますか？」']],tips:['進行役は正解を言わない。発言を言い換えて、つなげる','「明るい」「落ち着く」などの言葉が人によってどう違うかが、一番の発見になる','施主や新人と一緒にやると、感覚の言葉をそろえる練習になる']},
+ close:{need:['実機（操作パネル、タイマー設定など）','運用の手順書（あれば）','ハプニングの条件（下の例から）'],steps:[['開場',5,'営業開始の操作をする。施主側の担当者に操作してもらう',''],['通常運用',10,'演出の切り替え、明るさの調整などを一通りやる',''],['ハプニング',10,'条件を1つ出す。例：担当者が休み／演出が止まった／急に営業時間が延びた／雨で予定が変わった','このとき、誰が何をする？'],['清掃・閉館',5,'清掃用の点灯、閉館、翌日のタイマー確認まで通す',''],['ふりかえり',10,'迷ったところ、手順書に足すことを書き出す','']],tips:['操作は施主側の人にしてもらい、説明する側は手を出しすぎない','迷った場所が、手順書や画面の改善点になる','正式な操作訓練や検収の代わりではない。想定外を探す場']},
+ need:{need:['2つ以上のチーム（部署や役割ごと）','紙とペン'],steps:[['お願いを書く',8,'各チームが、ほかのチームへの「お願い」を2つまで書く','「あなたたちに、これをしてほしい」'],['伝える',8,'お願いを、相手チームに読み上げる。相手は質問だけしてよい',''],['返事を考える',8,'受け取ったお願いに「はい／条件付きで／いいえ」で返事を考える',''],['返事を伝える',8,'返事と、その理由（条件）を伝える','']],tips:['「いいえ」も立派な返事。できない理由が分かると、次の手が打てる','条件付きの返事が、一番の話し合いの材料になる','Liberating Structures の「What I Need From You」を参考にした進め方']},
+ jitest:{need:['引き継ぎたい作業の手順書（短いもの）','試せる作業（設定の変更、点灯の切り替えなど）'],steps:[['手順書を渡す',3,'作った人は、手順書だけを渡して口では説明しない',''],['やってみる',10,'受け取った人が、手順書だけで作業する。作った人は見ているだけ',''],['つまずきを書く',7,'迷ったところ、書いていなかったことを全部書き出す','どこで手が止まった？'],['手順書を直す',10,'つまずきを手順書に反映する。必要ならもう一度ほかの人で試す','']],tips:['つまずいたのは受け取った人の責任ではなく、手順書の改善点','「当たり前」と思って書いていないことが、一番見つかる','手順を「準備 → 説明 → やってみる → 確かめる」で教えるTWI（企業内訓練）の考え方を参考にしている']},
+ draw:{need:['照明図面（平面図や照明配置図）','完成した現場の写真、または実際の現場'],steps:[['図面を読む',5,'図面だけを見て、どこにどんな光があるかを確認する',''],['見え方を予想する',7,'完成したらどう見えるかを、言葉かスケッチで予想する','どこが明るく、どこに影ができる？'],['実際と比べる',8,'写真や実際の現場と比べる','予想と違ったところは？'],['なぜ違った？',5,'違いの理由を、経験者に聞きながら話す','']],tips:['新人の「予想」と経験者の「予想」を並べると、経験者が何を見ているかが分かる','写真だけでは分からない条件（反射、周りの明るさ）も話題にする']}
+});
+R.vts=()=>field('vts');R.close=()=>field('close');R.need=()=>field('need');R.jitest=()=>field('jitest');R.draw=()=>field('draw');
+Object.assign(I,{
+ vts:{bg:'対話型鑑賞（VTS：ビジュアル・シンキング・ストラテジーズ）は、認知心理学者のアビゲイル・ハウゼンと、ニューヨーク近代美術館（MoMA）で教育部長を務めたフィリップ・ヤノウィンが開発した、美術作品を見て話し合う方法です。このワークでは、作品の代わりに照明を見ます。',use:['社内研修','施主との感覚合わせ','新人教育'],why:['「見たこと」と「感じたこと」を分けて話せる','同じ光でも、人によって見え方が違うことが分かる'],at:['「落ち着いた光」が人によってどう違うかを、施主と一緒に確かめる'],care:['進行役は正解を言わない','光の良し悪しを決める場にしない']},
+ three:{bg:'役割を変えて同じものを見る、社内向けの独自ワークです。',use:['企画会議','提案前の見直し'],why:['一つの立場では見落とすことに気づける'],at:['ライトアップの案を、近隣の目線でも点検する'],care:['実際の人の気持ちを代弁できたとは考えない']},
+ close:{bg:'引き渡しの前に、実機で一日の運用を通してみる、社内向けの独自ワークです。提案書のSTEP 2「引き渡し前の操作ロールプレイ」の原型です。',use:['引き渡し前','新人の操作研修'],why:['手順書では見えない迷いどころが見つかる','ハプニングへの対応を先に決められる'],at:['常設案件の引き渡し前に、施主側の担当者と一緒に'],care:['正式な操作訓練や検収の代わりにしない']},
+ sbi:{bg:'米国のリーダーシップ研究機関CCL（Center for Creative Leadership）が広めたフィードバックの型です。状況（Situation）、行動（Behavior）、影響（Impact）の3つで伝えます。',use:['フィードバックの練習','1on1','評価面談の準備'],why:['評価ではなく事実を伝えるので、相手が受け取りやすい','影響を伝えるので、なぜ大事かが伝わる'],at:['「雑だった」を、何を見てそう思ったかに書き直す'],care:['実在の部下の評価を書き残さない','自動で正解・不正解を決めない']},
+ thanks:{bg:'ポジティブ心理学で知られる「感謝を書く」ワークを、職場向けにしたものです。キャリアコンサルティングの講習でも、「自分の強み」より「誰かへの感謝」の方が話しやすい、という気づきがあります。',use:['ひとりでの振り返り','チームの振り返りの締め'],why:['人のことなので話しやすい','具体的に書くと、相手にも伝わりやすい'],at:['現場が終わったあと、助けてくれた人へ一言'],care:['伝えるかどうかは本人が決める','みんなの前で読み上げることを強いない']},
+ need:{bg:'Liberating Structures の「What I Need From You」を参考にした進め方です。部署やチームの間で、お願いと返事をはっきりさせます。',use:['部署間の調整','プロジェクトの立ち上げ'],why:['あいまいな「よろしく」が、具体的なお願いになる','「条件付きで」の返事から、現実的な合意が生まれる'],at:['設計・施工・制御の間のお願いを整理する'],care:['立場の差で「いいえ」が言えない場では機能しない']},
+ bound:{bg:'デリゲーション・ポーカーの7段階を使い、条件で任せ方がどう変わるかを考える、社内向けの独自ワークです。',use:['管理職と部下で','チームのルールづくり'],why:['「任せる」の範囲が、条件つきで具体的になる'],at:['機材の追加購入、施主への返事など'],care:['話し合いの結果だけで正式な権限が変わったと思わない']},
+ jitest:{bg:'TWI（企業内訓練）の「仕事の教え方」の考え方を参考にした、社内向けの独自ワークです。手順書だけで別の人がやってみて、伝わらなかったところを直します。',use:['引き継ぎの前','手順書づくり'],why:['書いた人には見えない「当たり前」が見つかる'],at:['制御の設定変更の手順を、別の人に試してもらう'],care:['人の伝える力を評価しない。直すのは手順書']},
+ draw:{bg:'図面から完成の見え方を予想し、実際と比べる、社内向けの独自ワークです。',use:['新人教育','設計・施工・制御の相互理解'],why:['経験者が図面のどこを見ているかが分かる'],at:['完成した案件の図面と写真を教材にする'],care:['写真で分からない条件を見落とさない']},
+ bmc:{bg:'アレックス・オスターワルダーとイヴ・ピニュールの著書『ビジネスモデル・ジェネレーション』（2010年）で広まった、事業の仕組みを9つの枠で整理する方法です。',use:['新規事業の検討','経営会議','事業の見直し'],why:['事業の全体像が1枚で見える','どこを変えると何が変わるかを話しやすい'],at:['ライトアップの年間契約サービスなど、新しい事業の形を考える'],care:['数字の精査は別に行う']},
+ scen:{bg:'シナリオ・プランニングは、ロイヤル・ダッチ・シェルが1970年代に事業戦略に使い、石油危機の可能性に事前に備えたことで知られる方法です。このワークは、それを短い時間で体験できるように縮めたものです。',use:['経営会議','中長期の計画','管理職研修'],why:['未来を1つに決めつけずにすむ','どの未来でも効く手が見つかる'],at:['5年後の事業環境を、需要と技術の2軸で考える'],care:['未来を当てる予測ではない']}
+});
+Object.assign(HW,{
+ three:[['1人から6人','20〜30分'],[['場所と案','何を見る？'],['3つの立場','来場者・運営・近隣'],['生かす','案に足すこと']]],
+ sbi:[['1人から','10〜20分'],[['最初の言葉','評価のまま書く'],['S・B・I','状況・行動・影響'],['伝え方','つなげて言葉にする']]],
+ thanks:[['1人から','10〜15分'],[['誰に','名前は任意'],['何を','具体的な行動'],['どう助かった','自分に起きたこと'],['伝える？','伝えないのもOK']]],
+ bound:[['2人から','15〜25分'],[['決めごと','何について？'],['条件を変える','金額・急ぎ・経験'],['ルール案','任せ方のまとめ']]],
+ bmc:[['1人から6人','30〜60分'],[['顧客と価値','誰に何を'],['届け方','どう届け、どう付き合う'],['お金','収入とコスト'],['支え','人・活動・パートナー']]],
+ scen:[['1人から8人','30〜60分'],[['テーマ','何の未来？'],['2つの軸','不確かで影響の大きいこと'],['4つの未来','組み合わせて描く'],['効く手','どの未来でも']]]
+});
+Object.assign(EX,{
+ sbi:{lead:'例：「あの説明は雑だった」を書き直す',cards:[['S','昨日の打ち合わせ'],['B','資料を見ずに答えた'],['I','聞き直しで10分延びた']],talk:[['書き直した言葉','昨日の打ち合わせで、色温度の質問に資料を見ずに答えていたね。施主がもう一度聞き直していたから、次は資料を開いて答えてみない？']]},
+ vts:{lead:'例：ライトアップの写真を見て',cards:[['Aさん','落ち着いた感じ'],['Bさん','少し寂しい感じ']],talk:[['進行役','どこを見て、落ち着いた感じがしましたか？'],['Aさん','光が足元だけにあって、空が暗いから'],['Bさん','同じところを見て、私は寂しく感じた'],['気づき','同じ光でも、受け取り方が違う。施主と話すときは、どこを見ているかを確かめたい']]},
+ close:{lead:'例：常設ライトアップの引き渡し前',cards:[['開場','運用担当役が操作'],['ハプニング','担当者が休み'],['閉館','翌日のタイマー確認']],talk:[['迷ったところ','担当者が休みのとき、誰が点灯を確認するか決まっていなかった'],['手順書に足すこと','代わりの担当者と、確認の方法']]},
+ three:{lead:'例：公園入口のライトアップ',cards:[['来場者','写真を撮りたい'],['運営','電気代が気になる'],['近隣','まぶしくないか']],talk:[['案に生かすこと','住宅側に向く光を抑え、22時以降は明るさを落とす']]}
+});
+TH.push(
+ {id:'vts',name:'対話型鑑賞（VTS）',by:'Abigail Housen、Philip Yenawine（1990年代）',sum:'作品を見て、見えたことと考えたことを、根拠とともに話し合う鑑賞の方法です。',pts:['何が起きている？','どこからそう思った？','ほかに見つけられることは？'],at:'',src:'Yenawine, P. (2013). Visual Thinking Strategies: Using Art to Deepen Learning Across School Disciplines（書誌は要確認）。',
+  easy:['絵や写真を見ながら、「何が見える？」「どこからそう思った？」を話し合う方法です。','正解を教えるのではなく、見る力・考える力・言葉にする力を育てます。'],like:'同じ映画を見ても、友だちと感想が違うことがあります。「どの場面でそう思った？」と聞き合うと、相手の見方が分かって、自分も新しく気づけます。',tryit:['身のまわりの照明を1つ見てください','「どんな感じがする？」と「どこを見てそう思った？」を、自分に聞いてみてください'],myth:[['美術の知識がある人向け','知識がなくても参加できるように作られた方法です。見たことから話します。']],atx:'「落ち着いた光にしてほしい」と言われたとき、施主が光のどこを見てそう感じるのかを、この問いで確かめられます。',deep:'認知心理学者のアビゲイル・ハウゼンと、ニューヨーク近代美術館（MoMA）で教育部長を務めたフィリップ・ヤノウィンが開発しました。日本でも美術館や学校、企業研修で使われています。',read:[['Yenawine, P. (2013). Visual Thinking Strategies.','解説書（要確認）'],['フィリップ・ヤノウィン『学力をのばす美術鑑賞』（淡交社）','日本語で読める本（書誌は要確認）']]},
+ {id:'sbi',name:'SBIフィードバック',by:'Center for Creative Leadership（CCL）',sum:'状況・行動・影響の3つでフィードバックを伝える型です。',pts:['S 状況','B 行動','I 影響'],at:'',src:'Center for Creative Leadership の資料（具体的な文献は要確認）。',
+  easy:['フィードバックを、状況（いつ・どこで）、行動（見たこと）、影響（それで何が起きたか）の3つで伝える型です。','評価や印象ではなく事実を伝えるので、相手が受け取りやすくなります。'],like:'「部屋が汚い」と言うより、「昨日の夜（状況）、机に食器が置いたままだった（行動）。朝、私が片づけるのに10分かかった（影響）」と言うほうが、伝わります。',tryit:['最近、誰かに言いたくなった一言を思い出してください','それを、状況・行動・影響の3つに書き直してみてください'],myth:[['注意するときだけの型','褒めるときにも使えます。「何がどう良かったか」が具体的に伝わります。']],atx:'「段取りが悪い」ではなく、「搬入の日に（状況）、台車の手配が当日の朝だった（行動）。搬入が30分遅れた（影響）」と伝えます。',deep:'米国のリーダーシップ研究機関CCL（Center for Creative Leadership）が、リーダー向けのプログラムなどで広めた型です。',read:[['Center for Creative Leadership の公開資料','原典（要確認）']]},
+ {id:'twi',name:'TWI（企業内訓練）の仕事の教え方',by:'米国の戦時中の産業訓練（1940年代）',sum:'仕事を教えるときに、準備 → 説明 → やらせてみる → 確かめる、の4段階で進める方法です。',pts:['① 習う準備をさせる','② 作業を説明する','③ やらせてみる','④ 教えたあとを見る'],at:'',src:'職業能力開発総合大学校などの解説資料（詳細は要確認）。',
+  easy:['仕事を教えるときの、4段階の進め方です。','準備させる → やって見せて説明する → やらせてみる → そのあとも確かめる。','「教えたつもり」を防ぐための型です。'],like:'自転車の乗り方を教えるとき、説明だけでは乗れません。見せて、乗らせて、後ろから支えて、何度か様子を見る。それと同じです。',tryit:['最近、誰かに教えたことを1つ思い出してください','4つの段階のうち、飛ばしていた段階はありましたか？'],myth:[['工場の作業だけの話','手順のある仕事なら、事務でも技術でも使えます。']],atx:'制御の設定変更を新人に教えるとき、手順書を渡すだけで終わらず、やらせてみて、翌週にもう一度確かめます。',deep:'TWI（Training Within Industry）は、第二次世界大戦中のアメリカで、短期間に多くの人を育てるために作られた訓練の仕組みです。その中の「仕事の教え方（JI）」は、日本の製造業にも広く取り入れられました。',read:[['職業能力開発総合大学校などのTWIの解説資料','日本語の解説（要確認）']]},
+ {id:'bmc',name:'ビジネスモデル・キャンバス',by:'Alexander Osterwalder、Yves Pigneur（2010年）',sum:'事業の仕組みを9つの枠で1枚に整理する方法です。',pts:['顧客・価値・届け方・関係','収入・コスト','リソース・活動・パートナー'],at:'',src:'Osterwalder, A., & Pigneur, Y. (2010). Business Model Generation.',
+  easy:['事業の仕組みを、9つの枠で1枚の紙にまとめる方法です。','誰に・何を・どう届けて・どうお金になるかが、ひと目で分かります。'],like:'お店の見取り図のようなものです。お客さん、売る物、売り場、仕入れ先、お金の出入りを1枚に描くと、どこを変えればいいかが話しやすくなります。',tryit:['身近なお店を1つ思い浮かべてください','そのお店は「誰に」「何を」届けて、「何で」お金をもらっていますか？'],myth:[['大企業の経営者向け','小さなチームの新しいサービスを考えるときにも使えます。']],atx:'「一度つくって終わり」の工事だけでなく、「季節ごとに演出を変える年間契約」のような事業の形を、9つの枠で比べられます。',deep:'アレックス・オスターワルダーとイヴ・ピニュールの著書『ビジネスモデル・ジェネレーション』（2010年）で広まりました。',read:[['Osterwalder, A., & Pigneur, Y. (2010). Business Model Generation.','原典'],['『ビジネスモデル・ジェネレーション ビジネスモデル設計書』（翔泳社）','日本語版']]},
+ {id:'scen',name:'シナリオ・プランニング',by:'ロイヤル・ダッチ・シェル（1970年代）ほか',sum:'未来を1つに予測するのではなく、起こりうる複数の未来を描き、どの未来でも効く手を考える方法です。',pts:['不確かで影響の大きいことを選ぶ','複数の未来を描く','どの未来でも効く手を探す'],at:'',src:'野村総合研究所の用語解説など（シェルの事例）。',
+  easy:['未来を「当てる」のではなく、起こりうる未来をいくつか描いておく方法です。','どの未来になっても困らない手や、早めに気づくための目印を考えます。'],like:'天気予報で「晴れ」と出ても、念のため折りたたみ傘を持つ。どの天気でも困らない準備をするのと同じです。',tryit:['自分の仕事の5年後を思い浮かべてください','どちらに転ぶか分からないことを2つ挙げると、何がありますか？'],myth:[['未来を予測する技術','予測ではなく、備えるための方法です。']],atx:'イベントの需要と、照明の技術の手軽さ、の2つで4つの未来を描くと、どの未来でも役立つ投資が見えてきます。',deep:'ロイヤル・ダッチ・シェルが1970年代に事業戦略に使い、石油危機の可能性に事前に備えたことで、経営への応用が注目されました。',read:[['野村総合研究所「シナリオ・プランニングとは」（用語解説）','日本語の解説']]}
+);
+NAY.push(
+ {q:'光の見え方の感覚を、そろえたい',scene:'社内・施主と',first:'vts',also:['three'],tip:'「どこを見てそう思った？」と聞き合うと、感覚の言葉のずれが見えてきます。'},
+ {q:'来場者や近隣の目線で、案を見直したい',scene:'企画・提案',first:'three',also:['lt'],tip:'立場を変えて同じ場所を見ると、見落としに気づけます。'},
+ {q:'運用の迷いどころを、先に見つけたい',scene:'引き渡し前の社内練習',first:'close',also:['jitest'],tip:'社内で役を分けて一日を通すと、手順書では見えない迷いどころが見つかります。'},
+ {q:'手順を、きちんと引き継ぎたい',scene:'引き継ぎ',first:'jitest',also:['ho'],tip:'手順書だけで別の人がやってみると、「当たり前」の抜けが見つかります。'},
+ {q:'図面と現場の見え方の差を、減らしたい',scene:'新人教育',first:'draw',also:['vts'],tip:'予想と実際を比べると、経験者が図面のどこを見ているかが分かります。'},
+ {q:'相手に伝わるフィードバックをしたい',scene:'管理職・1on1',first:'sbi',also:['listen'],tip:'評価の言葉を、状況・行動・影響に書き直すと、受け取りやすくなります。'},
+ {q:'感謝を、言葉にして伝えたい',scene:'ひとりで・チームで',first:'thanks',also:['rep'],tip:'「何をしてくれて、どう助かったか」を具体的に書きます。'},
+ {q:'部署間のお願いを、すっきりさせたい',scene:'部署をまたぐ仕事',first:'need',also:['dp'],tip:'「はい／条件付きで／いいえ」で返すと、現実的な合意が見えてきます。'},
+ {q:'任せる範囲を、状況ごとに決めたい',scene:'管理職',first:'bound',also:['dp'],tip:'金額・急ぎ・経験で、任せ方がどう変わるかを話します。'},
+ {q:'事業の全体像を、1枚で整理したい',scene:'経営・新規事業',first:'bmc',also:['scen'],tip:'9つの枠で、誰に何をどう届けるかが見えてきます。'},
+ {q:'先の見えない変化に、備えたい',scene:'経営',first:'scen',also:['pm','bmc'],tip:'未来を1つに決めず、4つ描くと、どの未来でも効く手が見えてきます。'}
+);
+
+/* ===== v0.12：「もっと詳しく」を理論として読める内容に ===== */
+const DEEP={
+ exp:{bg:'アメリカの教育学者デイビッド・コルブが1984年の著書『Experiential Learning』で体系化しました。ジョン・デューイの経験と教育の考え方、クルト・レヴィンのアクションリサーチ、ジャン・ピアジェの認知発達の研究を下敷きにしています。学びを「知識を受け取ること」ではなく、「経験を変換して知識をつくる過程」として捉えたのが特徴です。',
+  core:[['具体的経験（Concrete Experience）','実際にやってみて、出来事を体験する段階'],['内省的観察（Reflective Observation）','経験をいろいろな角度から振り返る段階'],['抽象的概念化（Abstract Conceptualization）','振り返りから、ほかの場面にも使える考えや法則を引き出す段階'],['能動的実験（Active Experimentation）','引き出した考えを、次の場面で試す段階'],['2つの軸','経験を「つかむ」軸（具体的経験⇔抽象的概念化）と、経験を「変換する」軸（内省的観察⇔能動的実験）の組み合わせで、学びの循環を説明しています']],
+  ev:['研修やOJTの設計、振り返りの型の多くが、この循環を前提にしています','日本では松尾睦が、職場での経験学習を調べ、挑戦的な仕事（ストレッチ）、振り返り（リフレクション）、仕事のやりがいや楽しさ（エンジョイメント）が成長を促すと整理しています'],
+  lim:['実際の学びは、4段階を順番どおりに回るとは限りません','コルブの考えから派生した「学習スタイル」（人によって得意な段階が違うので、それに合わせて教えるとよい）という主張は、研究で裏づけが乏しいと批判されています（Pashler ほか 2008）','個人の内面の過程に注目していて、職場の人間関係や文化の影響は扱いが小さい、という指摘もあります'],
+  refs:['Kolb, D. A. (1984). Experiential Learning: Experience as the Source of Learning and Development. Prentice Hall.','松尾睦（2011）『職場が生きる 人が育つ「経験学習」入門』ダイヤモンド社','Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008). Learning styles: Concepts and evidence. Psychological Science in the Public Interest, 9(3).']},
+ amo:{bg:'1990年代の「高業績の働き方の仕組み（ハイ・パフォーマンス・ワーク・システム）」の研究から生まれた考え方です。アイリーン・アッペルバウムらの2000年の著書『Manufacturing Advantage』で整理され、人事施策が成果につながる仕組みを説明する枠組みとして広く使われています。',
+  core:[['基本の式','成果（Performance）＝ 能力（Ability）× やる気（Motivation）× 機会（Opportunity）。掛け算で表されることが多く、どれか1つがゼロに近いと成果も上がりにくい、と考えます'],['能力を高める施策','採用、研修、OJTなど'],['やる気を高める施策','評価、報酬、フィードバック、承認など'],['機会を高める施策','権限を渡す、仕事に参加させる、情報を共有する、時間を確保するなど']],
+  ev:['人事施策を能力・やる気・機会の3つの束に分けて調べたメタ分析（Jiang ほか 2012）では、3つとも、社員の能力ややる気を高めることを通じて、離職の少なさや業績などの成果と関係することが示されています','キャリアコンサルティングの管理職支援の分野でも、管理職が部下のキャリア支援を担うには能力だけでなく、腹落ち（やる気）と時間（機会）が要る、という形で使われています'],
+  lim:['3つが掛け算なのか足し算なのか、研究によって扱いが分かれています','もともと組織や人事施策の水準の枠組みなので、個人の評価に当てはめるときは注意が要ります'],
+  refs:['Appelbaum, E., Bailey, T., Berg, P., & Kalleberg, A. L. (2000). Manufacturing Advantage: Why High-Performance Work Systems Pay Off. Cornell University Press.','Jiang, K., Lepak, D. P., Hu, J., & Baer, J. C. (2012). How does human resource management influence organizational outcomes? Academy of Management Journal, 55(6).','Boxall, P., & Purcell, J. Strategy and Human Resource Management. Palgrave Macmillan.']},
+ psafe:{bg:'ハーバード・ビジネス・スクールのエイミー・エドモンドソンは、病院の医療チームの調査で、成績の良いチームほど「ミスの報告が多い」ことに気づきました。ミスが多いのではなく、ミスを言える雰囲気があったのです。そこから1999年の論文で、心理的安全性を「チームの中で、対人関係のリスクをとっても安全だという、メンバーに共有された信念」と定義しました。',
+  core:[['対人関係のリスク','人は、無知だと思われる、無能だと思われる、否定的だと思われる、邪魔だと思われる、という不安から発言を控えがちです'],['学習行動','質問する、助けを求める、失敗を報告する、意見を言う、といった行動。心理的安全性はこれらを促し、チームの学びにつながります'],['基準の高さとの関係','心理的安全性と、成果への基準（責任）の高さは別の軸です。両方が高い状態が「学習ゾーン」、安全だけ高いと「快適ゾーン」、基準だけ高いと「不安ゾーン」とされます']],
+  ev:['チームの学習行動や成果との関係が、多くの研究で確かめられています。メタ分析（Frazier ほか 2017）でも、情報共有や学習行動、成果との関係が示されています','Googleの社内調査（プロジェクト・アリストテレス）で、成果の高いチームに共通する要素として最も重要だったと報告され、広く知られるようになりました'],
+  lim:['「仲が良い」「厳しいことを言わない」と誤解されやすい概念です','個人の性格ではなく、チーム単位の状態として測る必要があります','安全なだけで基準がないと、成果につながりにくいとされます'],
+  refs:['Edmondson, A. (1999). Psychological safety and learning behavior in work teams. Administrative Science Quarterly, 44(2).','Edmondson, A. C. (2018). The Fearless Organization. Wiley.（エイミー・C・エドモンドソン『恐れのない組織』英治出版、2021年）','Frazier, M. L., Fainshmidt, S., Klinger, R. L., Pezeshkan, A., & Vracheva, V. (2017). Psychological safety: A meta-analytic review and extension. Personnel Psychology, 70(1).']},
+ sdt:{bg:'エドワード・デシとリチャード・ライアンが1980年代から発展させた、人の動機づけの理論です。出発点の1つは、デシの1971年の実験で、パズルを解くことに報酬を与えると、報酬がなくなった後に自分から取り組む時間が減る、という結果でした。',
+  core:[['3つの基本的な欲求','自律性（自分で選んでいる）、有能感（できるようになっている）、関係性（人とつながっている）。これらが満たされると、意欲や心の健康が高まるとされます'],['動機づけの連続体','やる気のない状態から、外から言われてやる（外的調整）、やらないと気がとがめる（取り入れ的調整）、大事だと思うからやる（同一化的調整）、自分の価値観と一体になっている（統合的調整）、楽しいからやる（内発的動機づけ）まで、段階があると考えます'],['自律的な動機と統制的な動機','「大事だから」「楽しいから」は自律的、「言われたから」「罰が怖いから」は統制的な動機。自律的な動機のほうが、粘り強さや質の高い成果につながるとされます']],
+  ev:['報酬が内発的動機づけを下げる効果は、メタ分析（Deci, Koestner & Ryan 1999）で、もともと面白い課題に、事前に約束された形のある報酬を与えた場合に見られると示されています','職場の研究（Gagné & Deci 2005 など）でも、自律性を支える上司の関わりが、意欲や成果と関係することが報告されています'],
+  lim:['報酬の悪影響の大きさについては、研究者の間で議論があります','「自律性」が文化によってどう受け取られるかについても、議論があります'],
+  refs:['Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1).','Deci, E. L., Koestner, R., & Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. Psychological Bulletin, 125(6).','Gagné, M., & Deci, E. L. (2005). Self-determination theory and work motivation. Journal of Organizational Behavior, 26(4).']},
+ anchor:{bg:'心理学者のエイモス・トベルスキーとダニエル・カーネマンが、1974年の論文で、人が不確かな状況で判断するときに使う「近道（ヒューリスティック）」と、そこから生まれる偏り（バイアス）をまとめました。アンカリングはその1つです。',
+  core:[['アンカリングと調整','最初に示された値（アンカー）を出発点にして判断を調整するが、調整が不十分になり、アンカーに引っ張られる傾向'],['有名な実験','ルーレットで出た無関係な数字（10か65）を見せてから、国連に加盟するアフリカの国の割合を推定させると、65を見た人のほうが大きな値を答えました'],['ほかのヒューリスティック','同じ論文では、代表性（典型的に見えるものを確からしいと考える）、利用可能性（思い浮かびやすいものを起こりやすいと考える）も取り上げられています']],
+  ev:['不動産の専門家でも、示された価格に評価額が引っ張られることが示されています（Northcraft & Neale 1987）','交渉、見積もり、裁判の量刑判断など、多くの場面で確認されています'],
+  lim:['影響の大きさは状況によって違います','分かっていても完全には避けにくいため、「全員が同時に出す」「反対の可能性を考える」など、仕組みで防ぐのが現実的です'],
+  refs:['Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157).','Northcraft, G. B., & Neale, M. A. (1987). Experts, amateurs, and real estate. Organizational Behavior and Human Decision Processes, 39(1).','ダニエル・カーネマン（2012）『ファスト＆スロー』早川書房']},
+ jc:{bg:'エイミー・レズネスキーとジェーン・ダットンが2001年に提唱しました。仕事は上から与えられるだけのものではなく、働く人が日々の工夫で形を変えていくもの、という見方です。病院の清掃スタッフの中に、自分の仕事を患者の回復を支える仕事と捉え、患者や家族と関わる工夫をしている人たちがいたことが、よく例に挙げられます。',
+  core:[['作業のクラフティング','仕事の量・範囲・やり方を変える'],['関係のクラフティング','仕事で関わる人や、関わり方を変える'],['認知のクラフティング','仕事の意味や目的の捉え方を変える'],['仕事の要求と資源の見方','その後、ティムスとバッカーらは、仕事の資源を増やす、やりがいのある負荷を増やす、妨げになる負荷を減らす、という形で整理しました']],
+  ev:['ジョブクラフティングは、ワーク・エンゲイジメント（仕事への熱意）や仕事の満足と関係することが、メタ分析（Rudolph ほか 2017）で示されています','研修などで意図的に促す取り組みにも、一定の効果が報告されています'],
+  lim:['やりすぎると仕事が増えたり、周りとの調整がうまくいかなかったりします','個人の工夫に任せすぎると、本来は組織が直すべき問題が見えにくくなります'],
+  refs:['Wrzesniewski, A., & Dutton, J. E. (2001). Crafting a job: Revisioning employees as active crafters of their work. Academy of Management Review, 26(2).','Tims, M., Bakker, A. B., & Derks, D. (2012). Development and validation of the job crafting scale. Journal of Vocational Behavior, 80(1).','Rudolph, C. W., Katz, I. M., Lavigne, K. N., & Zacher, H. (2017). Job crafting: A meta-analysis of relationships with individual differences, job characteristics, and work outcomes. Journal of Vocational Behavior, 102.']},
+ se:{bg:'心理学者のアルバート・バンデューラが1977年に提唱し、その後の社会的認知理論の中心になりました。人が行動を起こすかどうかは、「やればこうなる」という見込みだけでなく、「自分はそれをやれる」という見込みに大きく左右される、という考え方です。',
+  core:[['効力予期と結果予期','結果予期＝その行動がどんな結果を生むかの見込み。効力予期（自己効力感）＝自分がその行動をうまくやれるという見込み'],['4つの情報源','①自分でやり遂げた経験（遂行経験、最も強い）②人がやるのを見る経験（代理体験）③言葉による励まし（言語的説得）④体や気持ちの状態（生理的・情動的状態）'],['具体性','自己効力感は「何に対して」の自信かで変わります。「人前で話すこと」には自信があっても、「数字の説明」にはない、ということがあります']],
+  ev:['仕事の成果との関係を調べたメタ分析（Stajkovic & Luthans 1998）（114の研究、約2万1千人）で、自己効力感と成果のあいだに r = .38 の正の関係が示されています。ただし、関係は簡単な課題ほど強く、複雑な課題では弱くなります','教育、健康行動、スポーツなど、幅広い分野で研究されています'],
+  lim:['特定の課題に対する見込みなので、「自信のある人・ない人」と人を分ける使い方には向きません','高すぎる見込みが準備不足につながる場合もある、という指摘があります'],
+  refs:['Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. Psychological Review, 84(2).','Bandura, A. (1997). Self-Efficacy: The Exercise of Control. W. H. Freeman.','Stajkovic, A. D., & Luthans, F. (1998). Self-efficacy and work-related performance: A meta-analysis. Psychological Bulletin, 124(2).']},
+ ai:{bg:'1980年代初め、ケース・ウェスタン・リザーブ大学の大学院生だったデビッド・クーパーライダーは、クリーブランド・クリニックの問題点を調べる仕事の中で、うまくいっている理由に目を向けるほうが組織が動くことに気づきました。指導教員のスレシュ・スリバストバとともに1987年に論文としてまとめています。',
+  core:[['4-Dサイクル','発見（Discovery：うまくいった経験を聞き合う）→ 夢（Dream：ありたい姿を描く）→ 設計（Design：仕組みを考える）→ 実現（Destiny：実行し続ける）'],['問いの力','組織は、問いかけられた方向に向かって変わっていく、と考えます。何を問うかが、変化の方向を決めます'],['強みを足場にする','問題を探して直す（欠点を埋める）のではなく、すでにある強みを広げることで変化をつくります']],
+  ev:['多くの組織の事例が報告されています。20の事例を比べた研究（Bushe & Kassam 2005）では、組織が大きく変わったのは7件（35%）でした。それらのケースでは、やり方を変えるより先に人の考え方が変わり、決められた計画を実行するより、自発的な動きが支えられていました'],
+  lim:['否定的な声を出しにくくなる、という批判があります','効果の検証は事例研究が中心で、比較研究は多くありません'],
+  refs:['Cooperrider, D. L., & Srivastva, S. (1987). Appreciative inquiry in organizational life. Research in Organizational Change and Development, 1.','Cooperrider, D. L., & Whitney, D. (2005). Appreciative Inquiry: A Positive Revolution in Change. Berrett-Koehler.','Bushe, G. R., & Kassam, A. F. (2005). When is appreciative inquiry transformational? A meta-case analysis. Journal of Applied Behavioral Science, 41(2).']},
+ hind:{bg:'1989年、デボラ・ミッチェル、ジェイ・ルッソ、ナンシー・ペニントンは、出来事を「起きるかもしれない」と考えるより「すでに起きた」と考えるほうが、理由を多く思いつけることを示しました。心理学者のゲイリー・クラインは、この知見を使って、計画の始めに「失敗した」と仮定する「プレモータム」を考え、2007年にハーバード・ビジネス・レビューで紹介しました。',
+  core:[['予見的後知恵（prospective hindsight）','未来の出来事を、過去のこととして振り返るように考えること'],['プレモータムの手順','計画を共有する → 「この計画は大失敗した」と宣言する → 各自が黙って理由を書く → 1人ずつ出す → 対策を決める'],['言いにくさを減らす','「失敗した」と仮定することで、懸念を言うことが計画への反対ではなく、計画への貢献になります']],
+  ev:['ミッチェルらの研究では、出来事がすでに起きたと考えると、挙げられる理由が増えました。クラインはこれを「理由を正しく挙げる力が約3割上がる」と紹介していますが、元の研究は理由の正しさまでは調べていない、という指摘もあります','178人の大学生が感染症対策の計画を評価した実験では、プレモータムを行ったグループで、計画への過信が、ふつうの批評や賛否を挙げる方法より大きく下がりました（Veinott, Klein & Wiggins 2010）'],
+  lim:['悲観的になりすぎたり、新しい企画をつぶす場になったりしないよう、対策まで扱う必要があります','出たリスクを実際の計画に反映しないと、効果は残りません'],
+  refs:['Mitchell, D. J., Russo, J. E., & Pennington, N. (1989). Back to the future: Temporal perspective in the explanation of events. Journal of Behavioral Decision Making, 2(1).','Klein, G. (2007). Performing a project premortem. Harvard Business Review, 85(9).','Veinott, B., Klein, G. A., & Wiggins, S. (2010). Evaluating the effectiveness of the PreMortem technique on plan confidence. Proceedings of the 7th International ISCRAM Conference.']},
+ ladder:{bg:'組織学習の研究者クリス・アージリスの考え方で、ピーター・センゲらの著作を通じて広く知られるようになりました。人は、事実から結論までの推論をあまりに速く、無意識に行うため、互いの結論がぶつかると、どこで食い違ったのかが分からなくなる、という問題意識から生まれています。',
+  core:[['はしごの段','①観察できる事実 → ②その中から選んだ事実 → ③つけた意味 → ④置いた前提 → ⑤導いた結論 → ⑥持った信念 → ⑦とった行動'],['ふり返りのループ','一度できた信念は、次にどの事実を選ぶかに影響します。そのため、思い込みが強まりやすくなります'],['シングルループとダブルループ','アージリスとドナルド・ショーンは、やり方だけを直す学習（シングルループ）と、前提そのものを問い直す学習（ダブルループ）を区別しました。はしごを下りることは、ダブルループ学習の入口になります']],
+  ev:['実験で検証されたモデルというより、対話や振り返りの実践で使われる考え方の道具です'],
+  lim:['分析の道具であって、正しい結論を保証するものではありません'],
+  refs:['Argyris, C., & Schön, D. A. (1978). Organizational Learning: A Theory of Action Perspective. Addison-Wesley.','Argyris, C. (1990). Overcoming Organizational Defenses. Allyn and Bacon.','Senge, P. M., Kleiner, A., Roberts, C., Ross, R. B., & Smith, B. J. (1994). The Fifth Discipline Fieldbook. Doubleday.']},
+ cardsort:{bg:'職業カードソートは、職業や活動が書かれたカードを分類しながら、自分の興味や価値観を探るキャリア支援の技法です。1960年代にアメリカの心理学者リオナ・タイラーが使ったのが始まりとされます。日本では、労働政策研究・研修機構（JILPT）が2007年に「OHBYカード」を開発し、2024年に改訂しています。',
+  core:[['基本の手順','カードを「選ぶ」「選ばない」「考え中」などに分け、選んだ理由・選ばなかった理由を言葉にします'],['質的アセスメント','点数で診断する「量的」な検査に対して、本人の言葉や語りから理解を深める「質的」な方法とされます'],['対話の道具','カードそのものより、カードを分けながら交わされる対話に意味がある、と考えます']],
+  ev:['JILPTの研究では、個別相談や数人のグループで、自己理解と職業理解を同時に深められる技法であるという結果が報告されています'],
+  lim:['標準化された検査ではないので、結果を比べたり、適性を判定したりする使い方には向きません','進め方や問いかけによって、得られる気づきが大きく変わります'],
+  refs:['労働政策研究・研修機構（2024）「新版OHBYカード」','下村英雄（2024）「『新版OHBYカード』とキャリアコンサルティング」第135回労働政策フォーラム','Tyler, L. E. (1961). Research explorations in the realm of choice. Journal of Counseling Psychology, 8(3).']},
+ itc:{bg:'ハーバード大学のロバート・キーガンは、大人になっても心の成長（発達）は続く、という「成人発達理論」を研究してきました。キーガンとリサ・レイヒーは、その研究をもとに、変わりたいのに変われない理由を見える化する「免疫マップ」を考え、2009年の著書『Immunity to Change』で紹介しました。',
+  core:[['4つの列','①改善目標（変わりたいこと）②阻害行動（実際にしている反対の行動）③裏の目標（その行動で守っている、隠れた大事なもの）④強力な固定観念（その奥にある思い込み）'],['免疫システム','②の行動は意志の弱さではなく、③を守るための合理的な働き。体の免疫のように、良かれと思って変化を止めている、と捉えます'],['思い込みを試す','④の思い込みが本当に正しいかを、安全で小さな実験で確かめ、少しずつ書き換えていきます'],['成人発達の3段階','キーガンは、周りの期待に沿う「環境順応型」、自分の軸で判断する「自己主導型」、複数の軸を行き来できる「自己変容型」の段階を示しています']],
+  ev:['企業や教育の現場での実践例が多く報告されています。一方で、効果を比べた研究は多くありません'],
+  lim:['自分の内面を深く見るワークなので、安心できる場と、進め方の配慮が必要です','他人を分析するためではなく、自分に使うものです'],
+  refs:['Kegan, R., & Lahey, L. L. (2009). Immunity to Change. Harvard Business Press.（ロバート・キーガン、リサ・ラスコウ・レイヒー『なぜ人と組織は変われないのか』英治出版、2013年）','Kegan, R. (1994). In Over Our Heads: The Mental Demands of Modern Life. Harvard University Press.']},
+ grow:{bg:'1980年代のイギリスで、グラハム・アレクサンダーやジョン・ウィットモアらがコーチングの型として広めました。テニスのコーチだったティモシー・ガルウェイの『インナーゲーム』（1974年）の、教え込むより本人の気づきを引き出す、という考え方の影響を受けています。ウィットモアの『Coaching for Performance』（1992年）で世界に広まりました。',
+  core:[['G：目標（Goal）','このセッションで、また長い目で、どうなりたいか'],['R：現状（Reality）','今、実際に何が起きているか。評価をはさまずに事実を確かめる'],['O：選択肢（Options）','どんなやり方があるか。良し悪しを決める前に広げる'],['W：意思（Will / Way forward）','何を、いつ、どれくらいの本気度でやるか'],['気づきと責任','ウィットモアは、コーチングの目的を、本人の気づき（awareness）と、自分で選ぶ責任（responsibility）を高めることだとしています']],
+  ev:['職場のコーチング全体についてのメタ分析（Theeboom ほか 2014）では、成果、心の健康、対処力、仕事への態度、目標への取り組みの5つすべてに良い影響があり、効果の大きさは g = 0.43〜0.74でした。ただし、GROWモデル単独の効果を比べた研究は多くありません'],
+  lim:['型どおりに質問を並べると、尋問のようになることがあります','上司が答えを持っていて誘導する場になると、本人の気づきは生まれません'],
+  refs:['Whitmore, J. (1992). Coaching for Performance. Nicholas Brealey.','Gallwey, W. T. (1974). The Inner Game of Tennis. Random House.','Theeboom, T., Beersma, B., & van Vianen, A. E. M. (2014). Does coaching work? A meta-analysis on the effects of coaching on individual level outcomes in an organizational context. The Journal of Positive Psychology, 9(1).']},
+ sfba:{bg:'アメリカ・ミルウォーキーのブリーフ・ファミリー・セラピー・センターで、スティーブ・ド・シェイザー、インスー・キム・バーグらが1980年代に発展させた心理療法の考え方です。問題の原因を詳しく分析しなくても、解決は作れる、という発想が特徴です。',
+  core:[['ミラクル・クエスチョン','「眠っている間に奇跡が起きて問題が解決したら、朝、何から気づく？」と聞き、望む状態を具体的にする'],['例外探し','問題が起きていない、または少しましなときは何が違うかを探す'],['スケーリング・クエスチョン','状態を0〜10で表し、今の点数の理由と、1点上がったときの違いを聞く'],['コーピング・クエスチョン','大変な中で、どうやってここまでやってこられたかを聞く'],['基本の考え方','変化はいつも起きている。小さな変化が大きな変化につながる。相談する本人が、自分の人生の専門家である']],
+  ev:['対照群のある43の研究を調べた系統的レビュー（Gingerich & Peterson 2013）では、多くの研究で良い効果が報告されています。教育、福祉、職場のコーチングなどにも広がっています'],
+  lim:['深刻な危機や、専門的な治療が必要な状態には向きません','問いだけを形式的に使うと、相手の苦しさを軽く扱っているように受け取られることがあります'],
+  refs:['de Shazer, S. (1985). Keys to Solution in Brief Therapy. W. W. Norton.','Gingerich, W. J., & Peterson, L. T. (2013). Effectiveness of solution-focused brief therapy: A systematic qualitative review of controlled outcome studies. Research on Social Work Practice, 23(3).']},
+ rogers:{bg:'アメリカの心理学者カール・ロジャーズは、助言や指示よりも、相談する人自身の成長する力を信じる「来談者中心療法」を始めました。1957年の論文で、人が良い方向に変わるために必要で十分な条件を6つ挙げ、そのうち聴き手の態度にあたる3つが、カウンセリングの基本として広く知られています。',
+  core:[['自己一致（純粋さ）','聴き手が、自分の気持ちを偽らず、ありのままでいること'],['無条件の肯定的関心（受容）','相手の考えや気持ちを、評価せずに、そのまま大切に受け止めること'],['共感的理解','相手の内側の世界を、まるで自分のことのように感じ取り、それを伝えること'],['6つの条件','2人が心理的に接触している、相談する人が不一致の状態にある、聴き手は一致している、受容、共感、そして相談する人がそれを感じ取れている、の6つです']],
+  ev:['心理療法の研究では、技法の違いよりも、共感などの関係の質が成果と関係することが示されています。共感と成果の関係を調べたメタ分析（Elliott ほか 2011、59のサンプル、約3,600人）では、相関は r = .31 で、中程度の関係が報告されています。聴き手自身の評価より、相談する人や第三者から見た共感のほうが、成果をよく予測していました','日本のキャリアコンサルタントの養成でも、傾聴の土台として学ばれています'],
+  lim:['「必要で十分」という主張そのものは、後の研究で議論があります','態度だけでなく、言い換えや質問などの具体的な技術と組み合わせて身につける必要があります'],
+  refs:['Rogers, C. R. (1957). The necessary and sufficient conditions of therapeutic personality change. Journal of Consulting Psychology, 21(2).','Elliott, R., Bohart, A. C., Watson, J. C., & Greenberg, L. S. (2011). Empathy. Psychotherapy, 48(1).']},
+ happen:{bg:'スタンフォード大学のジョン・クランボルツは、キャリアの選択を「学習」の結果として説明する理論を研究してきました。1999年、キャスリーン・ミッチェル、アル・レヴィンとともに、予想外の出来事をキャリアに生かす考え方として「計画された偶発性（Planned Happenstance）」を発表しました。',
+  core:[['偶然の重要性','多くの人のキャリアは、予想していなかった出来事に大きく影響されています'],['偶然を生かす5つのスキル','好奇心（新しいことに目を向ける）、持続性（うまくいかなくても続ける）、柔軟性（状況に合わせて考えを変える）、楽観性（可能性があると考える）、冒険心（結果が分からなくても動く）'],['未決定を大事にする','やりたいことが決まっていない状態を、問題ではなく、可能性に開かれた状態と捉えます'],['発展','クランボルツは2009年に、これを「ハップンスタンス・ラーニング・セオリー」として整理しています']],
+  ev:['キャリアコンサルティングや大学のキャリア教育で広く取り入れられています'],
+  lim:['計画を立てなくていい、という意味ではありません','偶然を生かせなかったことを本人の責任にしすぎない配慮が必要です'],
+  refs:['Mitchell, K. E., Levin, A. S., & Krumboltz, J. D. (1999). Planned happenstance: Constructing unexpected career opportunities. Journal of Counseling & Development, 77(2).','Krumboltz, J. D. (2009). The happenstance learning theory. Journal of Career Assessment, 17(2).','J・D・クランボルツ、A・S・レヴィン（2005）『その幸運は偶然ではないんです！』ダイヤモンド社']},
+ s4t:{bg:'アメリカのカウンセリング心理学者ナンシー・シュロスバーグが、大人が人生の転機（トランジション）にどう適応するかを説明するために示した考え方です。1981年の論文で枠組みを示し、その後の著作で発展させました。',
+  core:[['転機の種類','予期していた転機（入社、昇進など）、予期していなかった転機（突然の異動、病気など）、期待していたのに起きなかった転機（昇進しなかったなど）'],['転機の過程','入っていく → 通り抜ける → 抜け出す、という時間の流れで捉えます'],['4つのS','Situation（状況：きっかけ、時期、コントロールできるか、ほかの変化との重なり）、Self（自分：これまでの経験、考え方、価値観）、Support（支え：家族、友人、職場、制度）、Strategies（対処のやり方：状況を変える、意味づけを変える、ストレスを和らげる）']],
+  ev:['キャリアカウンセリングや大学の学生支援などで、広く使われています'],
+  lim:['点検のための枠組みで、どの資源が足りないかを見つけたあとの具体的な支援は、別に考える必要があります'],
+  refs:['Schlossberg, N. K. (1981). A model for analyzing human adaptation to transition. The Counseling Psychologist, 9(2).','Anderson, M. L., Goodman, J., & Schlossberg, N. K. Counseling Adults in Transition. Springer.']},
+ vts:{bg:'認知心理学者のアビゲイル・ハウゼンは、人が美術作品をどう見るかを長年調べ、見方が段階的に深まっていくことを示しました。その研究をもとに、ニューヨーク近代美術館（MoMA）で教育部長を務めたフィリップ・ヤノウィンとともに、1990年代に開発したのがVTS（ビジュアル・シンキング・ストラテジーズ）です。',
+  core:[['3つの問い','「この作品の中で、何が起きているでしょう？」「どこからそう思いましたか？」「ほかに見つけられることはありますか？」'],['進行役の役割','答えを教えず、発言を言い換え、指さしで確かめ、異なる意見をつなげます'],['育つ力','見る力、根拠をもって考える力、言葉にする力、人の意見を聴く力']],
+  ev:['学校での研究では、作品を見て話す経験を重ねることで、根拠を示して考える力が育ち、それがほかの教科にも広がることが報告されています（Housen 2002）'],
+  lim:['進行役の技量によって、場の深まりが大きく変わります','照明に使うのは、このアプリ独自の応用です'],
+  refs:['Yenawine, P. (2013). Visual Thinking Strategies: Using Art to Deepen Learning Across School Disciplines. Harvard Education Press.（フィリップ・ヤノウィン『学力をのばす美術鑑賞』淡交社、2015年）','Housen, A. C. (2002). Aesthetic thought, critical thinking and transfer. Arts and Learning Research Journal, 18(1).']},
+ sbi:{bg:'アメリカのリーダーシップ研究機関CCL（Center for Creative Leadership）が、リーダーが行動について具体的に伝えるための型として広めました。',
+  core:[['S：状況（Situation）','いつ、どこでの出来事か'],['B：行動（Behavior）','相手の行動を、見たまま・聞いたままに伝える。「雑」「頑張っていた」などの評価の言葉は使わない'],['I：影響（Impact）','その行動で、自分やチーム、仕事に何が起きたか'],['発展','CCLは後に、相手の意図（Intent）を尋ねるステップを足した形も紹介しています']],
+  ev:['フィードバックが行動の改善につながりやすいのは、人そのものではなく課題や行動に向けられたときである、という研究の知見（Kluger & DeNisi 1996）と合う考え方です'],
+  lim:['信頼関係やタイミングがないと、型どおりでも伝わりません','事実だけで終わらず、相手の考えを聞く時間も必要です'],
+  refs:['Weitzel, S. R. (2000). Feedback That Works: How to Build and Deliver Your Message. Center for Creative Leadership.','Kluger, A. N., & DeNisi, A. (1996). The effects of feedback interventions on performance. Psychological Bulletin, 119(2).']},
+ twi:{bg:'TWI（Training Within Industry：企業内訓練）は、第二次世界大戦中のアメリカで、短い期間に多くの人を育てるために作られた訓練の仕組みです。仕事の教え方（JI）、改善の仕方（JM）、人の扱い方（JR）の3つがあり、戦後の日本でも製造業を中心に広く取り入れられました。',
+  core:[['第1段階：習う準備をさせる','緊張をほぐし、何の作業かを伝え、どこまで知っているかを確かめる'],['第2段階：作業を説明する','主な手順を1つずつ、やって見せながら説明する。急所（成否を分けるポイント）と、その理由も伝える'],['第3段階：やらせてみる','やらせてみて、間違いを直す。やりながら説明させる'],['第4段階：教えたあとを見る','仕事につかせ、質問できる相手を決め、だんだん手を離していく'],['基本の考え','「相手が覚えていないのは、自分が教えなかったのだ」という考え方が根底にあります']],
+  ev:['戦時中のアメリカで大きな成果を上げたとされ、トヨタなど日本の製造業の人材育成にも影響を与えたと言われています'],
+  lim:['手順のある作業には向きますが、判断や創造が中心の仕事には、別の方法を組み合わせる必要があります'],
+  refs:['Dinero, D. A. (2005). Training Within Industry: The Foundation of Lean. Productivity Press.']},
+ bmc:{bg:'スイスのアレックス・オスターワルダーが博士研究で整理した、事業の仕組みの構成要素をもとに、イヴ・ピニュールとともに2010年の著書『ビジネスモデル・ジェネレーション』で広めました。',
+  core:[['9つの枠','顧客セグメント／価値提案／チャネル／顧客との関係／収益の流れ／主なリソース／主な活動／主なパートナー／コスト構造'],['右と左','右側（顧客・価値・届け方・関係・収益）は「価値をどう生むか」、左側（リソース・活動・パートナー・コスト）は「それをどう効率よく実現するか」'],['関連する道具','価値提案と顧客の悩みを細かく合わせる「バリュー・プロポジション・キャンバス」、起業向けに変えた「リーン・キャンバス」などがあります']],
+  ev:['新規事業の検討や大学の授業など、世界中で広く使われています'],
+  lim:['ある時点の仕組みを1枚で表すので、競争や時間の変化は描きにくい','数字の検証や、顧客への確認は別に行う必要があります'],
+  refs:['Osterwalder, A., & Pigneur, Y. (2010). Business Model Generation. Wiley.（『ビジネスモデル・ジェネレーション ビジネスモデル設計書』翔泳社、2012年）']},
+ scen:{bg:'もともとは、アメリカの未来研究者ハーマン・カーンらの研究にさかのぼります。ロイヤル・ダッチ・シェルでは、ピエール・ワックらがこれを経営に使い、1973年の石油危機の可能性に事前に備えたことで知られるようになりました。ワックは1985年にハーバード・ビジネス・レビューでその経験を紹介しています。',
+  core:[['問いを決める','何について、いつ頃までの未来を考えるか'],['変化を起こす力を集める','社会・技術・経済・環境・政治などの変化の要因を洗い出す'],['重要で不確かなことを2つ選ぶ','影響が大きく、どちらに転ぶか分からないものを軸にして、4つの未来を組み合わせる'],['物語にする','それぞれの未来を、具体的な出来事のつながりとして描く'],['戦略と目印','どの未来でも効く手と、どの未来に向かっているかを知らせる目印（シグナル）を決める']],
+  ev:['エネルギー、政策、公共の分野などで広く使われています。効果を数字で示すのは難しく、主に事例によって知られています'],
+  lim:['未来を当てる予測ではありません','2つの軸の4つの組み合わせは単純化なので、それ以外の可能性を見落とすことがあります'],
+  refs:['Wack, P. (1985). Scenarios: Uncharted waters ahead. Harvard Business Review, 63(5).','Schwartz, P. (1991). The Art of the Long View. Doubleday.']}
+};
+function deepHTML(t){
+ const d=DEEP[t.id];if(!d)return '';
+ return `<details class="deep"><summary>もっと詳しく ― 理論として理解する</summary>
+<p class="by">${t.by}</p>
+<h4>背景</h4><p>${d.bg}</p>
+<h4>理論の中身</h4><dl class="core">${d.core.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+<h4>研究で分かっていること</h4><ul>${d.ev.map(x=>`<li>${x}</li>`).join('')}</ul>
+<h4>限界・気をつけること</h4><ul>${d.lim.map(x=>`<li>${x}</li>`).join('')}</ul>
+<h4>文献</h4><ul class="refs">${d.refs.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+}
+
+/* ===== v0.13：体験型ワークの作り直し（試作3件）と会議の型 ===== */
+['kpt','aar','w3','one24'].forEach(id=>{G.find(x=>x.id===id).fmt='meet'});
+Object.assign(G.find(x=>x.id==='close'),{name:'閉館までやってみる（運用ロールプレイ）',sub:'社内で役を分け、開場から閉館までを演じる',people:'3〜6人（社内）',time:'40〜60分',dev:'実機（操作パネルなど）とハプニングカード'});
+Object.assign(G.find(x=>x.id==='vts'),{sub:'光の条件を変えながら、見たことと感じたことを言葉にする'});
+Object.assign(G.find(x=>x.id==='listen'),{sub:'観察者と一緒に、自分の聴き方のくせに気づく',people:'3人1組'});
+const FW2={
+ close:{lead:'社内のメンバーで「運用担当」と「お客さん」を演じ、常設照明の一日を通してみるロールプレイです。手順書や画面では見えない「迷いどころ」を見つけます。',
+  setup:['実機（操作パネル、タブレットなど）のそばに集まる','手順書があれば印刷しておく','ホワイトボードに「迷った」「怖かった」「助かった」の3つの欄を書く'],
+  roles:[['運用担当役','若手や、その案件を知らない人。操作をする'],['お客さん役','来場者・施設の人を演じる。困ったことを言っていい'],['見守り役','経験者。困ったときだけヒントを出す'],['記録係','迷った瞬間を付箋に書いて、ボードに貼る']],
+  hook:['途中でハプニングが起きる','ハプニングカードを1枚ずつ引いて、その場で対応します。正解はありません。慌てた瞬間に、次の改善のタネがあります。'],
+  steps:[['開場',5,'運用担当役が、開場時の点灯をする','どこを見て、何を押した？'],['ふだんの運用',10,'演出の切り替え、明るさの調整などを一通りやる。お客さん役は感想や要望を言ってよい',''],['ハプニング',15,'ハプニングカードを引いて対応する。2〜3枚引く','このとき、誰が何をする？'],['清掃・閉館',5,'清掃用の点灯、閉館、翌日のタイマー確認まで通す',''],['ふりかえり',10,'ボードの付箋を見ながら、下の問いで話す','']],
+  tool:'happen',
+  debrief:['一番迷ったのはどの瞬間だった？ それはなぜ？','お客さん役は、どんなときに不安になった？','手順書・画面・ラベルのどこを変えると、迷わなくなりそう？','実際の引き渡しで、先に伝えておきたいことは？'],
+  tips:['見守り役は、すぐに答えを言わない。迷う時間が大事な材料になる','うまくできたかどうかではなく、迷ったところを集める','実際の施主への説明や検収の代わりではない']},
+ vts:{lead:'照明を見ながら、「何が見える？」「どこからそう思う？」を話し合います。途中で光の条件を変えると、同じ場所でも見え方や言葉が変わることに気づけます。',
+  setup:['暗くできる部屋か、夜の現場','照明1台以上（調光や色の変更ができると、なおよい）','参加者は照明を囲むように立つか座る'],
+  roles:[['進行役','問いを出し、発言を言い換えてつなぐ。正解は言わない'],['操作係','進行役の合図で、光の条件を変える'],['参加者','見えたこと、感じたことを話す']],
+  hook:['途中で光の条件が変わる','条件カードを引いて、明るさや色、見る位置を変えます。変える前と後で、同じ人の言葉がどう変わるかに注目します。'],
+  steps:[['じっと見る',2,'まず黙って、1〜2分見る',''],['話す',7,'見えたこと、感じたことを話す','何が起きている？ どこからそう思った？'],['条件を変える',3,'条件カードを1枚引いて、光を変える',''],['もう一度話す',7,'変わったこと、変わらなかったことを話す','さっきと何が違う？'],['名前をつける',5,'最後に、一人ひとりがこの光に短い名前をつけて発表する','']],
+  tool:'light',
+  debrief:['同じ光を見て、一番言葉が分かれたのはどこ？','「落ち着く」「明るい」などの言葉は、人によってどう違った？','施主が「いい感じに」と言ったとき、どんな問いで聞き返せそう？'],
+  tips:['正解の感じ方はない。違いが出るほどよい','光の良し悪しを決める場にしない','新人と経験者が混ざると、見ているところの違いが分かる']},
+ listen:{lead:'3人1組で、話し手・聴き手・観察者を交代しながら、1on1の聴き方を練習します。うまく聴くことより、自分の聴き方のくせに気づくことが目的です。',
+  setup:['3人ずつ向かい合って座る','観察者は、このアプリの記録カウンターを使う'],
+  roles:[['話し手','「最近、仕事で気になっていること」を、話せる範囲で話す'],['聴き手','なるべく、相手の言葉の言い換えと「具体的には？」で聴いてみる'],['観察者','聴き手の返し方を、下のカウンターで数える']],
+  hook:['自分の聴き方が数字で見える','観察者が、聴き手の返し方を4種類に分けて数えます。良い悪いではなく、「助言したくなる」「状況ばかり聞いている」などのくせに気づくための記録です。'],
+  steps:[['1回目',6,'話し手が話し、聴き手が聴く。観察者は数える',''],['見せ合う',3,'観察者がカウンターの結果を見せ、話し手が「話しやすかった瞬間」を伝える',''],['役を交代',18,'3人全員が聴き手をやるまで、役を回す',''],['ふりかえり',5,'下の問いで話す','']],
+  tool:'count',
+  debrief:['助言したくなったのは、どんな瞬間だった？','「状況」ではなく「気持ち」を聴けたのは、どんな問いのときだった？','明日の1on1で、1つだけ試すとしたら？'],
+  tips:['助言してしまってもいい。気づくことが目的','話し手は、話せる範囲のことだけを話す','ここで出た話は、外に持ち出さない']}
+};
+const HAP=['担当者が急に休みになった','演出の一部が点かない','来場者から「まぶしい」と言われた','営業時間が急に1時間延びた','雨で、屋外のイベントが中止になった','タブレットのバッテリーが切れそう','施設の人が「今日だけ赤くして」と言ってきた','停電から復旧したあと、タイマーがずれている','知らない人が操作パネルを触っていた','明日の朝、点検業者が来ると連絡があった'];
+const LCOND=['明るさを半分にする','色温度を変える（電球色 ⇔ 白っぽい光）','一部の照明だけ消す','見る位置を変える（近く ⇔ 遠く）','一度真っ暗にしてから点ける','動き（ゆっくり明暗）をつける'];
+const f2S={};
+function field2(id){
+ const g=G.find(x=>x.id===id),f=FW2[id];f2S[id]=f2S[id]||{h:[],cnt:[0,0,0,0],memo:''};const st2=f2S[id];
+ const CL=f.counts||['気持ちを聴いた','言い換えた','すぐ助言した','自分の話をした'];
+ const isDeck=f.tool!=='count';
+ const tool=isDeck?`<div class="row"><button class="go" id="f2draw">${f.drawLabel||(f.tool==='happen'?'ハプニングカードを引く':'条件カードを引く')}</button><button id="f2clr">リセット</button></div><div id="f2card"></div>`
+  :`<div class="counter">${CL.map((l,i)=>`<button class="cnt" data-cn="${i}"><b>${st2.cnt[i]||0}</b><span>${l}</span></button>`).join('')}</div><div class="row"><button id="f2clr">数をリセット</button></div>`;
+ stage.innerHTML=`<h2>${g.name}</h2><p class="leadline">${f.lead}</p>${EXV(id)}
+<div class="f2grid"><section class="blk"><h3>場のつくり方</h3>${li(f.setup)}</section>
+<section class="blk"><h3>役割</h3><dl class="roles">${f.roles.map(([r,d])=>`<div><dt>${r}</dt><dd>${d}</dd></div>`).join('')}</dl></section></div>
+<section class="blk hook"><h3>気づきの仕掛け：${f.hook[0]}</h3><p>${f.hook[1]}</p>${tool}</section>
+<h3 class="sth">進め方</h3>
+<ol class="fsteps">${f.steps.map(([t,m,d,q])=>`<li><div class="fh"><b>${t}</b><button class="mini" data-tmr="${m}">${m}分のタイマー</button></div><p>${d}</p>${q?`<p class="say">${q}</p>`:''}</li>`).join('')}</ol>
+<section class="blk debrief"><h3>ふりかえりの問い</h3><ol>${f.debrief.map(x=>`<li>${x}</li>`).join('')}</ol>${ta('f2memo','メモ（任意）',st2.memo,'出てきた気づきを書いておく',3)}</section>
+<div class="lead"><b>進めるときのコツ</b>${li(f.tips)}</div>
+<section class="blk share" id="f2sh"></section>`;
+ const deck=f.deck||(f.tool==='happen'?HAP:LCOND);
+ const card=()=>{const c=$('#f2card');if(!c)return;c.innerHTML=st2.h.length?`<div class="big ${f.tool==='light'?'k':''}">${esc(st2.h[0])}</div>${st2.h.length>1?`<p class="note">これまで：${st2.h.slice(1).map(esc).join('／')}</p>`:''}`:''};
+ const sh=shareSet($('#f2sh'),g.name,()=>[[f.recLabel||(f.tool==='count'?'記録':f.tool==='happen'?'引いたハプニング':'変えた条件'),isDeck?st2.h.slice().reverse().join('\n'):CL.map((l,i)=>`${l}：${st2.cnt[i]||0}`).join('\n')],['気づき',st2.memo]]);
+ stage.onclick=e=>{
+  if(e.target.closest('#f2draw')){const rest=deck.filter(x=>!st2.h.includes(x));const pool=rest.length?rest:deck;st2.h.unshift(pool[Math.floor(Math.random()*pool.length)]);card();sh();return}
+  if(e.target.closest('#f2clr')){st2.h=[];st2.cnt=[0,0,0,0];field2(id);return}
+  const n=e.target.closest('[data-cn]');if(n){st2.cnt[+n.dataset.cn]=(st2.cnt[+n.dataset.cn]||0)+1;n.querySelector('b').textContent=st2.cnt[+n.dataset.cn];sh()}
+ };
+ stage.oninput=e=>{if(e.target.id==='f2memo'){st2.memo=e.target.value;sh()}};
+ card();sh();
+}
+R.close=()=>field2('close');R.vts=()=>field2('vts');R.listen=()=>field2('listen');
+Object.assign(I.close,{bg:'社内のメンバーで運用担当とお客さんを演じ、常設照明の一日を通してみるロールプレイです。社内向けの独自ワークです。',use:['引き渡しの前の社内練習','新人の操作研修'],care:['実際の施主への説明や検収の代わりにしない','うまくできたかを評価しない']});
+
+/* ===== v0.14：体験型ワークの作り直し（残り5件） ===== */
+Object.assign(FW2,{
+ need:{lead:'2つ以上のチームが、お互いへの「お願い」を出し合い、色のカードで一斉に返事をします。返事が「条件付き」になったところに、本当に話し合うべきことがあります。',
+  setup:['チームごとに机を分ける（部署や役割ごと）','各チームに緑・黄・赤のカード（紙でOK）を1組ずつ','ホワイトボードに、チームの数だけ列を作る'],
+  roles:[['チーム代表','お願いを読み上げ、返事を伝える'],['書記','お願いと返事をボードに書く'],['進行役','時間を守り、「条件付き」の中身を聞き出す']],
+  hook:['返事を色のカードで一斉に上げる','緑＝はい、黄＝条件付きで、赤＝いいえ。全員が同時に上げるので、立場に引っ張られにくくなります。黄色の数を数えておき、そこから話を始めます。'],
+  tool:'count',counts:['はい（緑）','条件付き（黄）','いいえ（赤）'],recLabel:'返事の数',
+  steps:[['お願いを書く',8,'各チームが、ほかのチームへの「お願い」を2つまで書く','「あなたたちに、これをしてほしい」'],['読み上げる',6,'お願いを相手チームに読み上げる。相手は質問だけしてよい',''],['相談する',6,'受け取ったチームが、返事を相談する',''],['一斉に返事',4,'色のカードを同時に上げる。書記は色を記録する',''],['黄色を話す',12,'「条件付き」の返事について、何があれば「はい」になるかを話す','その条件は、誰がどうすれば満たせる？']],
+  debrief:['一番多かったのは何色だった？ それはなぜだと思う？','「いいえ」の理由を聞いて、意外だったことは？','明日から1つだけ変える受け渡しは？'],
+  tips:['赤（いいえ）も大事な返事。理由が分かると次の手が打てる','黄色の中身が、一番の話し合いの材料','Liberating Structures の「What I Need From You」を参考にした進め方']},
+ jitest:{lead:'手順書を書いた人は口を出さずに見守り、別の人が手順書だけで作業してみます。どこで手が止まったかを数えると、「当たり前」として書き漏らしていたことが見えてきます。',
+  setup:['引き継ぎたい作業の手順書（短いもの）','試せる作業（設定の変更、点灯の切り替えなど。実機があるとよい）','作業する人の横に、見守る人が座る'],
+  roles:[['書き手','手順書を書いた人。作業中は口を出さず、見守る'],['受け手','手順書だけで作業する人。迷ったことを声に出してよい'],['記録係','受け手の様子を、下のカウンターで数える']],
+  hook:['書いた人は口を出さない','説明したくなっても、ぐっとこらえて見守ります。受け手が手を止めた場所が、手順書の直しどころです。2人目、3人目と続けると、直した手順書の効果も確かめられます。'],
+  tool:'count',counts:['手が止まった','聞きたくなった','書いていないことをした','迷わず進めた'],recLabel:'作業の様子',
+  steps:[['手順書を渡す',2,'書き手は手順書だけを渡す',''],['作業する',10,'受け手が手順書だけで作業する。迷ったことは声に出す','どこで手が止まった？'],['書き手に聞く',5,'書き手は、見ていて驚いたことを話す',''],['手順書を直す',8,'つまずいたところを手順書に書き足す',''],['2人目で試す',10,'直した手順書で、別の人がもう一度やってみる（時間があれば）','']],
+  debrief:['書き手が「当たり前」だと思っていたことは何だった？','手が止まった場所に、共通点はあった？','この作業を教えるとき、口で伝えるべきことと、書いておくべきことは？'],
+  tips:['つまずいたのは受け手のせいではなく、手順書の直しどころ','書き手は口を出したくなる。そのもどかしさも気づき','TWI（企業内訓練）の「仕事の教え方」の考え方を参考にしている']},
+ draw:{lead:'新人と経験者が同じ図面を見て、完成したらどう見えるかを予想します。答え合わせのときに「どこを見て予想したか」を比べると、経験者の見方が分かります。',
+  setup:['照明図面（平面図や照明配置図）を人数分','完成した現場の写真（大きく映せるとよい）','予想を描く紙とペン'],
+  roles:[['予想する人','新人も経験者も、全員が予想する'],['答え合わせ係','写真を見せ、予想と比べる'],['進行役','「どこを見てそう予想した？」を聞く']],
+  hook:['経験者も一緒に予想する','新人だけが答えるのではなく、経験者も予想を描きます。経験者の予想が外れることもあり、そのときの「なぜ」が一番の学びになります。'],
+  tool:'count',counts:['予想どおり','予想と違った','図面からは分からなかった'],recLabel:'答え合わせ',
+  steps:[['図面を読む',5,'全員が黙って図面を見る',''],['予想を描く',7,'完成したらどう見えるかを、スケッチか言葉で描く','どこが明るく、どこに影ができる？'],['答え合わせ',5,'写真を見せ、1か所ずつ比べる。カウンターで数える',''],['見方を話す',8,'予想が当たった人・外れた人が、図面のどこを見たかを話す','どこを見て、そう予想した？']],
+  debrief:['経験者は、図面のどこを見ていた？','図面からは分からなかったことは、何で補っている？','次に図面を読むとき、1つ意識することは？'],
+  tips:['当たり外れを競う場にしない','写真だけでは分からない条件（反射、周りの明るさ）も話題にする','完成した案件の図面と写真は、そのまま教材になる']},
+ role:{lead:'若手が、働き方を参考にしたい先輩に話を聞きに行きます。質問カードを引きながら聞くと、ふだんは聞けない話が出てきます。',
+  setup:['話を聞きたい先輩に、目的を伝えて30分もらう','落ち着いて話せる場所','聞いたことを書くメモ'],
+  roles:[['聞き手','若手。質問カードを引いて聞く'],['話し手','先輩。話せる範囲で答える'],['同行者（任意）','同期など。もう1人いると、聞き手が話に集中できる']],
+  hook:['質問カードを引いて聞く','決まった質問を順番に聞くのではなく、カードを引いて聞きます。偶然の問いから、思いがけない話が出てきます。'],
+  drawLabel:'質問カードを引く',recLabel:'聞いた質問',
+  deck:['今の仕事に就いたきっかけは？','入社した頃、一番大変だったことは？','仕事で「やってよかった」と思った瞬間は？','失敗から学んだことで、今も大事にしていることは？','若い頃の自分に、1つ伝えるとしたら？','仕事で、誰に一番影響を受けた？','今、新しく挑戦していることは？','仕事以外で、仕事に役立っていることは？','行き詰まったとき、どうやって抜け出す？','10年後、どんな仕事をしていたい？'],
+  steps:[['お願いする',5,'「働き方を参考にしたい」と目的を伝える',''],['話を聞く',30,'質問カードを引きながら聞く。1枚につき5分くらい',''],['気づきを書く',10,'真似したいこと、自分とは違うと思ったことを書く',''],['お礼を伝える',3,'話してくれた先輩に、何が参考になったかを一言伝える','']],
+  debrief:['一番意外だった答えは？','真似してみたいことを1つ挙げるとしたら？','違うタイプの先輩にも聞くなら、誰に聞きたい？'],
+  tips:['正解を聞きに行くのではなく、いろいろな働き方を知りに行く','聞いた話を、本人の了解なく広めない','違うタイプの先輩2〜3人に聞くと、視野が広がる']},
+ pm:{lead:'案件の始めに「この案件は失敗に終わった」と仮定し、新聞の見出しのように書き出します。言いにくいリスクを、楽しく、先に出しておくための会です。',
+  setup:['計画の概要（1枚）','付箋とペン','前回の振り返りの記録（あれば）'],
+  roles:[['リーダー','最初に、自分の心配を率直に話す'],['参加者','失敗の理由を書き出す'],['進行役','時間を守り、対策まで話を進める'],['書記','理由と対策をボードに書く']],
+  hook:['失敗を「新聞の見出し」にする','「冬のライトアップ、初日に点かず」のように、失敗を見出しにして書きます。視点カードを引くと、普段は考えない角度からも理由が出てきます。'],
+  drawLabel:'視点カードを引く',recLabel:'使った視点',
+  deck:['人・体制の視点（誰がいなかった？）','段取り・スケジュールの視点','技術・機材の視点','お金の視点','お客さん・施設の人の視点','近隣・来場者の視点','天気・季節の視点','情報の受け渡しの視点'],
+  steps:[['計画を確認する',3,'これから始める案件の計画を共有する',''],['失敗を宣言する',1,'「この案件は大失敗に終わった」と宣言する',''],['見出しを書く',7,'各自が黙って、失敗の見出しと理由を書けるだけ書く。視点カードも使う','どんな見出しで報じられた？'],['ひとつずつ出す',8,'1人1つずつ読み上げる。リーダーから始める',''],['手を打つ',8,'大きそうな理由を選び、今できる対策を決める。前回の振り返りの記録もここで読む','']],
+  debrief:['一番ドキッとした見出しは？','前回の振り返りの「次はどうする」は、今回の計画に入っている？','今日決めた対策のうち、明日やることは？'],
+  tips:['言いにくいことを言うのが「上手い」とされる場にする','新しい企画をつぶす会にしない。必ず対策まで扱う','ゲイリー・クラインの「プレモータム」の進め方をもとにしている']}
+});
+R.need=()=>field2('need');R.jitest=()=>field2('jitest');R.draw=()=>field2('draw');R.role=()=>field2('role');R.pm=()=>field2('pm');
+G.find(x=>x.id==='pm').fmt='talk';
+Object.assign(G.find(x=>x.id==='need'),{sub:'色のカードで一斉に返事をし、「条件付き」から話す'});
+Object.assign(G.find(x=>x.id==='jitest'),{sub:'書いた人は口を出さず、手順書だけでやってみる'});
+Object.assign(G.find(x=>x.id==='draw'),{sub:'新人も経験者も予想して、見方の違いを知る'});
+Object.assign(G.find(x=>x.id==='role'),{sub:'質問カードを引きながら、先輩に話を聞く'});
+Object.assign(G.find(x=>x.id==='pm'),{sub:'失敗を「新聞の見出し」にして、先に手を打つ'});
+
+/* ===== v0.15：プレー例・会議の型・理論の地図 ===== */
+Object.assign(EX,{
+ one24:{lead:'問い：次の案件で、一番気をつけたいことは？（6人の定例）',cards:[['ひとり','1分'],['ペア','2分'],['4人','4分'],['全体','5分']],talk:[['ひとりで書いた','電源の位置を早めに確認したい／施主の担当が途中で変わりそう'],['ペアで','2人とも「確認が遅れて、最後に慌てる」ことを心配していた'],['4人で選んだ','現地確認の日を、キックオフで先に決める'],['ふりかえり','ふだん発言の少ないCさんの「担当交代」の心配が、全体で一番うなずかれた']]},
+ kpt:{lead:'例：小さなライトアップ案件の後（4人・20分）',cards:[['K','事前の現地確認'],['P','操作説明が当日に'],['T','説明資料を前日に送る']],talk:[['Keep','現地確認で、電源の位置が図面と違うのに早く気づけた'],['Problem','操作説明の準備が当日になり、施主を待たせた（人ではなく段取りの話として）'],['Try','操作説明の資料は、前日までに施主へ送る'],['次回の最初に','「前日に送れたか」を読み返してから始める']]},
+ listen:{lead:'例：3人1組（話し手Aさん・聴き手Bさん・観察者Cさん）',cards:[['気持ちを聴いた','2'],['言い換えた','3'],['すぐ助言した','4'],['自分の話をした','1']],talk:[['話し手','最近、現場の段取りを任されて、少し不安です'],['観察者が見たこと','聴き手は3回目の発言で、もう助言を始めていた'],['聴き手','黙って待つのが落ち着かなくて、つい答えを出していた'],['持ち帰ること','1on1では、最初の5分は言い換えだけにしてみる']]},
+ role:{lead:'例：入社2年目のAさんが、10年目の先輩に話を聞く',cards:[['引いたカード','入社した頃、一番大変だったことは？'],['引いたカード','若い頃の自分に、1つ伝えるとしたら？']],talk:[['先輩','最初の大きな現場で、色の調整が終わらず徹夜した'],['先輩','分からないことを、その日のうちに聞けばよかった'],['Aさんの気づき','先輩も最初からできたわけではなかった。今の自分の迷いは、通り道なのかもしれない'],['お礼のあとで','聞いた話から「その日のうちに聞く」を1つ試すと決めた']]},
+ scale:{lead:'例：1on1で「新しい役割への慣れ」を話す',cards:[['今','4点'],['次','5点']],talk:[['上司','0点ではないのは、どうして？'],['Bさん','施主との打ち合わせには、ひとりで出られるようになった'],['上司','5点になったら、何が違っている？'],['Bさん','見積もりの相談を、自分から先に持っていけている'],['次の一歩','来週の案件で、見積もりの下書きを先に作って見せる']]},
+ joy:{lead:'例：管理職研修で、ひとりで書いてから3人で共有',cards:[['嬉しかった','任せて、見守ってくれた'],['嫌だった','人前で細かく直された']],talk:[['続けること','任せたら、口を出す前に一度待つ'],['始めること','結果だけでなく、途中の工夫に気づいたら伝える'],['やめること','会議の場で、細かい修正を言う'],['共有して','「嬉しかったこと」は人によって違う。自分の嬉しさを部下も嬉しいとは限らない、と話題になった']]},
+ amo:{lead:'例：「現場の報告書が、いつも遅れる」',cards:[['A','書き方は分かっている'],['M','読まれている実感がない'],['O','現場の後に書く時間がない']],talk:[['分けてみると','能力の問題だと思っていたが、時間と「読まれている実感」の問題だった'],['一番の原因','O：機会（書く時間が予定に入っていない）'],['まずやること','現場の翌日の午前に30分、報告書の時間を予定に入れる。読んだら一言返す']]},
+ wcm:{lead:'例：入社2年目のひとりワーク',cards:[['Must','担当案件の進行管理'],['Can','図面の読み取り'],['Will','演出のプログラミング']],talk:[['重なりそうなこと','進行管理の中で、演出の確認を自分が担当する'],['次の一歩','次の案件で、プログラミングの打ち合わせに同席させてもらう'],['書いてみて','Willは小さくてもいい。書いてみると、Mustの中にもやりたいことがあった']]},
+ luck:{lead:'例：中堅社員が、研修で書いてから共有',cards:[['偶然','先輩の代わりに出た現場'],['働いた力','好奇心'],['働いた力','冒険心']],talk:[['今につながった偶然','急に代わりに出た現場で、施主と直接話し、今の担当分野が決まった'],['そのとき','「やったことがないけど、行ってみます」と言えた'],['これから','社外の勉強会に、年に2回は顔を出してみる'],['共有して','偶然に見えて、「引き受けた」という選択があったと気づいた']]},
+ jcraft:{lead:'例：入社4年目、設計補助の仕事で',cards:[['作業','図面チェックに写真を添える'],['関係','現場担当と5分話す'],['捉え方','完成後の夜の景色をつくる仕事']],talk:[['作業を変える','図面のチェックに、似た事例の写真を1枚添えてみる'],['関わりを変える','現場の担当と、施工前に5分だけ話す'],['捉え方を変える','図面を直す仕事ではなく、完成後に誰かが歩く夜道をつくる仕事'],['まず試すこと','来週の1件で、事例写真を添えてみる']]},
+ s4:{lead:'例：来月から、別の部署と兼務になる',cards:[['Situation','自分で選んだ変化'],['Self','前の異動の経験'],['Support','前任者・同期'],['Strategies','週1回の整理']],talk:[['状況','期間は半年。ちょうど繁忙期と重なる'],['自分','前に異動したとき、最初の1か月で人の名前を覚えたら楽になった'],['支え','前任者に、月1回だけ相談に乗ってもらえるか聞く'],['最初の一歩','毎週金曜に15分、2つの仕事の予定を並べて見直す']]},
+ thanks:{lead:'例：ひとりで書いてから、伝えるかどうか決める',cards:[['相手','隣の部署の先輩'],['伝える','直接、一言で']],talk:[['してくれたこと','急な設計変更のとき、夜に図面の確認を手伝ってくれた'],['助かったこと','翌朝の打ち合わせに間に合い、施主に落ち着いて説明できた'],['伝え方','次に会ったときに「あの夜、本当に助かりました」と一言だけ'],['書いてみて','「ありがとう」だけより、何が助かったかを言えるほうが、自分も嬉しいと気づいた']]},
+ need:{lead:'例：設計チームと現場チーム（各3人）',cards:[['はい','2'],['条件付き','3'],['いいえ','1']],talk:[['お願い','現場チーム→設計：「器具の変更は、施工の2週間前までに決めてほしい」'],['返事','黄色（条件付き）：施主の確定が遅れたときはどうするか'],['黄色を話して','施主の確定が遅れそうなら、その時点で現場に一報を入れる、と決めた'],['ふりかえり','「いいえ」より「条件付き」のほうに、本当に話すべきことがあった']]},
+ bound:{lead:'決めごと：現場での器具の追加購入',cards:[['小さい金額','任せる'],['大きい金額','相談する'],['急ぎ','事後報告でよい']],talk:[['金額で変わる','10万円までは担当が決めてよい。それを超えたら相談する'],['急ぎかどうか','本番前日の急ぎなら、先に買って事後報告でよい'],['経験で変わる','1年目は金額にかかわらず、一度声をかける'],['ルール（案）','チームで読み合わせて、3か月後に見直す']]},
+ jitest:{lead:'例：常設照明の「季節の設定を切り替える」手順書',cards:[['手が止まった','3'],['聞きたくなった','2'],['書いていないことをした','1'],['迷わず進めた','5']],talk:[['止まったところ','「設定画面を開く」で、どのソフトか分からなかった'],['書いていないことをした','保存の前に、今の設定を控えておいた（書き手は当たり前だと思っていた）'],['手順書に足すこと','開くソフトの名前と、保存前に今の設定を控える手順'],['2人目で','直した手順書では、止まったのは1回だけになった']]},
+ draw:{lead:'例：公園の入口ゲートの照明図面',cards:[['予想どおり','2'],['予想と違った','2'],['図面からは分からなかった','1']],talk:[['新人の予想','ゲート全体が均一に明るく見える'],['実際（写真で答え合わせ）','柱の上のほうは暗く、足元に光だまりができていた'],['経験者の見方','器具の向きと配光角を見て、光が届く範囲を先に描いていた'],['持ち帰ること','図面を見るとき、まず「どこが暗くなるか」を探す']]},
+ bmc:{lead:'例：既存施設向け「季節ごとに演出を入れ替えるサービス」（社内検討用）',cards:[['顧客','既存の照明がある商業施設'],['価値','季節ごとに新しい景色'],['収入','年間契約']],talk:[['届け方','既存の施主に、引き渡し1年後の点検で提案する'],['関係','年4回、演出を入れ替えるときに会う'],['コスト','演出の制作と、現地での切り替え作業'],['書いてみて','一番弱いのは「パートナー」の欄。演出の制作を誰と組むかが決まっていなかった']]},
+ scen:{lead:'例：5年後の照明演出の仕事',cards:[['不確かなこと①','施主の予算が増えるか減るか'],['不確かなこと②','AIによる自動生成が広まるか']],talk:[['① 予算↑ × AI↑','演出の量が増え、品質の監修が仕事の中心になる'],['④ 予算↓ × AI↓','既存設備の改修と保守が中心になる'],['どの未来でも効く手','現場で「見て判断する力」と、施主に説明する力を育てる'],['目印','AIで作った演出の依頼が、年に何件来るか']]}
+});
+
+/* 会議の型：気づきの仕掛けとふりかえりの問い */
+const MEETX={
+ one24:{hook:['最初の1分は、誰も話さない。立場の上の人も同じ紙に書く','全体に出すのは「4人でいちばん大事」の1つだけ。全部を発表しなくていい'],debrief:['ひとりで書いたものと、4人で選んだものは、どこが変わりましたか？','ふだんの会議なら出てこなかった意見は、ありましたか？','この型を、次はどの会議で使えそうですか？']},
+ kpt:{hook:['Keepから書き始める。うまくいったことを先に出すと、Problemも出しやすくなる','Tryは「頑張る」ではなく、誰が見ても分かる行動で書く'],debrief:['前回のTryは、実際に試せましたか？ 試せなかったなら、何が邪魔をしましたか？','Problemのうち、人ではなく仕組みで直せそうなものはどれですか？','今日のTryを、次回いつ読み返しますか？']},
+ aar:{hook:['最初に「狙い」を確かめてから、実際を並べる。狙いがずれていたこと自体が発見になる','リーダーが最初に、自分の判断を1つ振り返る'],debrief:['狙いと実際の差で、一番意外だったのは何ですか？','次の案件のキックオフで、今日の記録のどこを読み返しますか？','この振り返りで、言いにくかったことは言えましたか？']},
+ w3:{hook:['What?の段階では「〜と思った」を書かない。見たこと・起きたことだけ','So What?では、出た事実を2つ以上つなげて考える'],debrief:['事実と解釈を分けてみて、見え方は変わりましたか？','Now What?で決めた一歩は、誰が、いつ、何をするか、まで言えていますか？','いつもの振り返りと比べて、何が違いましたか？']},
+ pm:{hook:['「失敗するかも」ではなく「失敗した」と言い切ってから始める','言いにくいリスクを出した人に、まずお礼を言う'],debrief:['出た理由のうち、ふだんの会議では出なかったものはどれですか？','決めた対策は、計画のどこに入れますか？','この会を、次はどの案件の始めに使いますか？']}
+};
+Object.keys(MEETX).forEach(k=>{if(FW[k])Object.assign(FW[k],MEETX[k])});
+{const fieldBase=field;
+field=function(id){
+ fieldBase(id);const f=FW[id];if(!f||(!f.hook&&!f.debrief))return;
+ const g=G.find(x=>x.id===id);fS[id]=fS[id]||[];const n=f.steps.length;
+ const note=stage.querySelector('.fieldnote');
+ if(f.hook&&note)note.insertAdjacentHTML('afterend',`<div class="lead hook"><b>気づきの仕掛け</b>${li(f.hook)}</div>`);
+ const tips=[...stage.querySelectorAll('.lead')].pop();
+ if(f.debrief&&tips)tips.insertAdjacentHTML('beforebegin',`<section class="blk"><h3>ふりかえりの問い</h3><p class="note">最後の5分で、1つか2つ選んで話します。</p><ol class="fsteps">${f.debrief.map((q,i)=>`<li><p class="say">${q}</p><textarea rows="2" data-memo="${n+i}" placeholder="メモ（任意）" aria-label="ふりかえりの問い${i+1}のメモ">${esc(fS[id][n+i]||'')}</textarea></li>`).join('')}</ol></section>`);
+ const labels=f.steps.map(s=>s[0]).concat(f.debrief||[]);
+ $('#fcp').onclick=e=>copy(e.target,[`【${g.name}】${today()}`].concat(labels.map((t,i)=>(fS[id][i]||'').trim()?`■ ${t}\n${fS[id][i].trim()}`:'').filter(Boolean)).join('\n\n'));
+}}
+
+/* 理論の地図 */
+const TMAP=[
+ ['learn','学ぶ・振り返る','経験から学ぶ、仕事を覚える、見方を育てる',['exp','ladder','twi','vts']],
+ ['team','チーム・組織','話しやすさ、強みからの変化、成果の仕組み',['psafe','ai','amo']],
+ ['career','キャリア・意欲','やる気の源、自信、仕事の意味、転機',['sdt','se','jc','cardsort','happen','s4t','itc']],
+ ['talk','対話・支援','聴く、問いかける、伝える',['rogers','grow','sfba','sbi']],
+ ['judge','判断・経営','見積もり、リスク、事業と未来を考える',['anchor','hind','bmc','scen']]
+];
+{const homeBase3=home;
+home=function(){
+ homeBase3();if(st.by!=='th')return;
+ const sec=stage.querySelector('.home');const cards=sec.querySelector('.cards');const cnt=sec.querySelector('.cnt');if(!cards)return;
+ const byId=Object.fromEntries([...cards.children].map(b=>[b.dataset.theory,b]));
+ const used=new Set();
+ const map=`<div class="tmap" aria-label="理論の地図">${TMAP.map(([k,n,d,ids])=>`<div class="tm tm-${k}"><div class="tmh"><b>${n}</b><span>${d}</span></div><div class="chips">${ids.filter(i=>TH.find(t=>t.id===i)).map(i=>{const t=TH.find(x=>x.id===i);const c=G.filter(w=>w.th.includes(i)).length;return `<button class="chip" data-theory="${i}">${t.name}<em>${c?'ワーク'+c:'読む'}</em></button>`}).join('')}</div></div>`).join('')}</div>`;
+ cnt.insertAdjacentHTML('afterend',`<p class="note" style="margin-top:-6px">5つのまとまりに分けています。名前を押すと、その理論のページが開きます。</p>${map}`);
+ const groups=TMAP.map(([k,n,d,ids])=>{const bs=ids.map(i=>byId[i]).filter(Boolean);bs.forEach(b=>used.add(b));return bs.length?`<h3 class="tgh" id="tg-${k}">${n}</h3><div class="cards">${bs.map(b=>b.outerHTML).join('')}</div>`:''}).join('');
+ const rest=Object.values(byId).filter(b=>!used.has(b));
+ cards.outerHTML=groups+(rest.length?`<h3 class="tgh">そのほか</h3><div class="cards">${rest.map(b=>b.outerHTML).join('')}</div>`:'');
+}}
+{const css=document.createElement('style');css.textContent=`.tmap{display:grid;gap:8px;margin:4px 0 18px}.tm{background:var(--card);border-radius:12px;padding:10px 12px;border-left:5px solid var(--red)}.tm-team{border-left-color:var(--amber)}.tm-career{border-left-color:#3f8f6b}.tm-talk{border-left-color:#3b6fb6}.tm-judge{border-left-color:#7a5aa8}.tmh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}.tmh span{font-size:13px;color:var(--sub)}.tm .chips{margin:0}.tgh{margin:18px 0 8px;font-size:17px}.tm .chip{text-align:left}.tm .chip em{white-space:nowrap}.lead.hook{border-left:4px solid var(--amber)}`;document.head.appendChild(css)}
+
+/* タイマー */
+{let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
+ const show=()=>{d.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');box.classList.toggle('end',left===0)};
+ const stop=()=>{clearInterval(iv);iv=null;go.textContent='スタート'};
+ box.onclick=e=>{const t=e.target.closest('[data-t]');if(t){stop();base=left=+t.dataset.t*60;show()}};
+ go.onclick=()=>{if(iv){stop();return}if(left===0)left=base;go.textContent='一時停止';iv=setInterval(()=>{left=Math.max(0,left-1);show();if(!left){stop();go.textContent='もう一度'}},1000)};
+ $('#tmrs').onclick=()=>{stop();left=base;show()};show();
+ setTimer=(m,auto)=>{stop();base=left=m*60;show();if(auto)go.click()};}
+render();
+}
+</script>
+</body>
+</html>
