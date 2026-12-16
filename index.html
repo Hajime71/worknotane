@@ -480,11 +480,11 @@ ${H('pp')}${EXV('pp')}
    const nums=ps.map(p=>+V[res[p]].v).filter(n=>!isNaN(n));
    const mx=Math.max(...nums),mn=Math.min(...nums),qs=ps.filter(p=>V[res[p]].v==='?').length,rs=ps.filter(p=>V[res[p]].v==='休').length;
    $('#ppx').innerHTML=`<div class="hand">${ps.map(p=>{const v=V[res[p]].v,n=+v;const h=!isNaN(n)&&mx!==mn&&(n===mx||n===mn);return `<div class="c ${h?'hi':''}"><b>${esc(v)}</b><span>${esc(p)}${h?(n===mx?'<br>いちばん大きい':'<br>いちばん小さい'):''}</span></div>`}).join('')}</div>
-${rs?'<p class="say">「休」が出ています。まず休憩をとってから、出し直してもかまいません。</p>':''}<p>${nums.length<2?'数字を出した人が2人未満でした。「？」を出した人に、何が分かれば数字を出せそうかを聞いてみましょう。':mx===mn?(qs?'数字を出した人は、そろいました。「？」を出した人に、何が分からなかったかを聞いてみましょう。':'全員そろいました。そろった理由も一言ずつ。'):'赤い枠の人から、その数字を選んだ理由を聞いてみましょう。'}</p>
+${rs?'<p class="say">「休」が出ています。まず休憩をとってから、出し直してもかまいません。</p>':''}<p>${nums.length<2?(qs?'数字を出した人が2人未満でした。「？」を出した人に、何が分かれば数字を出せそうかを聞いてみましょう。':'数字を出した人が2人未満でした。休憩のあと、出し直してみましょう。'):mx===mn?(qs?'数字を出した人は、そろいました。「？」を出した人に、何が分からなかったかを聞いてみましょう。':rs?'数字を出した人は、そろいました。':'全員そろいました。そろった理由も一言ずつ。'):'赤い枠の人から、その数字を選んだ理由を聞いてみましょう。'}</p>
 <p><b>話し合って、チームとしての今回の見立てを1つ選んでください</b>（そろわなければ出し直します）</p>
 <div class="row">${V.slice(0,8).map(o=>`<button class="mini" data-f="${o.v}">${o.v}</button>`).join('')}<button id="ppre">出し直す</button><button class="mini" data-f="保留">保留して次へ</button></div>`;
    $('#ppre').onclick=()=>play(k);
-   $('#ppx').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ppS.log.push({t:ts[k],f:b.dataset.f,v:ps.map(p=>p+' '+V[res[p]].v),spread:nums.length<2?'数字は2人未満':mx===mn?(qs?'数字の人は一致（？あり）':'最初から一致'):`最初の差 ${mn}〜${mx}`});sum();if(k+1<ts.length)play(k+1);else $('#ppb').innerHTML='<p class="say">全部のお題が終わりました。下の一覧で、最初の差が大きかったお題から振り返ってみてください。</p>'});
+   $('#ppx').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ppS.log.push({t:ts[k],f:b.dataset.f,v:ps.map(p=>p+' '+V[res[p]].v),spread:nums.length<2?'数字は2人未満':mx===mn?(qs||rs?'数字の人は一致':'最初から一致'):`最初の差 ${mn}〜${mx}`});sum();if(k+1<ts.length)play(k+1);else $('#ppb').innerHTML='<p class="say">全部のお題が終わりました。下の一覧で、最初の差が大きかったお題から振り返ってみてください。</p>'});
   });
  };
  $('#ppgo').onclick=()=>{ppS.log=[];sum();play(0)};
@@ -4358,6 +4358,7 @@ const ENTRY5=['kpt','grow','scale','thanks','charter','listen'];
  const fi=[...stage.querySelectorAll('textarea,input[type=text]')].find(x=>!x.closest('.devl,.sendp'));if(fi){const blk=fi.closest('section.blk')||fi.closest('.row')||fi;const lab=blk===fi&&fi.id?stage.querySelector(`label[for="${fi.id}"]`):null;(lab||blk).insertAdjacentHTML('beforebegin',SAVEN)}
  /* 送られてきたワーク */
  if(SHARED&&SHARED.id===cur){stage.insertAdjacentHTML('afterbegin',`<div class="sharedbn"><b>送られてきたワークです</b>${SHARED.q?`<p>お題：${esc(SHARED.q)}</p>`:''}<p class="note">このページだけで進められます。ほかのワークも見たいときは、<button class="linkbtn" data-entry="">はじめの画面へ</button></p></div>`);
+  ['#mmn','#vn'].forEach(q=>{const n=stage.querySelector(q);if(n&&/^[A-Z]さん$/.test(n.value)){n.value='';n.placeholder='自分の名前（任意）'}});
   if(SHARED.q){const tf=topicField();if(tf){tf.value=SHARED.q;tf.dispatchEvent(new Event('input',{bubbles:true}))}}}
 }}
 /* 送る・持ち帰るパネル */
