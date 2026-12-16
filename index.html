@@ -4408,6 +4408,18 @@ const unifyNames=()=>{const AL=Object.keys(ALIAS).map(id=>{const g=G.find(x=>x.i
  if(ws)ws.insertAdjacentHTML('beforeend',one);else if(dp)dp.insertAdjacentHTML('beforebegin',one);else stage.insertAdjacentHTML('beforeend',one)}}
 {const rp=readPage;readPage=function(){rp();if(stage.querySelector('.already2'))return;const n=stage.querySelector('.rdstance')||stage.querySelector('.rdp > .note');if(n)n.insertAdjacentHTML('afterend','<section class="already2"><h3>もう、やっていませんか？</h3><p>ここにある考え方の多くは、ふだん自然にやっていることに名前をつけたものです。読みながら、ときどき考えてみてください。</p><ul><li>近いことを、もうやっていないか</li><li>やっているなら、新人にどう説明するか</li><li>うまくいかなかったのは、どんなときだったか</li></ul></section>')}}
 {const css=document.createElement('style');css.textContent=`.already1{font-size:14px;color:var(--sub);margin:10px 0 0;line-height:1.7}.already2{background:var(--card);border-radius:14px;padding:12px 16px;margin:10px 0 16px}.already2 h3{margin:0 0 4px}.already2 p{margin:0}.already2 ul{margin:6px 0 0;padding-left:1.2em;line-height:1.7}`;document.head.appendChild(css)}
+/* ---- お題つきリンク：受け取り用の画面にする ---- */
+const recvOK=g=>g.kind==='app'&&(devKind(g)==='each'||g.modes.includes('self'));
+{const rb=render;render=function(){rb();document.body.classList.toggle('recv',!!(SHARED&&st.view==='work'&&SHARED.id===cur));
+ if(st.view!=='work')return;const g=G.find(x=>x.id===cur);if(!g)return;
+ if(!recvOK(g)){const b=stage.querySelector('[data-send="link"]');if(b)b.remove();const r=stage.querySelector('.sendrow');if(r&&!r.querySelector('button'))r.remove()}
+ if(document.body.classList.contains('recv')){const bn=stage.querySelector('.sharedbn');if(bn&&!bn.dataset.r){bn.dataset.r=1;
+  bn.innerHTML=`<b>送られてきたワークです</b>${SHARED.q?`<p class="rq">お題：${esc(SHARED.q).replace(/\n/g,' ／ ')}</p>`:''}<p>下の手順で進めてください。終わったら、「コピー」のボタンで結果を写して、送ってくれた人に返してください。見せたくないところは、消してから送って大丈夫です。</p><p class="note">書いた内容は、この画面の中にだけあります。どこにも送られません。</p>`;
+  stage.insertAdjacentHTML('beforeend','<p class="recvfoot"><button class="linkbtn" id="recvall">このアプリのほかのワークも見る</button></p>')}}}}
+document.addEventListener('click',e=>{if(e.target.closest('#recvall')){SHARED=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}const b=document.createElement('button');b.dataset.entry='';b.hidden=true;document.body.appendChild(b);b.click();b.remove();window.scrollTo(0,0)}},true);
+{const css=document.createElement('style');css.textContent=`
+body.recv #stage>.bar,body.recv #stage>.chips,body.recv .devl,body.recv .jumprow,body.recv .choose2,body.recv .apply,body.recv .prepbox,body.recv .bridge,body.recv .facself,body.recv details.origin,body.recv details.trouble,body.recv .savenote2,body.recv .sharedbn .linkbtn[data-entry],body.recv .ccnote+.ccnote{display:none!important}
+body.recv header p{display:none}.sharedbn .rq{font-size:17px;font-weight:700}.recvfoot{margin:28px 0 10px;text-align:center}`;document.head.appendChild(css)}
 
 /* タイマー */
 {let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
