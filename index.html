@@ -35,7 +35,7 @@ header .ver{font-size:13px;opacity:.85}
 <header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
 <div><button class="home" data-home><h1>ワークのタネ</h1></button>
 <p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
-<span class="ver">版 0.45（2026-12-16）</span>
+<span class="ver">版 0.46（2026-12-17）</span>
 </div></header>
 
 <style>
@@ -244,7 +244,7 @@ button:disabled{opacity:.4;cursor:default}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 </style>
 <footer class="band"><div class="wrap">
-版 0.45（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+版 0.46（2026-12-17）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
 </div></footer>
 
 <script>
@@ -471,7 +471,7 @@ ${H('pp')}${EXV('pp')}
 <p class="note">お題は例です。数字は「ほかの作業と比べて、どれくらい大きいか」を表します。何時間かかるか、ではありません。</p>
 <div class="row"><button class="go" id="ppgo">1つ目のお題からはじめる</button></div><div id="ppb"></div><div class="rec" id="ppr"></div>`;
  const T=()=>$('#ppq').value.split('\n').map(s=>s.trim()).filter(Boolean);
- const sum=()=>{$('#ppr').innerHTML=ppS.log.length?`<h3>お題ごとの結果</h3><ul class="list">${ppS.log.map(r=>`<li><span class="n">${esc(r.t)}</span><span class="fin">決定 ${esc(r.f)}</span><span class="note">${r.v.map(esc).join('・')}（${r.spread}）</span></li>`).join('')}</ul>`:''};
+ const sum=()=>{$('#ppr').innerHTML=ppS.log.length?`<h3>お題ごとの結果</h3><ul class="list">${ppS.log.map(r=>`<li><span class="n">${esc(r.t)}</span><span class="fin">今回の見立て ${esc(r.f)}</span><span class="note">${r.v.map(esc).join('・')}（${r.spread}）</span></li>`).join('')}</ul>`:''};
  const play=k=>{
   const ps=players(),ts=T();if(ps.length<2||!ts[k])return;
   $('#ppb').innerHTML=`<p class="say">お題 ${k+1}/${ts.length}：${esc(ts[k])}</p><div id="ppx"></div>`;
@@ -479,11 +479,11 @@ ${H('pp')}${EXV('pp')}
    const nums=ps.map(p=>+V[res[p]].v).filter(n=>!isNaN(n));
    const mx=Math.max(...nums),mn=Math.min(...nums);
    $('#ppx').innerHTML=`<div class="hand">${ps.map(p=>{const v=V[res[p]].v,n=+v;const h=!isNaN(n)&&mx!==mn&&(n===mx||n===mn);return `<div class="c ${h?'hi':''}"><b>${esc(v)}</b><span>${esc(p)}${h?(n===mx?'<br>いちばん大きい':'<br>いちばん小さい'):''}</span></div>`}).join('')}</div>
-<p>${mx===mn?'全員そろいました。そろった理由も一言ずつ。':'赤い枠の2人が、なぜその大きさにしたかを話してください。'}</p>
-<p><b>話し合って、チームとしての数字を1つ決めてください</b>（そろわなければ出し直します）</p>
+<p>${nums.length<2?'数字を出した人が2人未満でした。「？」や「休」を出した人に、何が分からなかったか（何があれば数字を出せそうか）を聞いてみましょう。':mx===mn?'全員そろいました。そろった理由も一言ずつ。':'赤い枠の人から、その数字を選んだ理由を聞いてみましょう。'}</p>
+<p><b>話し合って、チームとしての今回の見立てを1つ選んでください</b>（そろわなければ出し直します）</p>
 <div class="row">${V.slice(0,8).map(o=>`<button class="mini" data-f="${o.v}">${o.v}</button>`).join('')}<button id="ppre">出し直す</button></div>`;
    $('#ppre').onclick=()=>play(k);
-   $('#ppx').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ppS.log.push({t:ts[k],f:b.dataset.f,v:ps.map(p=>p+' '+V[res[p]].v),spread:mx===mn?'最初から一致':`最初の差 ${mn}〜${mx}`});sum();if(k+1<ts.length)play(k+1);else $('#ppb').innerHTML='<p class="say">全部のお題が終わりました。下の一覧で、最初の差が大きかったお題から振り返ってみてください。</p>'});
+   $('#ppx').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ppS.log.push({t:ts[k],f:b.dataset.f,v:ps.map(p=>p+' '+V[res[p]].v),spread:nums.length<2?'数字は2人未満':mx===mn?'最初から一致':`最初の差 ${mn}〜${mx}`});sum();if(k+1<ts.length)play(k+1);else $('#ppb').innerHTML='<p class="say">全部のお題が終わりました。下の一覧で、最初の差が大きかったお題から振り返ってみてください。</p>'});
   });
  };
  $('#ppgo').onclick=()=>{ppS.log=[];sum();play(0)};
@@ -544,7 +544,7 @@ ${H('mm')}${EXV('mm')}
 <label for="mmm"><b>ひとこと</b>（任意）</label><input type="text" id="mmm" placeholder="例：リーダーは挑戦したいが、段取りの面で相談したい">
 <div id="mmcard"></div><div class="row"><button class="go" id="mmcp">テキストをコピー</button><button id="mmsv">この場の記録に残す</button></div></div>
 <div class="rec" id="mmr"></div>`;
- const txt=()=>{const top=[...mm.o].reverse(),up=mm.o.filter(k=>mm.s[k]>0).map(k=>MMD[k][0]),dn=mm.o.filter(k=>mm.s[k]<0).map(k=>MMD[k][0]);const L=[`【ムービング・モチベーターズ】${$('#mmn').value}`];
+ const txt=()=>{const top=[...mm.o].reverse(),up=mm.o.filter(k=>mm.s[k]>0).map(k=>MMD[k][0]),dn=mm.o.filter(k=>mm.s[k]<0).map(k=>MMD[k][0]);const L=[`【やる気のもとを並べる（ムービング・モチベーターズ）】${$('#mmn').value}`];
   if($('#mmo1').checked)L.push('大事な上位3つ：'+top.slice(0,3).map(k=>MMD[k][0]).join('、'));
   if($('#mmo2').checked)L.push('並び（大事な順）：'+top.map(k=>MMD[k][0]).join(' ＞ '));
   if($('#mmo3').checked)L.push(`変化「${$('#mmc').value}」で 上がる：${up.join('、')||'なし'}／下がる：${dn.join('、')||'なし'}`);
@@ -2960,7 +2960,7 @@ Object.assign(FW,{
   steps:[['4枚配る',1,'1人4枚の人物カードを配る','自分のカードが来たら、自分も入れて語っていい'],
    ['黙って考える',1,'どんな「役」ができそうか、黙って考える',''],
    ['伏せて交換する',2,'2回まで、各回0〜1枚。全員が捨て札を伏せて出してから引く。同じ人のカードが2枚来たら、1枚を交換していい（回数に数えない）',''],
-   ['役を見せて語る',5,'1人1分で、役の名前と、成立する理由を語る（ショーダウン）。段階4では、場面の進め方と助け合う工夫を語る','役の名前は○○です。成立する理由は○○です'],
+   ['役を見せて語る',5,'全員が手札を見せ合い（ショーダウン）、1人1分で、役の名前と、成立する理由を語る。段階4では、場面の進め方と助け合う工夫を語る','役の名前は○○です。成立する理由は○○です'],
    ['投票（段階3から）',3,'人物カードを伏せ、紙には案の番号と工夫を一文だけ書く。「明日試せる工夫賞」「意外な連携賞」で、自分以外の案に投票する','']],
   tips:['段階1〜2は点数をつけず、役を見つける面白さを楽しむ','過去に本当にあったことと、これからの想像は分けて話す','カードの人を思いどおりに動かす話ではなく、どう頼み、どう支えるかを話す','総合優勝や通算成績は作らない。ドラフト（順番に指名してチームを作る）はしない'],
   hook:['役の名前は自分でつける。ラウンドごとにお題が変わる','権限は役職者のカードからではなく、必ず権限カードで扱う'],
@@ -4242,6 +4242,172 @@ Object.assign(WHAT,{
  spoker:'1人4枚の人物カード（社員の顔と名前のカード）で、4人の組み合わせの「役」をつくります。役の名前は自分でつけ、なぜその組み合わせなのかを語ります。慣れてきたら、場面カードを使って、この4人でどう進め、どう助け合うかを語り、工夫に投票します。'
 });
 {const css=document.createElement('style');css.textContent=`@media (max-width:700px){#pband{position:static!important}}`;document.head.appendChild(css)}
+
+/* v0.46 テスト前の仕上げ：再開できる進行モード・保存の説明・パターン定義・終わったあとの橋渡し・お題つきリンク・記入用テキスト・端末の使い方・ページの並び替え */
+/* ---- 端末の使い方 ---- */
+const DEVK={
+ host:['進行役の1台だけ','アプリは進行役の手順とタイマー用です。参加者は端末を使わず、紙やホワイトボードで進めます。'],
+ rot:['1台を順番に回す','参加者は自分の端末がいりません。1台を順番に渡して、ほかの人に見えないように選びます。'],
+ scr:['画面を1つみんなで見る','進行役の画面を、モニターや画面共有でみんなに見せながら進めます。'],
+ each:['各自1台','それぞれ自分のスマホやパソコンで開きます。同じお題で始めるときは「お題つきリンク」を送ります。端末がない人には「記入用テキスト」を渡せます。']};
+const devKind=g=>{const d=g.dev||'';if(/順番に回す|組で回す|端末1台/.test(d))return'rot';if(/みんなで見る画面/.test(d))return'scr';if(/1人1台/.test(d))return'each';return'host'};
+/* ---- 記入用テキスト ---- */
+const CARDFILL={
+ mm:()=>['書き方：10枚を、自分にとって大事な順に並べ、（ ）に1〜10の番号を書いてください。',''].concat(Object.keys(MMD).map(k=>`（　）${MMD[k][0]}${MMD[k][1]?'：'+MMD[k][1]:''}`)).concat(['','これからの変化で、上がりそうなものに▲、下がりそうなものに▼をつけてください。','ひとこと（任意）：']),
+ val:()=>['書き方：①気になる言葉に○（10個まで）→ ②その中から5つに◎ → ③◎を大事な順に並べる',''].concat(VW.map(w=>`（　）${w}`)).concat(['','大事な順（5つ）：','1.','2.','3.','4.','5.','ひとこと（任意）：']),
+ ll:()=>['書き方：これまでの時期ごとに、気持ちの高さ（−5 とても低い 〜 +5 とても高い）と、そのときの出来事を書いてください。話したくない出来事は、書かなくて大丈夫です。',''].concat([1,2,3,4,5,6].map(i=>`${i}. 時期：　　　気持ち（−5〜+5）：　　　出来事：`)).concat(['','■ 気づいたこと','・高いときに共通していること　→ ','・低いときに支えになったもの　→ ','・これからに生かしたいこと　→ ']),
+ jcs:()=>['書き方：それぞれの仕事に、○（惹かれる）、△（どちらでもない）、×（惹かれない）をつけてください。深く考えず、直感で大丈夫です。'].concat(JC.flatMap(([g,cs])=>['','■ '+g].concat(cs.map(([n,d])=>`（　）${n} ― ${d}`)))).concat(['','○の中から、特に気になる5つ：','足りない仕事があれば：'])};
+const fillable=id=>{const g=G.find(x=>x.id===id);return g&&g.kind==='app'&&(CARDFILL[id]||SW[id]||stage.querySelectorAll('textarea,input[type=text]').length>=2)};
+const fillText=(id,q)=>{const g=G.find(x=>x.id===id);const nm=(ALIAS[id]?`${ALIAS[id]}（${offName(g)}）`:g.name);const L=[`【${nm}】記入用`];if(q)L.push('お題：'+q.replace(/\n/g,' ／ '));L.push('');
+ if(CARDFILL[id])L.push(...CARDFILL[id]());
+ else{const blks=[...stage.querySelectorAll('section.blk')].filter(b=>!b.closest('.sendbox,.share')&&!b.classList.contains('share')&&b.querySelector('textarea,input[type=text]'));
+  if(blks.length)blks.forEach(b=>{const h=b.querySelector('h3');L.push('■ '+(h?h.textContent.replace(/\s*\d+分$/,'').replace(/\s+/g,' ').trim().replace(/^(\d+)\s*/,'$1. '):''));b.querySelectorAll('label').forEach(l=>{const f=l.htmlFor&&document.getElementById(l.htmlFor);if(!f||!/TEXTAREA|INPUT/.test(f.tagName)||f.type==='checkbox')return;L.push('・'+l.textContent.replace(/\s+/g,' ').trim());if(f.placeholder&&f.placeholder.trim())L.push('　'+f.placeholder.split('\n')[0]);L.push('　→ ');});L.push('')});
+  else stage.querySelectorAll('label').forEach(l=>{const f=l.htmlFor&&document.getElementById(l.htmlFor);if(f&&/TEXTAREA|INPUT/.test(f.tagName)&&f.type!=='checkbox'){L.push('・'+l.textContent.replace(/\s+/g,' ').trim());L.push('　→ ')}})}
+ L.push('','書けたら、このまま返信してください。見せたくないところは、消してから送って大丈夫です。');return L.join('\n')};
+/* ---- お題つきリンク ---- */
+const TOPICIN={pp:'#ppq',mm:'#mmc',val:'#vq'};
+const topicField=()=>{for(const id of Object.keys(TOPICIN))if(cur===id)return stage.querySelector(TOPICIN[id]);const ls=[...stage.querySelectorAll('label')].find(l=>/テーマ|お題|何について/.test(l.textContent)&&l.htmlFor&&document.getElementById(l.htmlFor));return ls?document.getElementById(ls.htmlFor):null};
+const shareURL=(id,q)=>location.href.split('#')[0]+'#w='+encodeURIComponent(id)+(q?'&q='+encodeURIComponent(q):'');
+let SHARED=null;
+const readHash=()=>{const m=location.hash.match(/^#w=([^&]+)(?:&q=(.*))?$/);if(!m)return;const id=decodeURIComponent(m[1]);if(!G.find(g=>g.id===id))return;SHARED={id,q:m[2]?decodeURIComponent(m[2]):'',fresh:1};
+ const b=document.createElement('button');b.dataset.open=id;b.hidden=true;document.body.appendChild(b);b.click();b.remove();window.scrollTo(0,0)};
+window.addEventListener('load',()=>setTimeout(readHash,0));window.addEventListener('hashchange',readHash);
+/* ---- 終わったあとの橋渡し ---- */
+const EXPB={
+ one24:[['普段話さない人の意見が聞けた','psafe','発言できる場の条件を考える一つの視点（これだけで安全だとは言えません）','全員が話す前に、ひとりで考える時間をとってみる'],['話すうちに、考えが変わった','libs','場の仕組みを少し変えると、出てくる考えが変わる','最初と最後で、自分の考えがどう違ったかに目を向ける'],['思ったように進まなかった','exp','うまくいかなかったことも、振り返ると次の材料になる','次に変える条件を1つだけ選ぶ']],
+ kpt:[['同じ「困った」が何度も出てくる','exp','出来事を話すだけでなく、次に試すことまで進むのが学びの形','「次に試す」を、次の回の最初に読み返す'],['「困った」が人への不満になりかけた','psafe','責める話になると、次から問題が出てこなくなる','人ではなく、出来事や仕組みの言葉で書く']],
+ aar:[['狙いと実際の違いがはっきりした','exp','違いの理由を考えることが、次の一手につながる','次の案件の最初に、今日の「次に試す」を見る'],['本当のことが言いにくかった','psafe','誰が悪いかではなく、何が起きたかを話せる場かどうか','最初に、進行役や上の立場の人が自分の見落としを話してみる']],
+ w3:[['同じ出来事でも、意味づけが人によって違った','ladder','人は、見たことの一部を選んで意味をつけている','相手が「何を見て」そう思ったかを聞いてみる']],
+ pp:[['数字が大きくずれた','anchor','最初に出た数字に、ほかの数字が引っぱられやすい','見積もりの場で、誰が最初に数字を言っているかに目を向ける'],['ずれの理由から、見落としが分かった','psafe','同時に出すと、立場に左右されずに違いが出てくる','一斉に出す場面を、ほかの会議にも1つ作ってみる']],
+ dp:[['任せる範囲の思い込みが、人によって違った','psafe','「言わなくても分かる」と思っていた前提が見えてくる','任せるとき、「どこまで決めていいか」を一言そえる']],
+ mm:[['大事にしていることが、思っていたのと違った','sdt','やる気は、自分で決められる・できる・つながっている感覚で変わる','相手の「上がりそう」「下がりそう」を、次の1on1で聞いてみる']],
+ listen:[['途中で、助言したくなった','rogers','評価せずに聴くことが、相手が自分で考える助けになる','次の会話で、助言する前に1回だけ言い換えてみる']],
+ pm:[['言いにくい心配が出てきた','hind','「失敗したとしたら」と先に決めると、理由が出しやすくなる','始める前の会議で、「失敗するとしたら？」を1つ聞く']],
+ bs:[['くだらない案から、いい案が出た','brain','出す時間と選ぶ時間を分けると、案が増える','会議で、出す時間と選ぶ時間を分けてみる']],
+ sbi:[['言いたいことが、事実と解釈に分かれた','sbi','見たこと・影響・自分の受け取り方を分けると伝わりやすい','次に何かを伝える前に、「いつ・何を見て」を一言足す']],
+ hp:[['自分だけが知っている情報を、なかなか出さなかった','hidden','みんなが知っている情報ばかりが話されやすい','会議の最初に、「自分だけが知っていること」を1つずつ聞く']],
+ fail:[['報告の最初の一言が、むずかしかった','psafe','失敗を早く言えるかどうかは、個人の性格だけでなく、場の状態でも変わる','報告を受ける側として、最初の一言をどう返すかを決めておく']],
+ teach:[['「当たり前」を説明していなかった','twi','教えることを、手順・要点・理由に分けると伝わりやすい','次に教えるとき、「なぜそうするか」を一言足す']],
+ jitest:[['書き手と読み手で、前提が違った','twi','手順書の抜けは、読む人が実際にやってみると見つかる','次の引き継ぎで、相手に一度やってもらってから渡す']],
+ charter:[['約束を決めても、守れるか不安だった','tuck','チームは、ぶつかったり決め直したりしながら育つ','見直す日に、守れなかった約束から話す']]};
+const NEXTG='次に似た場面があったら、今日いちばん意外だったことを1つ思い出してみる';
+const thName=id=>{const t=TH.find(x=>x.id===id);return t?t.name:''};
+const bridgeRows=id=>{const g=G.find(x=>x.id===id);if(EXPB[id])return EXPB[id];return(g.th||[]).filter(t=>TH.find(x=>x.id===t)&&t!=='wsdesign').slice(0,2).map(t=>{const T=TH.find(x=>x.id===t);return['今日のことを見直すなら',t,T.sum.split('。')[0].slice(0,60)+(T.sum.split('。')[0].length>60?'…':''),NEXTG]})};
+const bridgeHTML=id=>{const r=bridgeRows(id);if(!r.length)return'';return `<section class="bridge"><h3>終わったあとに</h3><p class="note">気づいたことがあれば、考え方の言葉で見直せます。答えを選ぶ必要はありません。</p><div class="brc">${r.map(([a,t,b,n])=>`<div class="bri"><p class="bra">${a}</p><p class="brb"><button class="linkbtn" data-theory="${t}">${thName(t)}</button>${b}</p><p class="brn"><span>次に、少し注目してみること</span>${n}</p></div>`).join('')}</div><p class="note">特にない・まだ分からない、でも大丈夫です。数日たってから、似た場面でふと思い出すこともあります。</p></section>`};
+/* 進行モード：言葉にする段・続きから */
+{const rs=runSteps;runSteps=id=>{const s=rs(id);const r=bridgeRows(id);if(r.length){const last=s.pop();s.push({t:'言葉にする（できれば）',m:0,d:'気づいたことがあれば、考え方の言葉で見直してみます。なくても大丈夫です',br:r},last)}return s}}
+const runMem={};
+{const ro=runOpen;runOpen=function(id){ro(id);const i=runMem[id];if(i!=null&&i<runS.steps.length){runS.i=i;runDraw()}}}
+const runLabel=()=>{const b=stage.querySelector('#runstart');if(!b||!FW[cur])return;const mi=runMem[cur];const rr=stage.querySelector('#runreset');if(mi!=null){b.textContent=`進行モードを続きから（${mi+1} / ${runSteps(cur).length}）`;if(!rr)b.insertAdjacentHTML('afterend','<button id="runreset">最初から</button>')}else{b.textContent='進行モードで始める';if(rr)rr.remove()}};
+{const rc=runClose;runClose=function(){if(runS){if(runS.fin||runS.i>=runS.steps.length-1)delete runMem[runS.id];else runMem[runS.id]=runS.i}rc();if(st.view==='work')runLabel()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm="close"]');if(b&&runS&&b.classList.contains('go'))runS.fin=1;const r=e.target.closest('#runreset');if(r){delete runMem[cur];runOpen(cur)}},true);
+{const rd=runDraw;runDraw=function(){rd();const el=document.getElementById('runm');if(!el||!runS)return;const s=runS.steps[runS.i];const body=el.querySelector('.rm-body');
+ if(s.br&&body){body.querySelector('.rm-d').insertAdjacentHTML('afterend',`<div class="brc">${s.br.map(([a,t,b,n])=>`<div class="bri"><p class="bra">${a}</p><p class="brb"><button class="linkbtn" data-theory="${t}">${thName(t)}</button>${b}</p><p class="brn"><span>次に、少し注目してみること</span>${n}</p></div>`).join('')}</div><p class="note">理論を開くと進行モードは閉じますが、ワークのページに戻れば続きから始められます。</p>`)}
+ if(runS.i===0&&body)body.insertAdjacentHTML('afterbegin','<p class="note rm-hint">時間は目安です。タイマーが終わっても、自動では進みません。飛ばす・戻る・延ばすは自由です。閉じても、このページを開いている間は続きから始められます。</p>');
+ trFix(el)}}
+/* 立て直し：すぐ手を打つ前に */
+const TRNOT={'話が出ない':'深く考えているところかもしれません。少し待ってみるのも手です。','1人が話しすぎる':'大事な経験を話しているところかもしれません。','話がそれる':'本題より大事な話が出てきたのかもしれません。','時間が足りない':'意味のある話が続いているのかもしれません。','空気が重い・誰かが責められる':'重いのは、大事な問題に向き合っている印のこともあります。責める話になっていたら、上の手を。'};
+const trFix=root=>root.querySelectorAll('details.trouble').forEach(d=>{if(d.dataset.fx)return;d.dataset.fx=1;d.querySelector('summary').insertAdjacentHTML('afterend','<p class="trlead">手を打つ前に、「今、何が起きているのだろう？」と少し見てみてください。</p>');d.querySelectorAll('h4').forEach(h=>{const t=TRNOT[h.textContent.trim()];const dl=h.nextElementSibling;if(t&&dl)dl.insertAdjacentHTML('afterend',`<p class="trnot">そうではないことも：${t}</p>`)})});
+/* ---- パターン・段階の説明 ---- */
+const PATDEF='<div class="patdef"><b>遊び方のパターン</b><ul><li><b>A</b>：その場の人だけ。カードを使わず、本人が並んだり動いたりする</li><li><b>B</b>：参加者のカードだけで遊ぶ</li><li><b>C</b>：参加者以外のカードも入れる（分からないところは推測でいい）</li></ul></div>';
+const STGDEF='<div class="patdef"><b>段階</b>（お題の深さ。1から順に進める）<ul><li><b>1</b>：部署・入社年など、事実のつながり</li><li><b>2</b>：出身地・趣味など、意外な共通点</li><li><b>3</b>：一緒にやった仕事</li><li><b>4</b>：場面カードを使って、この4人での進め方</li></ul><p class="note">ショーダウン：全員が手札を見せ合い、役の名前と、成り立つ理由を語ること。</p></div>';
+/* ---- 入力の保存についての一文 ---- */
+const SAVEN='<p class="savenote2">書いた内容は、この画面の中にだけあります。どこにも送られず、ページを閉じたり再読み込みしたりすると消えます。残したいときは「コピー」で持ち出してください。</p>';
+/* ---- 5分版：入口だけのもの ---- */
+const ENTRY5=['kpt','grow','scale','thanks','charter','listen'];
+/* ---- ワークのページの並び替え ---- */
+{const rb=render;render=function(){rb();if(st.view!=='work'||mode!=='play'||stage.querySelector('.devl'))return;const g=G.find(x=>x.id===cur);if(!g)return;
+ const Q=s=>stage.querySelector(s);const what=Q('.what');if(!what)return;
+ /* 社員カードのパターン・段階 */
+ if(['sjun','spair','stsunagi','skyori','spoker'].includes(cur))what.insertAdjacentHTML('afterend',PATDEF+(cur==='spoker'?STGDEF:''));
+ /* 端末の使い方と、送る・持ち帰る */
+ const dk=devKind(g),solo=g.modes.includes('self');const canB=fillable(cur);
+ const devl=`<div class="devl"><p><span class="devk dk-${dk}">${DEVK[dk][0]}</span>${solo&&dk!=='each'?'<span class="devk dk-solo">ひとりでも</span>':''}${DEVK[dk][1]}${dk==='host'||!g.dev?'':`<small>（${g.dev}）</small>`}</p><div class="row sendrow"><button data-send="link">お題つきリンクを作る</button>${canB?'<button data-send="fill">記入用テキストを出す</button>':''}</div><div class="sendp" hidden></div></div>`;
+ let anchor=[...stage.querySelectorAll('.patdef')].pop()||what;anchor.insertAdjacentHTML('afterend',devl);anchor=Q('.devl');
+ /* 似たワーク */
+ const grp=CHOOSE.find(([,l])=>l.some(([id])=>id===cur));const oldc=Q('details.choose');if(oldc)oldc.remove();
+ if(grp){anchor.insertAdjacentHTML('afterend',`<div class="choose2"><span class="kirit">似たワーク（${grp[0]}）</span><ul>${grp[1].map(([id,w])=>id===cur?`<li class="me"><b>${nm(id)}</b>（これ）：${w}</li>`:`<li><button class="linkbtn" data-open="${id}">${nm(id)}</button>：${w}</li>`).join('')}</ul></div>`);anchor=Q('.choose2')}
+ /* こんな場面でも（選ぶときに見る） */
+ const ap=Q('.apply');let failx=null;if(ap){failx=ap.querySelector('details.failx');if(failx)failx.remove();if(ap.querySelector('ul'))anchor.insertAdjacentElement('afterend',ap);else ap.remove();anchor=Q('.apply')||anchor}
+ /* 手順へ・進行モード */
+ const jr=Q('.jumprow');if(jr){Q('.devl').insertAdjacentElement('afterend',jr);runLabel();if(anchor===Q('.devl'))anchor=jr}
+ /* はじめる前に：切り出し・5分版・気づきの仕掛けを見せ、ほかは1つにまとめる */
+ const pb=Q('.prepbox');const trouble=Q('details.trouble');if(trouble)trouble.remove();
+ if(pb){const sh=pb.querySelector('.short');if(sh&&ENTRY5.includes(cur)){const k=sh.querySelector('.kirit');if(k)k.textContent='5分でやるなら（入口だけ）';sh.insertAdjacentHTML('beforeend','<p class="note">本来の進め方の一部だけです。合いそうなら、次は通しでやってみてください。</p>')}
+  const hk=Q('details.hookd');if(hk){const ul=hk.querySelector('ul');pb.insertAdjacentHTML('beforeend',`<div class="hook2"><span class="kirit">気づきの仕掛け</span>${ul?ul.outerHTML:''}</div>`);hk.remove()}
+  const pm=pb.querySelector('details.prepmore');const tips=Q('details.tips');
+  if(pm){pm.querySelectorAll('.savenote,.fieldnote').forEach(n=>{if(n.classList.contains('fieldnote')&&!/アプリには手順とタイマーだけ/.test(n.textContent)){anchor.insertAdjacentElement('afterend',n)}else n.remove()});
+   if(tips){const ul=tips.querySelector('ul');pm.insertAdjacentHTML('beforeend',`<h4>進めるときのコツ</h4>${ul?ul.outerHTML:''}`);tips.remove()}
+   pm.querySelectorAll('details').forEach(d=>{const s=d.querySelector(':scope>summary');const div=document.createElement('div');div.className='flat '+d.className;div.innerHTML=`<h4>${s?s.innerHTML:''}</h4>`;[...d.childNodes].filter(n=>n!==s).forEach(n=>div.appendChild(n));d.replaceWith(div)});
+   const sum=pm.querySelector('summary');const hs=[...pm.querySelectorAll('h4')].map(h=>h.textContent.replace(/[（(].*$/,'').trim()).filter(Boolean);if(sum)sum.textContent=`準備と進め方のヒント（${[...new Set(hs)].slice(0,4).join('・')}）`;
+   if(!pm.querySelector('h4,dl,ul,p'))pm.remove()}
+  else if(tips){/* そのまま */}}
+ stage.querySelectorAll('.fieldnote').forEach(n=>{if(/アプリには手順とタイマーだけ/.test(n.textContent))n.remove()});
+ /* 止まったとき・うまくいかなかった例：手順のあと */
+ const after=Q('section.blk.debrief')||[...stage.querySelectorAll('section.blk')].find(s=>/ふりかえりの問い/.test(s.textContent))||Q('ol.fsteps');
+ if(trouble||failx){const host=after||Q('.facself')||Q('details.origin');const d=trouble||document.createElement('details');if(!trouble){d.className='trouble';d.innerHTML='<summary>うまくいかなかったとき</summary>'}
+  if(failx){d.insertAdjacentHTML('beforeend',`<h4>うまくいかなかった例</h4>${[...failx.querySelectorAll('p')].map(p=>p.outerHTML).join('')}`)}
+  if(host){if(host.tagName==='DETAILS'&&host.classList.contains('origin'))host.insertAdjacentElement('beforebegin',d);else host.insertAdjacentElement('afterend',d)}trFix(stage)}
+ /* 終わったあとに */
+ const br=bridgeHTML(cur);if(br){const fs=Q('.facself');const tr=Q('details.trouble');if(fs)fs.insertAdjacentHTML('beforebegin',br);else if(tr)tr.insertAdjacentHTML('afterend',br);else{const o=Q('details.origin');if(o)o.insertAdjacentHTML('beforebegin',br);else stage.insertAdjacentHTML('beforeend',br)}}
+ /* 書いた内容の扱い（入力欄の近く） */
+ stage.querySelectorAll('.savenote').forEach(n=>n.remove());
+ const fi=[...stage.querySelectorAll('textarea,input[type=text]')].find(x=>!x.closest('.devl,.sendp'));if(fi){const blk=fi.closest('section.blk')||fi.closest('.row')||fi;const lab=blk===fi&&fi.id?stage.querySelector(`label[for="${fi.id}"]`):null;(lab||blk).insertAdjacentHTML('beforebegin',SAVEN)}
+ /* 送られてきたワーク */
+ if(SHARED&&SHARED.id===cur){stage.insertAdjacentHTML('afterbegin',`<div class="sharedbn"><b>送られてきたワークです</b>${SHARED.q?`<p>お題：${esc(SHARED.q)}</p>`:''}<p class="note">このページだけで進められます。ほかのワークも見たいときは、<button class="linkbtn" data-entry="">はじめの画面へ</button></p></div>`);
+  if(SHARED.q){const tf=topicField();if(tf){tf.value=SHARED.q;tf.dispatchEvent(new Event('input',{bubbles:true}))}}}
+}}
+/* 送る・持ち帰るパネル */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-send]');if(!b)return;const p=stage.querySelector('.sendp');if(!p)return;const k=b.dataset.send;
+ if(!p.hidden&&p.dataset.k===k){p.hidden=true;return}p.dataset.k=k;p.hidden=false;const tf=topicField();const q0=tf?tf.value.split('\n').map(s=>s.trim()).filter(Boolean).join('\n'):'';const g=G.find(x=>x.id===cur);const nmv=ALIAS[cur]||g.name;
+ if(k==='link'){p.innerHTML=`<label for="sdq"><b>お題</b>（任意）</label><textarea id="sdq" rows="2" placeholder="例：次の案件の段取りについて">${esc(q0)}</textarea><p class="note">リンクを開いた人には、このワークのページが、お題つきで開きます。アプリを開いている今のURLをもとに作ります。${location.protocol==='file:'?'<b>いまはファイルとして開いているため、このリンクはほかの人には開けません。公開しているURLから開いて作ってください。</b>':''}</p><pre class="sharepre" id="sdout"></pre><div class="row"><button class="go" id="sdcp">メッセージごとコピー</button><button id="sdcl">リンクだけコピー</button></div>`;
+  const up=()=>{const q=$('#sdq').value.trim();const u=shareURL(cur,q);$('#sdout').textContent=`「${nmv}」をやってみませんか。${q?'\nお題：'+(q.includes('\n')?'\n'+q.split('\n').map(x=>'・'+x).join('\n'):q):''}\n${u}`;$('#sdout').dataset.u=u};up();$('#sdq').oninput=up;
+  $('#sdcp').onclick=()=>copy($('#sdcp'),$('#sdout').textContent);$('#sdcl').onclick=()=>copy($('#sdcl'),$('#sdout').dataset.u)}
+ else{const t=fillText(cur,q0);p.innerHTML=`<p class="note">アプリを開かずに、チャットやメールの返信で書いてもらうためのテキストです。宿題や事前準備にも使えます。</p><pre class="sharepre" id="fdout"></pre><div class="row"><button class="go" id="fdcp">記入用テキストをコピー</button></div>`;$('#fdout').textContent=t;$('#fdcp').onclick=()=>copy($('#fdcp'),t)}},true);
+/* ---- 名前をそろえる（コピーする文の見出し） ---- */
+{try{const cb=navigator.clipboard;if(cb&&cb.writeText){const wt=cb.writeText.bind(cb);cb.writeText=t=>wt(String(t).replace(/【([^】]+)】/g,(m,n)=>{const g=G.find(x=>x.name===n||offName(x)===n);return g&&ALIAS[g.id]&&!n.includes(ALIAS[g.id])?`【${ALIAS[g.id]}（${n}）】`:m}))}}catch(_){}}
+/* ---- 似たワークの選び分け：探す画面にも ---- */
+{const rb=render;render=function(){rb();if(st.view!=='home'||st.path!=='use'||stage.querySelector('.choosebox'))return;const n=stage.querySelector('.nays');const host=n||stage.querySelector('.cards');if(!host||(st.by&&st.by!=='nay'&&st.by!=='top'))return;
+ host.insertAdjacentHTML('afterend',`<section class="choosebox"><h3>似ていて迷いやすいワーク</h3><p class="note">どれも近いことができます。違いだけ見て、合いそうなものを選んでください。</p><div class="seg chs">${CHOOSE.map(([t],i)=>`<button data-chs="${i}" aria-pressed="${i===0}">${t}</button>`).join('')}</div><div class="chst"></div></section>`);
+ const draw=i=>{stage.querySelectorAll('[data-chs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.chs==i));stage.querySelector('.chst').innerHTML=`<ul class="chl">${CHOOSE[i][1].map(([id,w])=>{const g=G.find(x=>x.id===id);return `<li><button class="linkbtn" data-open="${id}">${nm(id)}</button><span>${w}</span><small>${g?g.time:''}</small></li>`}).join('')}</ul>`};draw(0);
+ stage.querySelector('.chs').onclick=e=>{const b=e.target.closest('[data-chs]');if(b)draw(+b.dataset.chs)}}}
+/* ---- はじめの画面：入口を先に、考え方は下に ---- */
+{const eb=entry;entry=function(){eb();if(stage.querySelector('.lead0'))return;const ab=stage.querySelector('.about');if(!ab)return;
+ ab.insertAdjacentHTML('beforebegin','<p class="lead0">研修・1on1・会議で「どう進めよう？」と困ったときの、ワークと考え方の道具箱です。<b>全部読まなくて大丈夫。</b>ピンときた1つを、次の場で試してみてください。</p>');
+ const cyc=ab.querySelector('.cycle'),p=ab.querySelector('p:not(.p3lead)');ab.remove();
+ stage.insertAdjacentHTML('beforeend',`<section class="aboutb"><h2 class="q q2">このアプリの考え方</h2><p>ふだん自然にやっていることにも、名前をつけて載せています。経験と言葉が行き来すると、次の仕事が少し違って見えてきます。</p>${cyc?cyc.outerHTML:''}<p class="note">この順番どおりに進む必要はありません。考え方を読んで昨日の仕事を思い出すことも、数日たってから意味に気づくこともあります。</p>
+<h2 class="q q2">何人かで使うとき</h2><p class="note">アプリの使い方は、ワークごとに4通りです。ワークのページの上に出ています。</p><ul class="devlist">${Object.entries(DEVK).map(([k,[a,b]])=>`<li><span class="devk dk-${k}">${a}</span>${b}</li>`).join('')}</ul></section>`)}}
+/* ---- CSS ---- */
+{const css=document.createElement('style');css.textContent=`
+.lead0{font-size:15.5px;line-height:1.75;margin:4px 0 14px}.aboutb{margin-top:30px}.aboutb .cycle{margin-top:8px}
+.devl{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:light-dark(#f6f3ee,#262626)}.devl p{margin:0;line-height:1.7;font-size:14.5px}.devl small{color:var(--sub)}
+.devk{display:inline-block;font-weight:700;font-size:13px;padding:1px 9px;border-radius:999px;margin-right:6px;border:1.5px solid var(--ink);background:var(--card)}.dk-solo{border-style:dashed}
+.sendrow{margin-top:8px;gap:8px}.sendrow button{min-height:44px}.sendp{margin-top:10px}.sendp textarea{width:100%}
+.devlist{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}.devlist li{line-height:1.7;font-size:14.5px}
+.patdef{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14.5px}.patdef ul{margin:4px 0 0;padding-left:1.2em;line-height:1.7}.patdef .note{margin:6px 0 0}
+.choose2{margin:0 0 12px}.choose2 ul{margin:4px 0 0;padding-left:1.2em;line-height:1.75;font-size:14.5px}.choose2 li.me{color:var(--sub)}
+.hook2{margin:6px 0 10px}.hook2 ul{margin:4px 0 0;padding-left:1.2em;line-height:1.7}
+details.prepmore .flat h4,details.prepmore h4{margin:12px 0 4px;font-size:14.5px}
+.savenote2{font-size:13.5px;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+.bridge{margin:18px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--red)}.bridge h3{margin:0 0 4px}
+.brc{display:grid;gap:10px;margin:8px 0}.bri{background:var(--card);border-radius:10px;padding:10px 12px}.bri p{margin:0;line-height:1.7}.bra{font-weight:700}.bra::before{content:'もし　';color:var(--sub);font-weight:500;font-size:13px}.brb .linkbtn{font-weight:700;margin-right:6px}.brn{margin-top:4px!important;font-size:14.5px}.brn span{display:block;font-size:12.5px;color:var(--sub);font-weight:700}
+.trlead{margin:8px 0 0;font-size:14px;color:var(--sub)}.trnot{margin:2px 0 6px;font-size:13.5px;color:var(--sub)}
+.rm-hint{margin:6px 0 0}#runm .brc .bri{font-size:16px}
+.sharedbn{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:light-dark(#fff3f3,#2a1b1b);border:2px solid var(--red)}.sharedbn p{margin:4px 0 0}
+.choosebox{margin:22px 0}.chs{flex-wrap:wrap}.chl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.chl li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border-top:1px solid var(--line);padding-top:6px}.chl li span{font-size:14px}.chl li small{color:var(--sub)}
+#sdout{word-break:break-all}.soloslot:has(#solbox[hidden]){display:none}`;document.head.appendChild(css)}
+/* ---- 名前をそろえる（一覧・進行表の見出し） ---- */
+const unifyNames=()=>{const AL=Object.keys(ALIAS).map(id=>{const g=G.find(x=>x.id===id);return g&&[id,g.name,offName(g),ALIAS[id]]}).filter(Boolean).sort((a,b)=>b[1].length-a[1].length);
+ stage.querySelectorAll('small.not').forEach(s=>{if(!/^関連するワーク：/.test(s.textContent)||s.dataset.un)return;s.dataset.un=1;let t=s.textContent;AL.forEach(([id,n,o,a])=>{t=t.split(n).join(a);if(o!==n)t=t.replace(new RegExp('(^|、|：)'+o.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=、|$)','g'),'$1'+a)});s.textContent=t});
+ stage.querySelectorAll('b,h3,h4').forEach(b=>{if(b.querySelector('.offn')||b.closest('[data-theory],details.origin'))return;const t=b.textContent.trim();const hit=AL.find(([id,n,o])=>t===n||t===o);if(hit)b.innerHTML=`${hit[3]}<small class="offn">${t}</small>`})};
+{const rb=render;render=function(){rb();if(st.view==='work'&&mode!=='play')return;unifyNames()}}
+/* ---- 「もう、やっていませんか？」：理論ページでは1行、問いは「考え方を読む」に1回だけ ---- */
+{const tb=theory;theory=function(id){tb(id);const a=stage.querySelector('section.already');if(!a)return;a.remove();
+ const one='<p class="already1">ふだん自然にやっていることなら、それを人に渡すときに「<button class="linkbtn" data-open="tacit">自分の技を手順にする</button>」や「<button class="linkbtn" data-open="rpmake">ロールプレイをつくる</button>」が使えます。</p>';
+ const ws=[...stage.querySelectorAll('section')].find(s=>/この考え方を体験できるワーク/.test((s.querySelector('h3')||{}).textContent||''));const dp=stage.querySelector('details.deep');
+ if(ws)ws.insertAdjacentHTML('beforeend',one);else if(dp)dp.insertAdjacentHTML('beforebegin',one);else stage.insertAdjacentHTML('beforeend',one)}}
+{const rp=readPage;readPage=function(){rp();if(stage.querySelector('.already2'))return;const n=stage.querySelector('.rdstance')||stage.querySelector('.rdp > .note');if(n)n.insertAdjacentHTML('afterend','<section class="already2"><h3>もう、やっていませんか？</h3><p>ここにある考え方の多くは、ふだん自然にやっていることに名前をつけたものです。読みながら、ときどき考えてみてください。</p><ul><li>近いことを、もうやっていないか</li><li>やっているなら、新人にどう説明するか</li><li>うまくいかなかったのは、どんなときだったか</li></ul></section>')}}
+{const css=document.createElement('style');css.textContent=`.already1{font-size:14px;color:var(--sub);margin:10px 0 0;line-height:1.7}.already2{background:var(--card);border-radius:14px;padding:12px 16px;margin:10px 0 16px}.already2 h3{margin:0 0 4px}.already2 p{margin:0}.already2 ul{margin:6px 0 0;padding-left:1.2em;line-height:1.7}`;document.head.appendChild(css)}
 
 /* タイマー */
 {let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
