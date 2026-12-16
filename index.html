@@ -4415,7 +4415,7 @@ const recvOK=g=>g.kind==='app'&&(devKind(g)==='each'||g.modes.includes('self'));
  if(!recvOK(g)){const b=stage.querySelector('[data-send="link"]');if(b)b.remove();const r=stage.querySelector('.sendrow');if(r&&!r.querySelector('button'))r.remove()}
  if(document.body.classList.contains('recv')){const bn=stage.querySelector('.sharedbn');if(bn&&!bn.dataset.r){bn.dataset.r=1;
   bn.innerHTML=`<b>送られてきたワークです</b>${SHARED.q?`<p class="rq">お題：${esc(SHARED.q).replace(/\n/g,' ／ ')}</p>`:''}<p>下の手順で進めてください。終わったら、「コピー」のボタンで結果を写して、送ってくれた人に返してください。見せたくないところは、消してから送って大丈夫です。</p><p class="note">書いた内容は、この画面の中にだけあります。どこにも送られません。</p>`;
-  stage.insertAdjacentHTML('beforeend','<p class="recvfoot"><button class="linkbtn" id="recvall">このアプリのほかのワークも見る</button></p>')}}}}
+  0}}}}
 document.addEventListener('click',e=>{if(e.target.closest('#recvall')){SHARED=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}const b=document.createElement('button');b.dataset.entry='';b.hidden=true;document.body.appendChild(b);b.click();b.remove();window.scrollTo(0,0)}},true);
 {const css=document.createElement('style');css.textContent=`
 body.recv #stage>.bar,body.recv #stage>.chips,body.recv .devl,body.recv .jumprow,body.recv .choose2,body.recv .apply,body.recv .prepbox,body.recv .bridge,body.recv .facself,body.recv details.origin,body.recv details.trouble,body.recv .savenote2,body.recv .sharedbn .linkbtn[data-entry],body.recv .ccnote+.ccnote{display:none!important}
