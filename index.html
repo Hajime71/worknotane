@@ -35,7 +35,7 @@ header .ver{font-size:13px;opacity:.85}
 <header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
 <div><button class="home" data-home><h1>ワークのタネ</h1></button>
 <p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
-<span class="ver">版 0.47（2026-12-17）</span>
+<span class="ver">版 0.48（2026-12-17）</span>
 </div></header>
 
 <style>
@@ -244,7 +244,7 @@ button:disabled{opacity:.4;cursor:default}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 </style>
 <footer class="band"><div class="wrap">
-版 0.47（2026-12-17）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+版 0.48（2026-12-17）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
 </div></footer>
 
 <script>
@@ -4427,6 +4427,47 @@ body.recv #stage>.bar,body.recv #stage>.chips,body.recv .devl,body.recv .jumprow
 body.recv header p{display:none}.sharedbn .rq{font-size:17px;font-weight:700}.recvfoot{margin:28px 0 10px;text-align:center}`;document.head.appendChild(css)}
 
 {const css=document.createElement('style');css.textContent=`.copyfb{margin:8px 0}.copyfb textarea{width:100%;font-size:14px}.sdwarn{background:light-dark(#fff8e6,#2a2414);border-radius:8px;padding:8px 10px}`;document.head.appendChild(css)}
+/* ===== v0.48 由来・研修の種類から探す ===== */
+const ORIG=[
+ ['mba','ビジネススクール（MBA）','ハーバードなどの経営大学院の授業や、そこで生まれた考え方'],
+ ['corp','企業研修・管理職研修','企業の人材育成や、管理職・リーダー研修でよく使われる型'],
+ ['agile','ソフトウェア開発の現場','アジャイル開発のチームで生まれ、広まった進め方'],
+ ['field','軍・医療・製造の現場','米陸軍や病院、工場など、失敗が許されない現場で磨かれた方法'],
+ ['career','キャリア支援・カウンセリング','キャリア研修やキャリアコンサルティング、カウンセリングで使われる方法'],
+ ['psy','心理学・組織の研究','心理学や組織の研究から生まれた考え方を、ワークにしたもの'],
+ ['fac','会議・ファシリテーション','会議や話し合い、ワークショップの進め方として広まった方法'],
+ ['design','デザイン・新規事業','デザインの現場や、起業・新規事業づくりで使われる方法'],
+ ['art','アート・演劇・遊び','美術館、即興劇、カードゲームなど、仕事の外から来た方法'],
+ ['at','ATオリジナル','ATの仕事に合わせて作ったもの。既にある手法をATの仕事向けにアレンジしたものも含みます']];
+const ORIGW={pp:['agile'],dp:['agile'],mm:['agile','psy'],ito:['art'],val:['career','corp'],os:['art'],ho:['field','at'],rep:['psy','at'],aar:['field','corp'],w3:['fac','agile'],pm:['psy'],lt:['design','at'],jcs:['career','at'],one24:['fac'],kpt:['agile'],listen:['career','corp'],role:['career','corp'],grow:['corp'],scale:['career'],joy:['corp','career'],amo:['psy'],itc:['psy','corp'],ll:['career'],wcm:['career','corp'],luck:['career'],jcraft:['psy','career'],s4:['career'],vts:['art','at'],three:['at'],close:['at'],sbi:['corp'],thanks:['psy'],need:['fac'],bound:['agile','at'],jitest:['field','at'],draw:['at'],bmc:['design','mba'],scen:['mba','design'],bw635:['fac','design'],bs:['fac','design'],kj:['fac'],osb:['design'],atcase:['mba','at'],casew:['mba','at'],ngo:['mba','at'],hp:['psy','at'],map:['psy','corp'],fail:['corp','at'],lightq:['at'],client:['mba','at'],stretch:['corp','psy'],teach:['field','corp'],tacit:['psy'],charter:['corp','agile'],trans:['corp','psy'],eval:['corp'],assign:['corp','at'],ambiw:['mba'],jtbd:['mba','design'],vpc:['design'],effect:['design','mba'],hypo:['design'],kill:['design','psy'],story:['design'],karuta:['at','corp'],yoru:['at'],yesand:['art'],wcafew:['fac'],sjun:['at'],spair:['at'],stsunagi:['at'],skyori:['at'],spoker:['at'],rpmake:['mba','at']};
+const GEN=[
+ ['comm','コミュニケーション','聴く、伝える、頼む、返す'],
+ ['pres','プレゼンテーション','案や見え方を、人に伝わる形で見せる'],
+ ['mgr','管理職研修','任せる、評価する、育てる、方針を伝える'],
+ ['team','チームビルディング','お互いを知り、一緒に決める'],
+ ['new','新人研修','職場になじむ、人と仕事を知る'],
+ ['career','キャリア研修','これまでとこれからを考える'],
+ ['retro','振り返り・改善','やったことから学び、次に生かす'],
+ ['idea','アイデア出し','案を広げ、まとめる'],
+ ['biz','新規事業','事業を描き、小さく確かめる'],
+ ['ojt','OJT・技術の伝承','教える、引き継ぐ、経験を言葉にする']];
+const GENW={comm:['listen','yesand','sbi','need','client','fail','ngo','thanks','three','hp'],pres:['story','lt','client','vts','three','draw'],mgr:['dp','bound','joy','eval','assign','trans','grow','scale','amo','sbi','listen','mm','itc','pp'],team:['ito','charter','one24','karuta','sjun','spair','stsunagi','skyori','spoker','hp','wcafew','mm','val','pp','need'],new:['karuta','map','lightq','yoru','fail','role','sjun','client','jitest'],career:['ll','wcm','luck','jcs','val','s4','jcraft','role','stretch','mm','joy'],retro:['kpt','aar','w3','rep','ho','pm','close','draw','one24'],idea:['bs','bw635','kj','osb','os','lt','wcafew'],biz:['bmc','vpc','jtbd','effect','hypo','kill','ambiw','scen','story'],ojt:['teach','tacit','jitest','rpmake','casew','atcase','close','draw','lightq']};
+const genOf=id=>GEN.filter(([g])=>(GENW[g]||[]).includes(id)).map(x=>x[0]);
+st.org=st.org||'';st.gen=st.gen||'';
+const orgLine=id=>{const o=ORIGW[id]||[];if(!o.length)return'';const names=o.filter(k=>k!=='at').map(k=>ORIG.find(x=>x[0]===k)[1]);const at=o.includes('at');return `<p class="orgl"><span>生まれたところ</span>${names.join('・')}${at?(names.length?'<em>ATの仕事向けにアレンジ</em>':'ATオリジナル'):''}</p>`};
+{const rb=render;render=function(){rb();
+ if(st.view==='work'&&mode==='play'&&!stage.querySelector('.orgl')){const h=stage.querySelector('#stage > h2');const ol=orgLine(cur);if(h&&ol)h.insertAdjacentHTML('afterend',ol)}
+ if(st.view!=='home'||st.path!=='use')return;const seg=stage.querySelector('.seg.by');if(!seg)return;
+ if(!seg.querySelector('[data-by="orig"]')){const th=seg.querySelector('[data-by="th"]');th.insertAdjacentHTML('beforebegin',`<button role="tab" aria-selected="${st.by==='orig'}" data-by="orig">由来</button><button role="tab" aria-selected="${st.by==='gen'}" data-by="gen">研修の種類</button>`)}
+ if(st.by!=='orig'&&st.by!=='gen')return;
+ const isO=st.by==='orig',L=isO?ORIG:GEN,sel=isO?st.org:st.gen,has=(id,k)=>isO?(ORIGW[id]||[]).includes(k):(GENW[k]||[]).includes(id);
+ const cards=[...stage.querySelectorAll('.cards .wcard[data-open]')];const base=cards.map(c=>c.dataset.open);
+ const pick=stage.querySelector('.chips.pick');if(pick)pick.innerHTML=`<button class="chip" aria-pressed="${!sel}" data-og="">すべて</button>`+L.map(([k,n])=>`<button class="chip" aria-pressed="${sel===k}" data-og="${k}">${n}<em>${base.filter(id=>has(id,k)).length}</em></button>`).join('');
+ const d=L.find(x=>x[0]===sel);if(pick&&d)pick.insertAdjacentHTML('afterend',`<p class="note ogd">${d[2]}${isO?'。どこで生まれ、どこでよく使われている方法かで分けています（1つのワークが2つに入ることもあります）':''}</p>`);
+ if(sel){let n=0;cards.forEach(c=>{const ok=has(c.dataset.open,sel);c.style.display=ok?'':'none';if(ok)n++});const h=stage.querySelector('h2.cnt');if(h)h.innerHTML=`${d?d[1]:''} ${n}件<small>（全${G.length}件中）</small>`}
+}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-og]');if(!b)return;e.stopPropagation();const k=b.dataset.og;if(st.by==='orig')st.org=st.org===k?'':k;else st.gen=st.gen===k?'':k;const y=scrollY;render();window.scrollTo(0,y)},true);
+{const css=document.createElement('style');css.textContent=`.orgl{margin:-4px 0 10px;font-size:13.5px;color:var(--sub)}.orgl span{font-weight:700;margin-right:8px}.orgl em{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}.ogd{margin:4px 0 8px}.seg.by{display:grid!important;grid-template-columns:repeat(3,1fr)}.seg.by button{white-space:nowrap;min-height:44px;padding-inline:4px}body.recv .orgl{display:none}`;document.head.appendChild(css)}
 
 /* タイマー */
 {let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
