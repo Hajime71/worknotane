@@ -35,7 +35,7 @@ header .ver{font-size:13px;opacity:.85}
 <header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
 <div><button class="home" data-home><h1>ワークのタネ</h1></button>
 <p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
-<span class="ver">版 0.42（2026-12-16）</span>
+<span class="ver">版 0.45（2026-12-16）</span>
 </div></header>
 
 <style>
@@ -244,7 +244,7 @@ button:disabled{opacity:.4;cursor:default}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 </style>
 <footer class="band"><div class="wrap">
-版 0.42（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+版 0.45（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
 </div></footer>
 
 <script>
@@ -3995,6 +3995,253 @@ document.addEventListener('click',e=>{if(e.target.closest('#solgo')){const b=sta
  const anchor=stage.querySelector('.what')||stage.querySelector('h2');anchor.insertAdjacentElement('afterend',box);
  parts.forEach(p=>box.appendChild(p));}}
 {const css=document.createElement('style');css.textContent=`.prepbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 16px}.prepbox h3{margin:0 0 8px;font-size:16px}.prepbox .kiri{background:none;border:0;padding:0;margin:0 0 10px}.prepbox p.onl{background:none;border:0;padding:0;margin:0 0 10px;font-size:14.5px}.prepbox details.fac{margin:0 0 10px}.prepbox .fieldnote,.prepbox p.savenote{background:none;color:var(--sub);font-weight:400;font-size:13px;border:0;padding:0;margin:6px 0 0;line-height:1.6}`;document.head.appendChild(css)}
+
+/* v0.43 入口の整理（3つの入口・日常語の見出し・似たワークの選び分け・コースは道案内・小さい文字とボタン） */
+const ALIAS={pp:'せーので見積もる',dp:'誰がどこまで決める？',mm:'やる気のもとを並べる',aar:'狙いと実際を比べる振り返り',w3:'3つの問いで振り返る',one24:'ひとり→ペア→4人→全体',kpt:'続ける・困った・次に試す',role:'先輩に話を聞きに行く',grow:'目標から考える1on1',scale:'10点満点で今は？',ll:'これまでの浮き沈みを線にする',jcraft:'仕事を自分で少し作り変える',bmc:'事業を9つの欄で描く',bs:'批判なしで案を出し合う',wcafew:'テーブルを移りながら話す'};
+const offName=g=>g.name.replace(/（.*?）/,'');
+const CHOOSE=[
+ ['振り返る',[['kpt','定例などで、短く振り返る'],['aar','狙いと実際の差から学ぶ'],['w3','出来事の意味を考え、次を決める'],['ho','部署の間のすれ違いを見る'],['rep','うまくいった理由を次に残す']]],
+ ['1on1で話す',[['grow','目標がはっきりしているとき'],['scale','今の状態を、数字をきっかけに話す'],['mm','役割が変わる前に、気がかりを聞く'],['jcs','やりたい仕事を一緒に探す'],['ll','これまでを振り返り、キャリアを話す']]],
+ ['アイデアを出す',[['bs','声に出して、たくさん出す'],['bw635','書いて回す（発言が苦手な人がいても）'],['osb','1つの案を、問いで変えていく'],['os','制約のカードで、発想を飛ばす'],['kj','出た案を、近いものでまとめる']]],
+ ['決める・見積もる',[['pp','時間や量の見積もりをそろえる'],['dp','誰がどこまで決めるかをそろえる'],['hp','それぞれの情報を出し合って決める'],['pm','始める前に、失敗の理由を出す'],['kill','始める前に、やめる条件を決める']]]];
+const nm=id=>{const g=G.find(x=>x.id===id);return g?(ALIAS[id]||g.name):id};
+/* 最初の画面 */
+{const eb=entry;entry=function(){eb();const ab=stage.querySelector('.about');if(!ab||stage.querySelector('.intents'))return;
+ const p=ab.querySelector('p');if(p)p.innerHTML='研修、1on1、会議などで「どう進めよう？」と困ったときに引く、ワークと考え方の道具箱です。ふだん自然にやっていることにも、名前をつけて載せています。';
+ const lead=ab.querySelector('.p3lead');if(lead)lead.innerHTML='<b>全部読まなくて大丈夫です。</b>ピンときた1つを、次の場で試してみてください。';
+ const box=ab.querySelector('.p3box');const solbox=box&&box.querySelector('#solbox');const solgo=box&&box.querySelector('#solgo');if(solgo)solgo.remove();
+ ab.insertAdjacentHTML('afterend',`<h2 class="q">どう使いますか？</h2><div class="intents"><button class="intent" data-intent="meet"><b>次の会議・面談で使う</b><small>困りごとから、合う方法を探す</small></button><button class="intent" data-intent="solo"><b>まず、ひとりで試す</b><small>人を集めずに、10〜20分でできるもの</small></button><div class="soloslot"></div><button class="intent" data-intent="read"><b>仕事の見方を広げる</b><small>いつもの仕事につながる考え方を読む</small></button></div>`);
+ if(solbox){stage.querySelector('.soloslot').appendChild(solbox)}
+ if(box){box.querySelector('#p3go').textContent='迷ったら、3枚引いてみる';stage.querySelector('.intents').insertAdjacentElement('afterend',box)}
+ const q=[...stage.querySelectorAll('h2.q')].find(h=>/どこから/.test(h.textContent));if(q){q.textContent='ほかの入り方';q.classList.add('q2')}
+ const rd=stage.querySelector('.paths [data-path="read"]');if(rd)rd.remove();
+ const use=stage.querySelector('.paths [data-path="use"]');if(use){const b=use.querySelector('b');if(b)b.textContent='すべてのワークから探す';const s=use.querySelector('.sub');if(s)s.textContent='トピック・形式・理論・条件で絞る'}
+ const cp=stage.querySelector('.paths .path .sub');if(cp&&/セット/.test(cp.textContent))cp.textContent='立場や目的ごとの道案内（順番どおりでなくて大丈夫）';
+}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-intent]');if(!t)return;const k=t.dataset.intent;e.stopPropagation();
+ if(k==='meet'){Object.assign(st,{path:'use',by:'nay',mode:'',top:'',fmt:'',who:'',cond:{},view:'home'});render();const h=[...stage.querySelectorAll('h2,h3')].find(x=>/どんなことをしたいですか/.test(x.textContent));if(h)h.scrollIntoView({block:'start'});else window.scrollTo(0,0)}
+ else if(k==='read'){st.path='read';st.view='home';render();window.scrollTo(0,0)}
+ else{const b=stage.querySelector('#solbox');if(b){b.hidden=!b.hidden;t.setAttribute('aria-expanded',!b.hidden)}}},true);
+/* 日常語の見出し */
+const applyAlias=()=>{
+ stage.querySelectorAll('[data-open]').forEach(el=>{const id=el.dataset.open,a=ALIAS[id];if(!a||el.dataset.al)return;const g=G.find(x=>x.id===id);if(!g)return;const b=el.querySelector('b');
+  if(b){b.innerHTML=`${a}<small class="offn">${offName(g)}</small>`}else if(el.textContent.trim()===g.name||el.textContent.trim()===offName(g)){el.textContent=a}else{const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn&&(tn.textContent.trim()===g.name||tn.textContent.trim()===offName(g)))tn.textContent=a}el.dataset.al=1});
+ if(st.view==='home'&&st.path==='use'){const h=[...stage.querySelectorAll('h2,h3,p')].find(x=>x.textContent.trim()==='どう使いますか？');if(h)h.textContent='使い方で絞る'}
+ if(st.view==='work'){const a=ALIAS[cur];const h2=stage.querySelector('h2');if(a&&h2&&!h2.querySelector('.offn')){const g=G.find(x=>x.id===cur);h2.innerHTML=`${a}<small class="offn">${offName(g)}</small>`}}};
+{const rb=render;render=function(){rb();applyAlias()}}
+/* 似たワークとの選び分け */
+{const rb=render;render=function(){rb();if(st.view!=='work'||mode!=='play'||stage.querySelector('.choose'))return;const grp=CHOOSE.find(([,l])=>l.some(([id])=>id===cur));if(!grp)return;
+ const html=`<details class="choose"><summary>似たワークとの選び分け（${grp[0]}）</summary><table>${grp[1].map(([id,w])=>`<tr${id===cur?' class="me"':''}><td>${w}</td><td>${id===cur?`<b>${nm(id)}</b>（このワーク）`:`<button class="linkbtn" data-open="${id}">${nm(id)}</button>`}</td></tr>`).join('')}</table></details>`;
+ const pb=stage.querySelector('.prepbox');if(pb)pb.insertAdjacentHTML('beforeend',html);else{const w=stage.querySelector('.what');if(w)w.insertAdjacentHTML('afterend',html)}}}
+/* コースは道案内 */
+{const cb=course;course=function(){cb();if(!COURSE.find(x=>x.id===st.lv))return;const n=stage.querySelector('.crs > .note');if(n&&!stage.querySelector('.guide'))n.insertAdjacentHTML('afterend','<p class="note guide">このコースは道案内です。順番どおりに全部やる必要はありません。気になるものから試してください。</p>')}}
+{const css=document.createElement('style');css.textContent=`
+.intents{display:grid;gap:10px;margin:0 0 14px}.intent{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--ink);background:var(--card);min-height:64px}.intent b{font-size:18px}.intent small{color:var(--sub);font-size:14px}.soloslot:empty{display:none}
+.about .p3box{display:none}.p3box{margin:0 0 18px}h2.q2{font-size:18px;color:var(--sub);margin-top:26px}
+small.offn{display:block;font-size:.62em;font-weight:500;color:var(--sub);margin-top:2px}.wcard small.offn{font-size:12.5px}
+details.choose{margin:10px 0 0}details.choose summary{cursor:pointer;font-weight:700;font-size:14.5px}details.choose table{border-collapse:collapse;margin-top:6px;font-size:14px;width:100%}details.choose td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}details.choose tr.me td{background:light-dark(#fff3f3,#2a1b1b)}
+.mode span{font-size:12.5px!important}.ctl button,.jc .jb button,.crumb button{min-height:44px!important}`;document.head.appendChild(css)}
+/* 学びの循環（経験 → 言葉 → 次の仕事） */
+{const eb=entry;entry=function(){eb();const ab=stage.querySelector('.about');if(!ab||ab.querySelector('.cycle'))return;
+ const lead=ab.querySelector('.p3lead');const html=`<ol class="cycle"><li><b>試す</b><span>いつもの会議や仕事で、1つだけ</span></li><li><b>気づく</b><span>話さない人の意見が聞けた、前提の違いが分かった、など</span></li><li><b>言葉にする</b><span>その経験を、考え方（理論）の言葉で見直す</span></li><li><b>次が少し変わる</b><span>次の仕事が、少し違って見えてくる</span></li></ol>`;
+ if(lead)lead.insertAdjacentHTML('beforebegin',html);else ab.insertAdjacentHTML('beforeend',html)}}
+{const css=document.createElement('style');css.textContent=`.cycle{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:4px;counter-reset:c}.cycle li{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:10px;background:light-dark(#f6f3ee,#262626)}.cycle li b{flex:0 0 auto;font-size:14.5px;color:var(--red)}.cycle li b::before{counter-increment:c;content:counter(c)'. '}.cycle li span{font-size:13.5px;color:var(--sub);line-height:1.5}.cycle li:not(:last-child)::after{content:''}`;document.head.appendChild(css)}
+
+/* v0.44 使う場面：手順へ・進行モード・止まったときの立て直し・5分版 */
+const TROUBLE=[
+ ['話が出ない',[['問いが難しそう','身近な例を1つ出して、問いを言い直す'],['まだ関係が固い','1分だけ、ひとりで書く時間をとってから話してもらう'],['人数が多い','まず隣の人と2人で話してから、全体へ'],['やる意味が見えていない','「なぜ今これをやるか」を一言で言い直す']]],
+ ['1人が話しすぎる',[['いつも同じ人が先に話す','順番に一言ずつ、と話す順番を決める'],['声の大きさで決まりそう','付箋やチャットに書いてから、一斉に出す'],['止めにくい','「ほかの人からも聞いてみたいです」と、話す人を広げる']]],
+ ['話がそれる',[['問いを忘れている','問いをもう一度読み上げ、見えるところに書いておく'],['それた話も大事そう','「あとで」の紙に書いて置いておき、最後に扱う']]],
+ ['時間が足りない',[['手順が多い','次の手順を1つ省く。ふりかえりだけは残す'],['話が終わらない','続きは次回の最初に、と決めて区切る']]],
+ ['空気が重い・誰かが責められる',[['人の話になっている','人ではなく、出来事の話に戻す'],['落ち込んでいる人がいる','うまくいったことから話し直す'],['この場では扱えない話が出た','ハラスメントや安全の問題などは、場を分けて、相談の窓口や上司につなぐ']]]];
+const troubleHTML=()=>`<details class="trouble"><summary>止まったときの立て直し</summary>${TROUBLE.map(([h,l])=>`<h4>${h}</h4><dl>${l.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`).join('')}</details>`;
+const SHORT={kpt:'「次に試すこと」だけを、1人1つずつ言う',aar:'「狙い」と「実際」を1行ずつ言い、違いの理由を1つだけ話す',w3:'「何があった？」「それで？」「次は？」を、1人1文ずつ',one24:'ひとりで1分書く → 隣の人と2分 → 全体で2人だけ発表',pm:'「失敗したとしたら、一番の理由は？」を、1人1つ付箋かチャットに',bs:'3分で1人3案を書き、残り2分で気になる案に印をつける',pp:'お題を1つだけ。せーので出して、一番大きい人と小さい人が理由を言う',dp:'仕事を1つだけ。せーので1〜7を出して、差の理由を聞く',scale:'「今は何点？」と「1点上がったら、何が違う？」の2つだけ聞く',grow:'「どうなったら嬉しい？」と「最初の一歩は？」の2つだけ聞く',yesand:'2人で2分ずつ、「それなら」だけで案をつなぐ',thanks:'手紙ではなく、助かったことを1文だけ書いて、その日のうちに伝える',listen:'1人1分ずつ、言い換えだけで聴く',sbi:'言いたい一言を1つだけ、「いつ・何を見て・どう影響した」に書き直す',charter:'約束を3つだけ決めて、見直す日を決める'};
+const FACIL=['予定と違ったことは、何でしたか？','誰がよく話し、誰があまり話さなかったですか？ そのとき、自分はどうしていましたか？','次にやるなら、変えることを1つだけ決めるとしたら？'];
+/* ワークのページ：手順へ・進行モード・5分版・立て直し */
+const stepTarget=()=>stage.querySelector('ol.fsteps')||[...stage.querySelectorAll('section.blk')].find(s=>s.querySelector('.num'))||stage.querySelector('section.secret')||(stage.querySelector('details.ex')&&stage.querySelector('details.ex').nextElementSibling);
+{const rb=render;render=function(){rb();if(st.view!=='work'||mode!=='play'||stage.querySelector('.jumprow'))return;
+ const f=FW[cur],run=f&&f.steps&&f.steps.length;const tgt=stepTarget();
+ const w=stage.querySelector('.what');if(w&&(tgt||run))w.insertAdjacentHTML('afterend',`<div class="row jumprow">${tgt?'<button id="tostep">手順へ ↓</button>':''}${run?'<button class="go" id="runstart">進行モードで始める</button>':''}</div>`);
+ const pb=stage.querySelector('.prepbox');if(pb){const k=pb.querySelector('.kiri');if(SHORT[cur])(k||pb.querySelector('h3')).insertAdjacentHTML('afterend',`<div class="short"><span class="kirit">5分でやるなら</span><p>${SHORT[cur]}</p></div>`);
+  if(run){const fac=pb.querySelector('details.fac');(fac||pb.querySelector('h3')).insertAdjacentHTML('afterend',troubleHTML())}}}}
+document.addEventListener('click',e=>{if(e.target.closest('#tostep')){const t=stepTarget();if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(e.target.closest('#runstart')){runOpen(cur);return}},true);
+/* 進行モード */
+let runS=null,runT=null;
+let runSteps=id=>{const f=FW[id];const s=f.steps.map(([t,m,d,q])=>({t,m,d,q}));if(f.debrief&&f.debrief.length)s.push({t:'ふりかえり',m:5,d:'参加者と一緒に、問いを1つか2つ選んで話す',list:f.debrief});s.push({t:'進行役のふりかえり（自分用）',m:0,d:'終わったあとに、ひとりで考える問いです。答えは書かなくてもかまいません',list:FACIL,end:1});return s};
+function runOpen(id){const g=G.find(x=>x.id===id);runS={id,i:0,steps:runSteps(id),name:(typeof ALIAS!=='undefined'&&ALIAS[id])||g.name};
+ let el=document.getElementById('runm');if(!el){el=document.createElement('div');el.id='runm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+ document.body.classList.add('running');runDraw()}
+function runClose(){clearInterval(runT);runT=null;runS=null;const el=document.getElementById('runm');if(el)el.remove();document.body.classList.remove('running')}
+function runDraw(){const S=runS,s=S.steps[S.i],n=S.steps.length;clearInterval(runT);runT=null;const el=document.getElementById('runm');
+ el.innerHTML=`<div class="rm-top"><span class="rm-name">${S.name}</span><button class="rm-x" data-rm="close" aria-label="進行モードを閉じる">閉じる</button></div>
+<div class="rm-prog"><span>${S.i+1} / ${n}</span><div class="rm-bar"><i style="width:${(S.i+1)/n*100}%"></i></div></div>
+<div class="rm-body"><h2>${s.t}</h2>${s.m?`<div class="rm-time"><span>目安 ${s.m}分</span><b id="rmclock">${s.m}:00</b><button data-rm="timer">タイマーを始める</button></div>`:''}
+<p class="rm-d">${s.d}</p>${s.q?`<div class="rm-say"><span>参加者にこう聞いてみる</span><p>${s.q}</p></div>`:''}${s.list?`<ol class="rm-list">${s.list.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
+${s.end?'<p class="note">うまくいかなかったことも、次の材料になります。</p>':(FAC[S.id]?`<details class="fac"><summary>このワークで気をつけること（${FAC[S.id].length}つ）</summary><dl>${FAC[S.id].map(([x,y])=>`<dt>${x}</dt><dd>${y}</dd>`).join('')}</dl></details>`:'')+troubleHTML()}</div>
+<div class="rm-nav"><button data-rm="prev" ${S.i?'':'disabled'}>← 戻る</button>${S.i<n-1?'<button class="go" data-rm="next">次へ →</button>':'<button class="go" data-rm="close">終える</button>'}</div>`;
+ el.scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||!runS)return;const k=b.dataset.rm;
+ if(k==='close')runClose();else if(k==='prev'){runS.i=Math.max(0,runS.i-1);runDraw()}else if(k==='next'){runS.i=Math.min(runS.steps.length-1,runS.i+1);runDraw()}
+ else if(k==='timer'){const s=runS.steps[runS.i];let left=s.m*60;const c=document.getElementById('rmclock');clearInterval(runT);b.textContent='やり直す';
+  runT=setInterval(()=>{left--;if(c)c.textContent=`${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}`;if(left<=0){clearInterval(runT);runT=null;if(c){c.textContent='時間です';c.classList.add('done')}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}}},1000)}});
+document.addEventListener('keydown',e=>{if(!runS)return;if(e.key==='Escape')runClose();if(e.key==='ArrowRight'){runS.i=Math.min(runS.steps.length-1,runS.i+1);runDraw()}if(e.key==='ArrowLeft'){runS.i=Math.max(0,runS.i-1);runDraw()}});
+{const rb=render;render=function(){if(runS)runClose();rb()}}
+{const css=document.createElement('style');css.textContent=`
+.jumprow{margin:0 0 12px;gap:8px}.short{margin:0 0 10px}.short p{margin:4px 0 0;line-height:1.7}
+details.trouble{margin:0 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}details.trouble summary{cursor:pointer;font-weight:700;font-size:14.5px}details.trouble h4{margin:10px 0 4px;font-size:14.5px}details.trouble dl{margin:0}details.trouble dt{font-size:13px;color:var(--sub);margin-top:4px}details.trouble dt::before{content:'もし：'}details.trouble dd{margin:0 0 2px;line-height:1.6}details.trouble dd::before{content:'→ ';color:var(--red);font-weight:700}
+body.running{overflow:hidden}#runm{position:fixed;inset:0;z-index:1000;background:var(--bg);color:var(--ink);overflow-y:auto;display:flex;flex-direction:column;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.rm-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.rm-name{font-weight:700;color:var(--sub);font-size:14px}.rm-x{min-height:44px}
+.rm-prog{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-size:14px;color:var(--sub)}.rm-bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rm-bar i{display:block;height:100%;background:var(--red)}
+.rm-body{flex:1;max-width:720px;width:100%;margin:0 auto}.rm-body h2{font-size:26px;margin:14px 0 10px}.rm-time{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}.rm-time span{color:var(--sub)}.rm-time b{font-size:34px;font-variant-numeric:tabular-nums}.rm-time b.done{color:var(--red);font-size:24px}
+.rm-d{font-size:18px;line-height:1.8}.rm-say{background:var(--card);border-left:5px solid var(--red);border-radius:10px;padding:10px 14px;margin:12px 0}.rm-say span{font-size:13px;color:var(--sub);font-weight:700}.rm-say p{margin:4px 0 0;font-size:19px;line-height:1.7;font-weight:700}
+.rm-list{font-size:17px;line-height:1.8;padding-left:1.3em}.rm-nav{display:flex;justify-content:space-between;gap:10px;max-width:720px;width:100%;margin:12px auto 0;position:sticky;bottom:0;background:var(--bg);padding-top:8px}.rm-nav button{flex:1;min-height:52px;font-size:17px}`;document.head.appendChild(css)}
+
+/* v0.45 学びを深める：進行役のふりかえり・誤用を立場ごとに・4つに分ける・合意と正式な決定・こんな場面でも・うまくいかなかった例 */
+const MISUSE={
+ psafe:['厳しいことを言われない状態だと思う','「何でも言っていい」と言えば、安全になると思う'],
+ sdt:['好きな仕事だけを選んでいいと思う','意欲がないのは、本人の問題だと決めつける'],
+ exp:['いい経験は、会社が用意してくれるものだと思う','経験させれば、勝手に振り返って育つと思う'],
+ rogers:['聴いてもらえば、必ず同意してもらえると思う','聴く技術だけで、問題が片づくと思う'],
+ justice:['納得できない評価は、すべて不公正だと思う','説明さえすれば、結果に納得してもらえると思う'],
+ amo:['うまくいかないのは、全部「機会（O）」のせいだと思う','うまくいかないのは、全部「能力（A）」か「やる気（M）」のせいだと思う'],
+ sbi:['事実で言えば、何を言ってもいいと思う','型どおりに言えば伝わると思い、関係や場面を見ない'],
+ jc:['やりたくない仕事は、作り変えてやらなくていいと思う','仕事の意味づけは本人の工夫に任せればいい、と支えない'],
+ lessons:['背伸びの仕事を任せてもらえないのは、上司が悪いと思う','難しい仕事を渡せば、それで育つと思い、支えを用意しない'],
+ onb:['会社が育ててくれるのを待つ','「慣れれば分かる」と、最初の案内を省く']};
+const FOUR=[['自分で変えられること','聞き方、情報の出し方、自分の判断など'],['一緒に変えられること','会議の進め方、引き継ぎ、チームの約束など'],['組織として変えること','仕事の量、権限、人の配置、評価の仕組みなど'],['まだ分からないこと','情報が足りない、別の立場を知らない、など']];
+const fourHTML=(open)=>`<details class="four"${open?' open':''}><summary>困りごとを4つに分けてみる</summary><p class="note">自分のせいか、人のせいかの二択にしないための整理です。</p><ol>${FOUR.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></details>`;
+const AGREE=['dp','bound','need','charter','ho','assign','trans','three','jcs'];
+const APPLY={
+kpt:[['営業','提案や商談のあとに'],['総務・事務','社内行事や手続きのあとに'],['ひとりで','金曜に、今週の仕事を']],
+aar:[['営業','見積もりが通った・通らなかったあとに'],['総務・事務','締め切りのある手続きのあとに'],['ひとりで','予定どおりにいかなかった1日を']],
+w3:[['1on1','部下の話を聞いたあと、一緒に'],['総務・事務','社内からの問い合わせが続いたときに'],['ひとりで','気になった出来事を、寝る前に']],
+pm:[['営業','大きな提案を出す前に'],['総務・事務','社内行事や制度の切り替えの前に'],['ひとりで','初めての仕事の前に、自分用に']],
+one24:[['朝礼・定例','議題への意見を短く集めたいとき'],['研修','感想を全員から聞きたいとき'],['部署をまたぐ会議','立場の違う人の声を集めたいとき']],
+listen:[['1on1','面談の前の練習に'],['電話・問い合わせ','相手の困りごとを聞くときに'],['家でも','家族の話を、助言せずに聞いてみる']],
+role:[['営業','提案がうまい先輩に'],['総務・事務','社内のことに詳しい先輩に'],['ほかの部署','仕事の流れを知りたい部署の人に']],
+vts:[['営業','提案資料の写真を、施主の目で見る'],['社内','オフィスや休憩室の写真で'],['ひとりで','街で見かけた光を、写真で振り返る']],
+need:[['部署の間','設計と営業、総務と現場など'],['協力会社と','お願いと条件を整理したいときに'],['チームの中','役割の分担を見直すときに']],
+jitest:[['総務・事務','経費精算や申請の手順書で'],['営業','見積もりの作り方の引き継ぎで'],['ひとりで','自分のメモを、1か月後の自分が読めるか']],
+bw635:[['営業','提案のアイデアを集めたいとき'],['総務・事務','社内行事の企画に'],['オンライン','共有スプレッドシートで']],
+bs:[['総務・事務','社内の困りごとの解決案を'],['営業','新しい売り方のアイデアを'],['朝礼','5分だけ、お題を1つ']],
+kj:[['営業','施主から聞いた声をまとめる'],['総務・事務','社内アンケートの自由記述をまとめる'],['ひとりで','頭の中のメモを整理する']],
+atcase:[['営業','見積もりや契約で迷った場面を'],['総務・事務','規程に書いていない判断を'],['管理職','部下の判断に迷った場面を']],
+ngo:[['営業','値引きや納期の交渉の練習に'],['社内','部署の間での人や予算の取り合いに'],['協力会社と','条件の調整の前に']],
+hp:[['定例会議','持ち場だけが知っている情報を出す練習に'],['営業と現場','受注前の確認に'],['管理職','判断の前に、情報が出そろっているかを見る']],
+fail:[['営業','見積もりや連絡のミスを'],['総務・事務','手続きのミスを'],['管理職','部下から報告を受ける側の練習に']],
+client:[['営業','初めての商談の前に'],['総務・事務','社内向けの説明会の前に'],['採用','会社説明の練習に']],
+teach:[['総務・事務','経費精算のやり方を'],['営業','見積もりソフトの使い方を'],['誰でも','自分が得意なことを1つ']],
+charter:[['新しい部署','部署やチームのはじめに'],['社内の委員会','行事や委員会の準備に'],['2人の仕事','ペアで進める仕事のはじめに']],
+eval:[['1on1','目標を決める面談の練習に'],['部下の側','評価を聞く側の練習に'],['先輩と後輩','仕事ぶりを伝える練習に']],
+assign:[['総務・事務','行事の係の割り振りに'],['営業','担当する顧客の割り振りに'],['ひとりで','自分の仕事の優先順位に']],
+story:[['総務・事務','新しい制度を社内に説明する'],['営業','施主に、サービスの流れを見せる'],['採用','入社してからの1年を見せる']],
+yesand:[['企画会議','案を出す最初の10分に'],['1on1','部下の案を広げたいときに'],['家でも','週末の予定を決めるときに']],
+wcafew:[['全社の集まり','部署を越えて話したいときに'],['研修','大人数で意見を交わしたいときに'],['地域や施主と','住民や施主と話す場に']],
+pp:[['営業','提案書づくりにかかる時間を'],['総務・事務','行事の準備にかかる日数を'],['チーム','次の作業の大きさを']],
+dp:[['総務・事務','備品の購入や行事の決め方を'],['営業','値引きを、どこまで担当が決めるかを'],['新しいチーム','役割を決める最初に']],
+mm:[['1on1','異動や役割の変化の前に'],['採用面談','何を大事にしている人かを知るのに'],['ひとりで','転機に、自分の気持ちを整理する']],
+ito:[['朝礼','5分のアイスブレイクに'],['研修','初めて会う人どうしで'],['チーム','相手の「感覚」を知るきっかけに']],
+val:[['チーム','チームで大事にしたいことを決めるとき'],['1on1','部下が大事にしていることを知る'],['ひとりで','仕事を選ぶ前に']],
+os:[['営業','提案がいつも同じになるとき'],['総務・事務','社内行事を新しくしたいとき'],['ひとりで','行き詰まった企画に']],
+ho:[['営業と現場','受注した案件の引き継ぎで'],['総務と各部署','申請や連絡のすれ違いに'],['チームの中','言った・言わないのすれ違いに']],
+rep:[['営業','受注できた提案の条件を'],['総務・事務','うまくいった行事の段取りを'],['ひとりで','調子がよかった1週間を']],
+lt:[['営業','予算が半分になったら、の提案に'],['総務・事務','行事の会場が変わったら'],['ひとりで','自分の案の弱いところを探す']],
+jcs:[['1on1','キャリアの面談に'],['異動の前','次にやりたい仕事を考える'],['ひとりで','仕事の棚卸しに']],
+grow:[['先輩と後輩','相談に乗るときに'],['ひとりで','自分の目標を整理する'],['チーム','チームの目標を話し合う']],
+scale:[['チーム','プロジェクトの進み具合を'],['ひとりで','今週の調子を'],['1on1','新しい仕事への慣れを']],
+amo:[['チーム','手順が守られない理由を'],['総務・事務','申請が遅れる理由を'],['営業','提案が通らない理由を']],
+sbi:[['先輩と後輩','仕事ぶりを伝えるときに'],['ほめるときにも','「よかった」を具体的に'],['メールやチャット','送る前の一文に']],
+thanks:[['ほかの部署へ','助けてくれた部署の人に'],['協力会社へ','現場で助けてくれた人に'],['チームで','月に一度、1人1通']],
+bound:[['総務・事務','どこまで自分で判断していいか'],['営業','値引きや約束の範囲'],['新しいチーム','最初に決めておく']],
+three:[['総務・事務','新しい社内ルールを、社員・管理職・経営の立場で'],['営業','提案を、施主・利用者・近所の立場で'],['ひとりで','自分の案の見落としを探す']],
+map:[['異動したとき','新しい部署で'],['総務・事務','社内の問い合わせ先の地図に'],['新人と先輩','一緒に見て、足りない線を足す']],
+stretch:[['1on1','次にほしい経験を話す前に'],['ひとりで','キャリアの棚卸しに'],['管理職','部下に任せたい仕事を考えるときに']],
+tacit:[['総務・事務','手続きのコツを'],['営業','提案や交渉のコツを'],['誰でも','自分が「なんとなく」やっていることを']],
+trans:[['リーダー','会社やチームの目標を、自分の言葉に'],['総務・事務','新しい制度を、社員向けの言葉に'],['営業','会社の方針を、施主への説明に']],
+casew:[['総務・事務','手続きで迷った場面を'],['営業','商談で迷った場面を'],['管理職','部下への対応に迷った場面を']],
+osb:[['総務・事務','社内行事の案を'],['営業','提案の案を'],['ひとりで','自分の企画を']],
+bmc:[['社内の仕組み','社内の新しいサービスを9つの欄で'],['部署','自分の部署の仕事を、9つの欄で見直す']],
+jtbd:[['社内','社員が本当に困っていることを聞く'],['総務・事務','社内の問い合わせの奥にある用事を聞く']],
+hypo:[['社内の取り組み','新しい制度の「きっと使われる」という思い込みを確かめる'],['営業','施主が「こう思っているはず」を確かめる']],
+kill:[['社内の取り組み','新しい会議や制度を試すときに'],['ひとりで','新しく始める勉強や習慣に']]};
+const FAILX={
+ kpt:['「困ったこと」の欄が、特定の人への不満で埋まった','進行役が「人ではなく、出来事で書き直してみましょう」と言い、付箋を一緒に書き直した。最後の「次に試すこと」は、仕組みの話になった'],
+ one24:['4人の話し合いで、上司のいる組だけ、上司の意見にまとまった','次の回から、上司は4人の組に入らず、全体のときだけ話すことにした'],
+ bs:['5分たっても案が3つしか出ず、沈黙が続いた','いったん止めて、「1人3つ、変な案を書く」と2分だけひとりで書く時間をとった。そこから一気に出た'],
+ pm:['「失敗の理由」が、ほかの部署への文句になった','進行役が「自分たちで手を打てるもの」と「頼む必要があるもの」に分けて書き直した。頼むものは、担当を決めて持ち帰った'],
+ grow:['上司が、部下の答えを待てずに、自分の案を言ってしまった','途中で気づき、「今のは私の案なので、いったん置いてください。〇〇さんならどうしますか？」と言い直した'],
+ listen:['聴き手が、どうしても助言を言ってしまい、話し手が黙った','観察者がそこで止め、「今の返しは、言い換え？ 助言？」と聞いた。2回目は、言い換えだけで続けられた']};
+const FACIL_SP={
+ one24:['自分は、どの意見が出ることを期待していましたか？','予想していなかった意見が出たとき、どう反応しましたか？','沈黙を待てましたか？ それとも埋めようとしましたか？'],
+ listen:['自分が聴き手のとき、何回目の返しで助言したくなりましたか？'],
+ kpt:['「困ったこと」を話すとき、誰かを責める言い方が出ていませんでしたか？ 自分はどうしましたか？'],
+ bs:['自分の案を通したくなった瞬間は、ありましたか？'],
+ teach:['自分が「当たり前」だと思って、説明しなかったことは何でしたか？'],
+ jitest:['手順書で、自分にしか分からない言葉はどれでしたか？'],
+ hp:['自分だけが知っている情報を、すぐに言えましたか？ 言わなかったなら、なぜでしたか？'],
+ eval:['上司役のとき、部下の話を最後まで聞けましたか？']};
+/* 進行モードの最後に、ワーク固有の問いを足す */
+{const rs=runSteps;runSteps=id=>{const s=rs(id);const sp=FACIL_SP[id];if(sp){const last=s[s.length-1];last.list=sp.concat(last.list)}return s}}
+/* ワークのページ */
+{const rb=render;render=function(){rb();if(st.view!=='work'||mode!=='play'||stage.querySelector('.apply,.facself'))return;
+ const ex=stage.querySelector('details.ex');const ap=APPLY[cur],fx=FAILX[cur];
+ if(ex&&(ap||fx))ex.insertAdjacentHTML('afterend',`<div class="apply">${ap?`<span class="kirit">こんな場面でも</span><ul>${ap.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul>`:''}${fx?`<details class="failx"><summary>うまくいかなかった例</summary><p><b>起きたこと：</b>${fx[0]}</p><p><b>進行役がしたこと：</b>${fx[1]}</p></details>`:''}</div>`);
+ const pb=stage.querySelector('.prepbox');
+ if(pb&&AGREE.includes(cur))pb.insertAdjacentHTML('beforeend','<p class="agree"><b>決まったことの扱い：</b>ここで出たものは、①見つかったこと ②この場で合意したこと ③正式な承認が必要なこと、に分けて残します。話し合っただけで、権限や決まりが変わるわけではありません。</p>');
+ if(pb&&['kpt','aar','w3','pm','joy','ho','amo'].includes(cur))pb.insertAdjacentHTML('beforeend',fourHTML(false));
+ const ol=stage.querySelector('ol.fsteps');if(ol&&FW[cur]){const q=(FACIL_SP[cur]||[]).concat(FACIL);
+  const tips=[...stage.querySelectorAll('.lead')].find(l=>/進めるときのコツ/.test(l.textContent));const anchor=tips||ol;
+  anchor.insertAdjacentHTML('afterend',`<section class="facself"><h3>進行役のふりかえり（自分用）</h3><p class="note">終わったあとに、ひとりで考える問いです。答えは書かなくてもかまいません。うまくいかなかったことも、次の材料になります。</p><ol>${q.map(x=>`<li>${x}</li>`).join('')}</ol></section>`)}}}
+/* 理論のページ：使い方を間違えやすいところ（立場ごと）と、4つに分ける */
+{const tb=theory;theory=function(id){tb(id);const m=MISUSE[id];if(!m||stage.querySelector('.misuse'))return;
+ const html=`<section class="misuse"><h3>使い方を間違えやすいところ</h3><p class="note">どちらか一方を責めるための表ではありません。自分の立場の側から読んでみてください。</p><table><thead><tr><th>メンバーの側で</th><th>上司・経営の側で</th></tr></thead><tbody><tr><td>${m[0]}</td><td>${m[1]}</td></tr></tbody></table>${fourHTML(true)}</section>`;
+ const a=stage.querySelector('.already');if(a)a.insertAdjacentHTML('afterend',html);else stage.insertAdjacentHTML('beforeend',html)}}
+/* 考え方を読む：共通の一言 */
+{const rp=readPage;readPage=function(){rp();const n=stage.querySelector('.rdp > .note');if(n&&!stage.querySelector('.rdstance'))n.insertAdjacentHTML('afterend','<p class="note rdstance">ここにある考え方は、人や会社を採点するためのものではありません。いつもの仕事を、少し違う角度から見るためのものです。当てはまらないところがあれば、それも考える材料になります。</p>')}}
+{const css=document.createElement('style');css.textContent=`
+.apply{margin:-4px 0 16px;padding:10px 14px;border-radius:12px;background:var(--card)}.apply ul{margin:6px 0 0;padding-left:1.1em;line-height:1.7}.apply li b{margin-right:6px;font-size:13.5px;color:var(--sub)}
+details.failx{margin-top:8px}details.failx summary{cursor:pointer;font-weight:700;font-size:14.5px}details.failx p{margin:6px 0;line-height:1.7}
+.agree{font-size:13.5px;line-height:1.7;margin:8px 0 0;color:var(--sub)}.agree b{color:var(--ink)}
+details.four{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}details.four summary{cursor:pointer;font-weight:700;font-size:14.5px}details.four ol{margin:6px 0 0;padding-left:1.3em}details.four li{margin:4px 0;line-height:1.6}details.four li b{display:block}details.four li span{font-size:13.5px;color:var(--sub)}
+.facself{margin:16px 0;padding:12px 16px;border-radius:14px;border:2px dashed var(--line)}.facself h3{margin-top:0}.facself ol{padding-left:1.3em;line-height:1.8;margin:0}
+.misuse{margin:14px 0}.misuse table{border-collapse:collapse;width:100%;font-size:14.5px}.misuse th,.misuse td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6;width:50%}.misuse th{background:var(--card);font-size:13.5px}`;document.head.appendChild(css)}
+
+/* 初回体験会（20分）：経験のあとに言葉に触れる */
+FLOW.unshift({id:'f-intro20',theme:'はじめての体験会',len:20,title:'はじめての体験会（20分）',who:'部署の全員。経営・管理職・ベテランも同じ場で（4〜20人）',aim:'理論を先に覚えるのではなく、自分の経験を言葉にしてみて、次の仕事で試すことを1つ選ぶ',
+ prep:['紙とペン','アプリを開いた端末（各自のスマホでよい）'],
+ open:'今日は、何かを覚える研修ではありません。最近の仕事を思い出して話したあとに、それを考えるための言葉に少しだけ触れて、次に試すことを1つ選ぶ時間です。話したくないことは、話さなくてかまいません。',
+ blocks:[[2,'はじめに','','何かを覚える研修ではないこと、話したくないことは話さなくていいことを伝える'],[3,'ひとりで思い出す','','最近うまくいった、小さな仕事を1つ書く'],[5,'2人で話す','','何があったからうまくいったのかを、お互いに聞き合う。聞く人は助言をしない'],[5,'考え方に触れる','','アプリで「経験学習モデル」を開き、いま話したことと重なるところを探す'],[5,'次の一歩','','最初の画面の「迷ったら、3枚引いてみる」か「まず、ひとりで試す」から、気になるものを1つ選ぶ。試すかどうか、共有するかどうかは自由']],
+ close:'今日選んだ1つを、次の仕事で少しだけ試してみてください。うまくいかなかったことも、次の材料になります。'});
+FLOWFAC['f-intro20']=[['上の立場の人が、先に話しすぎる','経営や管理職も参加者の1人として、同じ時間で話すと、最初に伝えておく'],['「うまくいった仕事」が思い浮かばない','大きな成果でなくていい。「今日の段取りがうまくいった」くらいの小ささで、と例を出す'],['最後に、全員に共有を求めてしまう','選んだ1つは、共有しなくていい。試すかどうかも本人が決める']];
+
+/* はじめる前に：常に見せるのは「切り出しの一言」と「5分版」だけ。ほかは「もっと見る」に */
+{const rb=render;render=function(){rb();if(st.view!=='work'||mode!=='play')return;const pb=stage.querySelector('.prepbox');if(!pb||pb.querySelector('.prepmore'))return;
+ const keep=new Set([pb.querySelector('h3'),pb.querySelector('.kiri'),pb.querySelector('.short')]);const rest=[...pb.children].filter(c=>!keep.has(c));if(!rest.length)return;
+ const names=[];if(pb.querySelector('details.fac'))names.push('気をつけること');if(pb.querySelector('details.trouble'))names.push('止まったとき');if(pb.querySelector('p.onl'))names.push('オンライン');if(pb.querySelector('details.choose'))names.push('似たワーク');if(pb.querySelector('.agree'))names.push('決まったことの扱い');
+ const d=document.createElement('details');d.className='prepmore';d.innerHTML=`<summary>もっと見る${names.length?`（${names.join('・')}）`:''}</summary>`;rest.forEach(c=>d.appendChild(c));pb.appendChild(d);
+ const hook=[...stage.querySelectorAll('.lead.hook')][0];if(hook&&hook.tagName!=='DETAILS'){const h=hook.querySelector('b,h3');const t=h?h.textContent:'気づきの仕掛け';const dd=document.createElement('details');dd.className='lead hook hookd';dd.innerHTML=`<summary>${t}</summary>`;[...hook.childNodes].forEach(n=>{if(n!==h)dd.appendChild(n)});hook.replaceWith(dd)}}}
+{const css=document.createElement('style');css.textContent=`details.prepmore{margin-top:4px;border-top:1px solid var(--line);padding-top:8px}details.prepmore>summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--sub)}details.prepmore[open]>summary{margin-bottom:10px}details.hookd>summary{cursor:pointer;font-weight:700}`;document.head.appendChild(css)}
+
+/* 「何をする？」の分かりにくい説明を直す（数字の意味・カードの出どころ・言葉のそろえ） */
+Object.assign(WHAT,{
+ pp:'作業の手間を、全員がほかの人に見えないようにカードで出し、一斉に見せます。カードの数字（0・1・2・3・5・8・13・21）は時間ではなく、「ほかの作業と比べて、どれくらい大きいか」の目安です。最初に、みんなが知っている作業を1つ選んで「3」と決めておくと、比べやすくなります。数字がずれたら、一番大きい人と一番小さい人が理由を話します。数字を当てることより、「その人には何が見えていたか」を知ることが目的です。',
+ dp:'誰が決めるのかがはっきりしない仕事を1つ選び、上司も部下も、1〜7の数字で答えます。1は「上司が決める」、4は「上司と部下が話し合って決める」、7は「部下に任せる（報告もいらない）」で、その間に段階があります。ほかの人に見えないように選び、一斉に見せます。数字がずれていたら理由を話し、任せ方をそろえます。',
+ jcs:'照明会社の仕事を書いたカード（「施主へのヒアリング」「器具の選定」など。アプリの中にあります）を、「惹かれる」「どちらでもない」「惹かれない」の3つに分けます。分けた理由を話すと、自分が仕事のどこに惹かれるかが見えてきます。',
+ ll:'入社してから今までの「気持ちの浮き沈み」を、1本の曲線にして描きます。時期ごとに、気持ちの高さを −5（とても低い）〜 +5（とても高い）の数字で入れると、アプリが曲線を描きます。上がったとき・下がったときに何があったかを書き、話します。自分が元気になる条件や、苦しいときの乗り越え方が見えてきます。',
+ vts:'照明の写真か、実際の照明を見ながら、「何が見える？」「どこからそう思う？」を話し合います。実際の照明なら、途中で光の色や明るさを変えると、同じ場所でも見え方や感じ方が変わります。「いい感じ」というあいまいな言葉を、具体的な言葉にする練習です。',
+ close:'社内のメンバーで「運用担当」と「お客さん」に分かれ、常設照明の一日（開場から閉館まで）を演じてみます。途中で、アプリにあるハプニングのカード（「担当者が休み」など）を引きます。手順書や画面だけでは分からない「迷うところ」を見つけるための練習です。',
+ need:'2つ以上のチームが、お互いへの「お願い」を出し合います。お願いされた側は、「はい」「条件付き」「いいえ」の3色のカード（緑・黄・赤の紙など）を一斉に上げて返事をします。「条件付き」になったところに、本当に話し合うべきことがあります。',
+ bound:'1つの仕事について、「金額が大きいとき」「急ぎのとき」「経験が浅い人のとき」など、条件によって任せ方がどう変わるかを考えます。任せ方は、デリゲーション・ポーカーと同じ7段階（1：上司が決める 〜 7：部下に任せる）で表します。最後に、チームの任せ方のルール（案）をまとめます。',
+ ambiw:'今の事業やサービスを並べ、今を磨くこと（深化）と、新しく探すこと（探索）に分けます。それぞれに使っている人と時間を、ざっくりした割合（例：9対1）で書きます。そのうえで、新しく探すことが目の前の仕事に押し流されない工夫（例：月に2日の「探索の日」）と、次の半年の一手を考えます。',
+ wcafew:'4〜5人ずつテーブルに分かれて、1つの問いについて話します。時間が来たら、テーブルのホスト1人だけが残り、ほかの人は別々のテーブルに移って、前の話をつなぎます。最後は元の席に戻り、全体で、いくつものテーブルで出た話を共有します。',
+ sjun:'社員の顔と名前を書いた「人物カード」（このアプリとは別に、社内で用意します）を1人2枚ずつ配り、自分だけが見ます。お題（入社が早い順など）に合わせて、カードの人がどのあたりかを、名前を出さずにヒントだけで伝え合い、全員で一列に並べます。カードを使わず、参加者本人が並ぶ遊び方もあります。',
+ spair:'人物カード（社員の顔と名前のカード）を伏せて並べ、2枚めくって、その2人のつながりをテーブル全員で考えます。誰か1人でも言えたら、テーブル全員の得点になります。事実のつながりでも、想像のつながりでもかまいません。',
+ stsunagi:'場の真ん中に人物カード（社員の顔と名前のカード）を1枚置き、手札から、場のカードのどれかとつながりを言える人を、隣に置いていきます。全員の手札がなくなればクリアです。最後に、社内の「つながりの地図」ができます。',
+ skyori:'場の真ん中に場面カード（「施主から急な変更の連絡」など、仕事の場面を書いたカード）を置き、その場面で、手札の人物カードの人がどれくらい近くで動きそうかを、同心円の上の距離で表して置いていきます。一度置いたら動かせないので、だんだん置き場所がなくなります。考えがずれたところで止めて話します。',
+ spoker:'1人4枚の人物カード（社員の顔と名前のカード）で、4人の組み合わせの「役」をつくります。役の名前は自分でつけ、なぜその組み合わせなのかを語ります。慣れてきたら、場面カードを使って、この4人でどう進め、どう助け合うかを語り、工夫に投票します。'
+});
+{const css=document.createElement('style');css.textContent=`@media (max-width:700px){#pband{position:static!important}}`;document.head.appendChild(css)}
 
 /* タイマー */
 {let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
