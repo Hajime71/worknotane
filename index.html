@@ -35,7 +35,7 @@ header .ver{font-size:13px;opacity:.85}
 <header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
 <div><button class="home" data-home><h1>ワークのタネ</h1></button>
 <p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
-<span class="ver">版 0.33（2026-12-16）</span>
+<span class="ver">版 0.33.1（2026-12-16）</span>
 </div></header>
 
 <style>
@@ -244,7 +244,7 @@ button:disabled{opacity:.4;cursor:default}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 </style>
 <footer class="band"><div class="wrap">
-版 0.33（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+版 0.33.1（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
 </div></footer>
 
 <script>
@@ -733,7 +733,7 @@ function shareSet(box,title,get,defOff=[]){
  const off={};defOff.forEach(l=>off[l]=true);
  const draw=()=>{const it=get().filter(([,v])=>v&&String(v).trim());
   const txt=[`【${title}】${today()}`].concat(it.filter(([l])=>!off[l]).map(([l,v])=>`■ ${l}\n${v}`)).join('\n\n');
-  box.innerHTML=`<h3>共有する内容を選ぶ</h3><p class="note">チェックを外した項目は、コピーする文章に入りません。Slack、メール、Notionなど、どこにでも貼れます。</p><div class="row">${it.map(([l])=>`<label class="chk"><input type="checkbox" data-off="${esc(l)}" ${off[l]?'':'checked'}> ${esc(l)}</label>`).join('')||'<span class="note">まだ入力がありません</span>'}</div><pre class="sharepre">${esc(txt)}</pre><div class="row"><button class="go" data-cp>結果をコピー</button></div>`;
+  box.innerHTML=`<h3>共有する内容を選ぶ</h3><p class="note">チェックを外した項目は、コピーする文章に入りません。チャット、メール、Notionなど、どこにでも貼れます。</p><div class="row">${it.map(([l])=>`<label class="chk"><input type="checkbox" data-off="${esc(l)}" ${off[l]?'':'checked'}> ${esc(l)}</label>`).join('')||'<span class="note">まだ入力がありません</span>'}</div><pre class="sharepre">${esc(txt)}</pre><div class="row"><button class="go" data-cp>結果をコピー</button></div>`;
   box.querySelectorAll('[data-off]').forEach(c=>c.onchange=()=>{off[c.dataset.off]=!c.checked;draw()});
   box.querySelector('[data-cp]').onclick=e=>copy(e.target,txt);
  };
