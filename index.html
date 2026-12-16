@@ -35,7 +35,7 @@ header .ver{font-size:13px;opacity:.85}
 <header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
 <div><button class="home" data-home><h1>ワークのタネ</h1></button>
 <p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
-<span class="ver">版 0.33.1（2026-12-16）</span>
+<span class="ver">版 0.33.2（2026-12-16）</span>
 </div></header>
 
 <style>
@@ -244,7 +244,7 @@ button:disabled{opacity:.4;cursor:default}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 </style>
 <footer class="band"><div class="wrap">
-版 0.33.1（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+版 0.33.2（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
 </div></footer>
 
 <script>
@@ -2617,7 +2617,7 @@ Object.assign(SECRET,{
 const KCARDS='<div class="kcards"><div class="kc"><span class="tag">絵札（おもて）</span><div class="kph">写真か似顔絵</div><b>山田 ひかり</b><small>制御チーム</small></div><div class="kc"><span class="tag">読み札</span><ol><li>好きな色温度は2700K</li><li>休みの日は、キャンプで焚き火</li><li>制御チームで、音楽と光を合わせるのが得意</li></ol></div></div>';
 {const fb3=field;field=function(id){fb3(id);if(id!=='karuta')return;const s=stage.querySelector('.secret');if(!s)return;const cb=s.querySelector('.casebody');if(cb)cb.insertAdjacentHTML('afterbegin',KCARDS);const q=s.querySelector('.say');if(q)q.innerHTML='<b>ねらい：</b>'+SECRET.karuta.q;const l=s.querySelector('.lead b');if(l)l.textContent='カードづくりのコツ';}}
 R.karuta=()=>field('karuta');
-{const css=document.createElement('style');css.textContent=`.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:4px 0 8px}.kc{background:#fff;border:2px solid var(--ink,#222);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.kc .tag{font-size:12px;color:var(--red);font-weight:700}.kph{border:1px dashed var(--line);border-radius:6px;height:80px;display:grid;place-items:center;color:var(--sub);font-size:13px}.kc ol{margin:4px 0 0;padding-left:1.4em;line-height:1.7}`;document.head.appendChild(css)}
+{const css=document.createElement('style');css.textContent=`.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:4px 0 8px}.kc{background:var(--card);color:var(--ink);border:2px solid var(--ink,#222);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.kc .tag{font-size:12px;color:var(--red);font-weight:700}.kph{border:1px dashed var(--line);border-radius:6px;height:80px;display:grid;place-items:center;color:var(--sub);font-size:13px}.kc ol{margin:4px 0 0;padding-left:1.4em;line-height:1.7}`;document.head.appendChild(css)}
 
 Object.assign(I,{
  jtbd:{bg:'クレイトン・クリステンセンらの「ジョブ理論」では、人は商品を買うのではなく、自分の用事（ジョブ）を片づけるために商品を「雇う」と考えます。その用事を聞き出すインタビューのシートです。',use:['新しいサービスを考える前','施主の本当の要望をつかみたいとき'],why:['「何がほしいか」ではなく「何をしようとしていたか」を聞くので、言葉になっていない要望が見える','照明以外の手段（競合）が見える'],at:['過去に依頼をくれた施主に、依頼を決めたときの話を聞く'],care:['相手の答えを、こちらの提案に誘導しない','1人の話で決めつけず、何人かに聞く']},
@@ -3110,7 +3110,7 @@ st.facOpen=0;
 {const rb3=render;render=function(){rb3();if(st.view!=='work'||mode!=='play')return;const f=FAC[cur];if(!f)return;
  const html=`<details class="fac"><summary>進行役が気をつけること（${f.length}つ）</summary><dl>${f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></details>`;
  const what=stage.querySelector('.what');if(what)what.insertAdjacentHTML('afterend',html);else{const h2=stage.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html)}}}
-{const css=document.createElement('style');css.textContent=`details.fac{background:#fff7e6;border:2px solid #f0b43c;border-radius:12px;padding:10px 14px;margin:0 0 14px}details.fac summary{cursor:pointer;font-weight:700}details.fac dl{margin:8px 0 0}details.fac dt{font-weight:700;margin-top:8px}details.fac dt::before{content:'起きやすいこと：';color:#b45309;font-size:13px;display:block}details.fac dd{margin:2px 0 0;line-height:1.7}details.fac dd::before{content:'→ ';color:#b45309;font-weight:700}`;document.head.appendChild(css)}
+{const css=document.createElement('style');css.textContent=`details.fac{background:light-dark(#fff7e6,#2b2416);color:var(--ink);border:2px solid #f0b43c;border-radius:12px;padding:10px 14px;margin:0 0 14px}details.fac summary{cursor:pointer;font-weight:700}details.fac dl{margin:8px 0 0}details.fac dt{font-weight:700;margin-top:8px}details.fac dt::before{content:'起きやすいこと：';color:light-dark(#b45309,#f2b544);font-size:13px;display:block}details.fac dd{margin:2px 0 0;line-height:1.7}details.fac dd::before{content:'→ ';color:light-dark(#b45309,#f2b544);font-weight:700}`;document.head.appendChild(css)}
 /* はじめの画面に、このアプリの使い方の考え方を添える */
 {const entryBase=entry;entry=function(){entryBase();const q=stage.querySelector('.entry .q');if(q)q.insertAdjacentHTML('beforebegin',`<div class="about"><b>このアプリについて</b><p>研修、1on1、会議、ブレストなどで「どう進めよう？」と困ったときに引く、ワークと考え方の辞書です。書いてあるとおりに使う必要はありません。その場の人数、時間、雰囲気に合わせてお使いください。</p></div>`)}}
 {const css=document.createElement('style');css.textContent=`.about{background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 16px}.about b{display:block;margin-bottom:4px}.about p{margin:0;line-height:1.8}`;document.head.appendChild(css)}
@@ -3237,7 +3237,7 @@ const FLOWCOMMON=['時間が押したときは、ワークを削るより、各�
  const html=`<details class="fac"><summary>進行役が気をつけること（${ff.length+FLOWCOMMON.length}つ）</summary><dl>${ff.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="facsub">どの流れでも</p><ul>${FLOWCOMMON.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
  const what=stage.querySelector('.what');if(what)what.insertAdjacentHTML('afterend',html);
  const last=stage.querySelector('.crs > .note:last-of-type');if(last)last.insertAdjacentHTML('afterend','<p class="note">この流れの組み立て方の考え方は、理論「<button class="linkbtn" data-theory="wsdesign">ワークショップの組み立て方</button>」で読めます。</p>');}}
-{const css=document.createElement('style');css.textContent=`details.fac .facsub{font-weight:700;margin:12px 0 4px;color:#b45309;font-size:13px}details.fac ul{margin:0;padding-left:1.3em;line-height:1.7}.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--red);text-decoration:underline;font:inherit;cursor:pointer;display:inline}`;document.head.appendChild(css)}
+{const css=document.createElement('style');css.textContent=`details.fac .facsub{font-weight:700;margin:12px 0 4px;color:light-dark(#b45309,#f2b544);font-size:13px}details.fac ul{margin:0;padding-left:1.3em;line-height:1.7}.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--red);text-decoration:underline;font:inherit;cursor:pointer;display:inline}`;document.head.appendChild(css)}
 
 /* タイマー */
 {let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
