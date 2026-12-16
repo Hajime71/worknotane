@@ -35,7 +35,7 @@ header .ver{font-size:13px;opacity:.85}
 <header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
 <div><button class="home" data-home><h1>ワークのタネ</h1></button>
 <p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
-<span class="ver">版 0.46（2026-12-17）</span>
+<span class="ver">版 0.47（2026-12-17）</span>
 </div></header>
 
 <style>
@@ -244,7 +244,7 @@ button:disabled{opacity:.4;cursor:default}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 </style>
 <footer class="band"><div class="wrap">
-版 0.46（2026-12-17）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+版 0.47（2026-12-17）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
 </div></footer>
 
 <script>
@@ -455,7 +455,8 @@ const EX={
  os:{lead:'お題：冬の遊園地の入口を、もっと記憶に残る場所にする',cards:[['発想','一番目立たせたい場所を、あえて暗くしてみる']],talk:[['最初の案','ゲートをイルミネーションで明るく飾る'],['カードを引いて','ゲートの手前はあえて暗く、くぐった瞬間に光が広がる'],['さらに制約','「器具は10台まで」を引き、光が広がる演出を足元の数台に絞った']]}
 };
 let EXV=id=>{const e=EX[id];if(!e)return'';return `<details class="ex"><summary>プレー例を見る</summary><p class="note">架空の例です。</p><p><b>${e.lead}</b></p><div class="hand">${e.cards.map(([n,v])=>`<div class="c sm"><b>${v}</b><span>${n}</span></div>`).join('')}</div><ul class="talk">${e.talk.map(([w,t])=>`<li><b>${w}</b><span>${t}</span></li>`).join('')}</ul></details>`};
-const copy=(btn,text)=>{try{navigator.clipboard.writeText(text).then(()=>{btn.textContent='コピーしました'},()=>{btn.textContent='コピーできませんでした'})}catch(e){btn.textContent='コピーできませんでした'}};
+const copyFB=(btn,text)=>{btn.textContent='コピーできませんでした';const host=btn.closest('.row')||btn;let t=host.nextElementSibling;if(!t||!t.classList.contains('copyfb')){host.insertAdjacentHTML('afterend','<div class="copyfb"><p class="note">この端末では自動でコピーできませんでした。下の文を長押し（またはすべて選択）して、手でコピーしてください。</p><textarea readonly rows="6"></textarea></div>');t=host.nextElementSibling}const ta=t.querySelector('textarea');ta.value=text;try{ta.focus();ta.select()}catch(_){}};
+const copy=(btn,text)=>{if(typeof aliasT==='function')text=aliasT(text);try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw 0;navigator.clipboard.writeText(text).then(()=>{btn.textContent='コピーしました'},()=>copyFB(btn,text))}catch(e){copyFB(btn,text)}};
 
 /* 1 プランニングポーカー */
 let ppS={log:[]};
@@ -477,13 +478,13 @@ ${H('pp')}${EXV('pp')}
   $('#ppb').innerHTML=`<p class="say">お題 ${k+1}/${ts.length}：${esc(ts[k])}</p><div id="ppx"></div>`;
   secret($('#ppx'),ps,V,res=>{
    const nums=ps.map(p=>+V[res[p]].v).filter(n=>!isNaN(n));
-   const mx=Math.max(...nums),mn=Math.min(...nums);
+   const mx=Math.max(...nums),mn=Math.min(...nums),qs=ps.filter(p=>V[res[p]].v==='?').length,rs=ps.filter(p=>V[res[p]].v==='休').length;
    $('#ppx').innerHTML=`<div class="hand">${ps.map(p=>{const v=V[res[p]].v,n=+v;const h=!isNaN(n)&&mx!==mn&&(n===mx||n===mn);return `<div class="c ${h?'hi':''}"><b>${esc(v)}</b><span>${esc(p)}${h?(n===mx?'<br>いちばん大きい':'<br>いちばん小さい'):''}</span></div>`}).join('')}</div>
-<p>${nums.length<2?'数字を出した人が2人未満でした。「？」や「休」を出した人に、何が分からなかったか（何があれば数字を出せそうか）を聞いてみましょう。':mx===mn?'全員そろいました。そろった理由も一言ずつ。':'赤い枠の人から、その数字を選んだ理由を聞いてみましょう。'}</p>
+${rs?'<p class="say">「休」が出ています。まず休憩をとってから、出し直してもかまいません。</p>':''}<p>${nums.length<2?'数字を出した人が2人未満でした。「？」を出した人に、何が分かれば数字を出せそうかを聞いてみましょう。':mx===mn?(qs?'数字を出した人は、そろいました。「？」を出した人に、何が分からなかったかを聞いてみましょう。':'全員そろいました。そろった理由も一言ずつ。'):'赤い枠の人から、その数字を選んだ理由を聞いてみましょう。'}</p>
 <p><b>話し合って、チームとしての今回の見立てを1つ選んでください</b>（そろわなければ出し直します）</p>
-<div class="row">${V.slice(0,8).map(o=>`<button class="mini" data-f="${o.v}">${o.v}</button>`).join('')}<button id="ppre">出し直す</button></div>`;
+<div class="row">${V.slice(0,8).map(o=>`<button class="mini" data-f="${o.v}">${o.v}</button>`).join('')}<button id="ppre">出し直す</button><button class="mini" data-f="保留">保留して次へ</button></div>`;
    $('#ppre').onclick=()=>play(k);
-   $('#ppx').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ppS.log.push({t:ts[k],f:b.dataset.f,v:ps.map(p=>p+' '+V[res[p]].v),spread:nums.length<2?'数字は2人未満':mx===mn?'最初から一致':`最初の差 ${mn}〜${mx}`});sum();if(k+1<ts.length)play(k+1);else $('#ppb').innerHTML='<p class="say">全部のお題が終わりました。下の一覧で、最初の差が大きかったお題から振り返ってみてください。</p>'});
+   $('#ppx').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ppS.log.push({t:ts[k],f:b.dataset.f,v:ps.map(p=>p+' '+V[res[p]].v),spread:nums.length<2?'数字は2人未満':mx===mn?(qs?'数字の人は一致（？あり）':'最初から一致'):`最初の差 ${mn}〜${mx}`});sum();if(k+1<ts.length)play(k+1);else $('#ppb').innerHTML='<p class="say">全部のお題が終わりました。下の一覧で、最初の差が大きかったお題から振り返ってみてください。</p>'});
   });
  };
  $('#ppgo').onclick=()=>{ppS.log=[];sum();play(0)};
@@ -4269,7 +4270,9 @@ const TOPICIN={pp:'#ppq',mm:'#mmc',val:'#vq'};
 const topicField=()=>{for(const id of Object.keys(TOPICIN))if(cur===id)return stage.querySelector(TOPICIN[id]);const ls=[...stage.querySelectorAll('label')].find(l=>/テーマ|お題|何について/.test(l.textContent)&&l.htmlFor&&document.getElementById(l.htmlFor));return ls?document.getElementById(ls.htmlFor):null};
 const shareURL=(id,q)=>location.href.split('#')[0]+'#w='+encodeURIComponent(id)+(q?'&q='+encodeURIComponent(q):'');
 let SHARED=null;
-const readHash=()=>{const m=location.hash.match(/^#w=([^&]+)(?:&q=(.*))?$/);if(!m)return;const id=decodeURIComponent(m[1]);if(!G.find(g=>g.id===id))return;SHARED={id,q:m[2]?decodeURIComponent(m[2]):'',fresh:1};
+const dec=x=>{try{return decodeURIComponent(x)}catch(_){try{return decodeURIComponent(x.replace(/%(?![0-9a-fA-F]{2})/g,'%25'))}catch(__){return ''}}};
+const unShare=()=>{if(!SHARED)return;SHARED=null;document.body.classList.remove('recv');stage.querySelectorAll('.sharedbn').forEach(n=>n.remove())};
+const readHash=()=>{const m=location.hash.match(/^#w=([^&]+)(?:&q=(.*))?$/);if(!m){unShare();return}const id=dec(m[1]);if(!G.find(g=>g.id===id)){unShare();return}SHARED={id,q:m[2]?dec(m[2]):'',fresh:1};
  const b=document.createElement('button');b.dataset.open=id;b.hidden=true;document.body.appendChild(b);b.click();b.remove();window.scrollTo(0,0)};
 window.addEventListener('load',()=>setTimeout(readHash,0));window.addEventListener('hashchange',readHash);
 /* ---- 終わったあとの橋渡し ---- */
@@ -4293,7 +4296,7 @@ const EXPB={
 const NEXTG='次に似た場面があったら、今日いちばん意外だったことを1つ思い出してみる';
 const thName=id=>{const t=TH.find(x=>x.id===id);return t?t.name:''};
 const bridgeRows=id=>{const g=G.find(x=>x.id===id);if(EXPB[id])return EXPB[id];return(g.th||[]).filter(t=>TH.find(x=>x.id===t)&&t!=='wsdesign').slice(0,2).map(t=>{const T=TH.find(x=>x.id===t);return['今日のことを見直すなら',t,T.sum.split('。')[0].slice(0,60)+(T.sum.split('。')[0].length>60?'…':''),NEXTG]})};
-const bridgeHTML=id=>{const r=bridgeRows(id);if(!r.length)return'';return `<section class="bridge"><h3>終わったあとに</h3><p class="note">気づいたことがあれば、考え方の言葉で見直せます。答えを選ぶ必要はありません。</p><div class="brc">${r.map(([a,t,b,n])=>`<div class="bri"><p class="bra">${a}</p><p class="brb"><button class="linkbtn" data-theory="${t}">${thName(t)}</button>${b}</p><p class="brn"><span>次に、少し注目してみること</span>${n}</p></div>`).join('')}</div><p class="note">特にない・まだ分からない、でも大丈夫です。数日たってから、似た場面でふと思い出すこともあります。</p></section>`};
+const bridgeHTML=id=>{const r=bridgeRows(id);if(!r.length)return'';return `<section class="bridge"><h3>終わったあとに</h3><p class="note">気づいたことがあれば、考え方の言葉で見直せます。ここにあるのは見方の1つで、正解ではありません。当てはまるものを選ぶ必要もありません。</p><div class="brc">${r.map(([a,t,b,n])=>`<div class="bri"><p class="bra">${a}</p><p class="brb"><button class="linkbtn" data-theory="${t}">${thName(t)}</button>${b}</p><p class="brn"><span>次に、少し注目してみること</span>${n}</p></div>`).join('')}</div><p class="note">特にない・まだ分からない、でも大丈夫です。数日たってから、似た場面でふと思い出すこともあります。</p></section>`};
 /* 進行モード：言葉にする段・続きから */
 {const rs=runSteps;runSteps=id=>{const s=rs(id);const r=bridgeRows(id);if(r.length){const last=s.pop();s.push({t:'言葉にする（できれば）',m:0,d:'気づいたことがあれば、考え方の言葉で見直してみます。なくても大丈夫です',br:r},last)}return s}}
 const runMem={};
@@ -4303,13 +4306,13 @@ const runLabel=()=>{const b=stage.querySelector('#runstart');if(!b||!FW[cur])ret
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rm="close"]');if(b&&runS&&b.classList.contains('go'))runS.fin=1;const r=e.target.closest('#runreset');if(r){delete runMem[cur];runOpen(cur)}},true);
 {const rd=runDraw;runDraw=function(){rd();const el=document.getElementById('runm');if(!el||!runS)return;const s=runS.steps[runS.i];const body=el.querySelector('.rm-body');
  if(s.br&&body){body.querySelector('.rm-d').insertAdjacentHTML('afterend',`<div class="brc">${s.br.map(([a,t,b,n])=>`<div class="bri"><p class="bra">${a}</p><p class="brb"><button class="linkbtn" data-theory="${t}">${thName(t)}</button>${b}</p><p class="brn"><span>次に、少し注目してみること</span>${n}</p></div>`).join('')}</div><p class="note">理論を開くと進行モードは閉じますが、ワークのページに戻れば続きから始められます。</p>`)}
- if(runS.i===0&&body)body.insertAdjacentHTML('afterbegin','<p class="note rm-hint">時間は目安です。タイマーが終わっても、自動では進みません。飛ばす・戻る・延ばすは自由です。閉じても、このページを開いている間は続きから始められます。</p>');
+ if(runS.i===0&&body)body.insertAdjacentHTML('afterbegin','<p class="note rm-hint">時間は目安です。タイマーが終わっても、自動では進みません。飛ばす・戻る・延ばすは自由です。閉じても、このページを開いている間は同じ手順から再開できます（タイマーは最初からになります）。</p>');
  trFix(el)}}
 /* 立て直し：すぐ手を打つ前に */
 const TRNOT={'話が出ない':'深く考えているところかもしれません。少し待ってみるのも手です。','1人が話しすぎる':'大事な経験を話しているところかもしれません。','話がそれる':'本題より大事な話が出てきたのかもしれません。','時間が足りない':'意味のある話が続いているのかもしれません。','空気が重い・誰かが責められる':'重いのは、大事な問題に向き合っている印のこともあります。責める話になっていたら、上の手を。'};
 const trFix=root=>root.querySelectorAll('details.trouble').forEach(d=>{if(d.dataset.fx)return;d.dataset.fx=1;d.querySelector('summary').insertAdjacentHTML('afterend','<p class="trlead">手を打つ前に、「今、何が起きているのだろう？」と少し見てみてください。</p>');d.querySelectorAll('h4').forEach(h=>{const t=TRNOT[h.textContent.trim()];const dl=h.nextElementSibling;if(t&&dl)dl.insertAdjacentHTML('afterend',`<p class="trnot">そうではないことも：${t}</p>`)})});
 /* ---- パターン・段階の説明 ---- */
-const PATDEF='<div class="patdef"><b>遊び方のパターン</b><ul><li><b>A</b>：その場の人だけ。カードを使わず、本人が並んだり動いたりする</li><li><b>B</b>：参加者のカードだけで遊ぶ</li><li><b>C</b>：参加者以外のカードも入れる（分からないところは推測でいい）</li></ul></div>';
+const PATDEF='<div class="patdef"><b>遊び方のパターン</b><ul><li><b>A</b>：その場の人だけ。カードを使わず、本人が並んだり動いたりする</li><li><b>B</b>：参加者のカードだけで遊ぶ</li><li><b>C</b>：参加者以外のカードも入れる（分からないところは推測でいい）</li></ul><p class="note">推測で話すときは「推測です」と言って、事実と分けてください。その場にいない人の性格・能力・評価や、本人が公開していない私生活には踏み込みません。</p></div>';
 const STGDEF='<div class="patdef"><b>段階</b>（お題の深さ。1から順に進める）<ul><li><b>1</b>：部署・入社年など、事実のつながり</li><li><b>2</b>：出身地・趣味など、意外な共通点</li><li><b>3</b>：一緒にやった仕事</li><li><b>4</b>：場面カードを使って、この4人での進め方</li></ul><p class="note">ショーダウン：全員が手札を見せ合い、役の名前と、成り立つ理由を語ること。</p></div>';
 /* ---- 入力の保存についての一文 ---- */
 const SAVEN='<p class="savenote2">書いた内容は、この画面の中にだけあります。どこにも送られず、ページを閉じたり再読み込みしたりすると消えます。残したいときは「コピー」で持ち出してください。</p>';
@@ -4360,11 +4363,12 @@ const ENTRY5=['kpt','grow','scale','thanks','charter','listen'];
 /* 送る・持ち帰るパネル */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-send]');if(!b)return;const p=stage.querySelector('.sendp');if(!p)return;const k=b.dataset.send;
  if(!p.hidden&&p.dataset.k===k){p.hidden=true;return}p.dataset.k=k;p.hidden=false;const tf=topicField();const q0=tf?tf.value.split('\n').map(s=>s.trim()).filter(Boolean).join('\n'):'';const g=G.find(x=>x.id===cur);const nmv=ALIAS[cur]||g.name;
- if(k==='link'){p.innerHTML=`<label for="sdq"><b>お題</b>（任意）</label><textarea id="sdq" rows="2" placeholder="例：次の案件の段取りについて">${esc(q0)}</textarea><p class="note">リンクを開いた人には、このワークのページが、お題つきで開きます。アプリを開いている今のURLをもとに作ります。${location.protocol==='file:'?'<b>いまはファイルとして開いているため、このリンクはほかの人には開けません。公開しているURLから開いて作ってください。</b>':''}</p><pre class="sharepre" id="sdout"></pre><div class="row"><button class="go" id="sdcp">メッセージごとコピー</button><button id="sdcl">リンクだけコピー</button></div>`;
+ if(k==='link'){p.innerHTML=`<label for="sdq"><b>お題</b>（任意）</label><textarea id="sdq" rows="2" placeholder="例：次の案件の段取りについて">${esc(q0)}</textarea><p class="note">リンクを開いた人には、このワークのページが、お題つきで開きます。アプリを開いている今のURLをもとに作ります。</p><p class="note sdwarn"><b>お題はリンクの一部になります。</b>チャットや閲覧履歴に残るので、個人名・顧客名・評価などは入れないでください。受け取った人の回答は、自動では送られません。返すかどうか、どこまで返すかは、受け取った人が決めます。${location.protocol==='file:'?'<b>いまはファイルとして開いているため、このリンクはほかの人には開けません。公開しているURLから開いて作ってください。</b>':''}</p><pre class="sharepre" id="sdout"></pre><div class="row"><button class="go" id="sdcp">メッセージごとコピー</button><button id="sdcl">リンクだけコピー</button></div>`;
   const up=()=>{const q=$('#sdq').value.trim();const u=shareURL(cur,q);$('#sdout').textContent=`「${nmv}」をやってみませんか。${q?'\nお題：'+(q.includes('\n')?'\n'+q.split('\n').map(x=>'・'+x).join('\n'):q):''}\n${u}`;$('#sdout').dataset.u=u};up();$('#sdq').oninput=up;
   $('#sdcp').onclick=()=>copy($('#sdcp'),$('#sdout').textContent);$('#sdcl').onclick=()=>copy($('#sdcl'),$('#sdout').dataset.u)}
  else{const t=fillText(cur,q0);p.innerHTML=`<p class="note">アプリを開かずに、チャットやメールの返信で書いてもらうためのテキストです。宿題や事前準備にも使えます。</p><pre class="sharepre" id="fdout"></pre><div class="row"><button class="go" id="fdcp">記入用テキストをコピー</button></div>`;$('#fdout').textContent=t;$('#fdcp').onclick=()=>copy($('#fdcp'),t)}},true);
 /* ---- 名前をそろえる（コピーする文の見出し） ---- */
+var aliasT=t=>String(t).replace(/【([^】]+)】/g,(m,n)=>{const g=G.find(x=>x.name===n||offName(x)===n);return g&&ALIAS[g.id]&&!n.includes(ALIAS[g.id])?`【${ALIAS[g.id]}（${n}）】`:m});
 {try{const cb=navigator.clipboard;if(cb&&cb.writeText){const wt=cb.writeText.bind(cb);cb.writeText=t=>wt(String(t).replace(/【([^】]+)】/g,(m,n)=>{const g=G.find(x=>x.name===n||offName(x)===n);return g&&ALIAS[g.id]&&!n.includes(ALIAS[g.id])?`【${ALIAS[g.id]}（${n}）】`:m}))}}catch(_){}}
 /* ---- 似たワークの選び分け：探す画面にも ---- */
 {const rb=render;render=function(){rb();if(st.view!=='home'||st.path!=='use'||stage.querySelector('.choosebox'))return;const n=stage.querySelector('.nays');const host=n||stage.querySelector('.cards');if(!host||(st.by&&st.by!=='nay'&&st.by!=='top'))return;
@@ -4390,7 +4394,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-send]');if
 details.prepmore .flat h4,details.prepmore h4{margin:12px 0 4px;font-size:14.5px}
 .savenote2{font-size:13.5px;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
 .bridge{margin:18px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--red)}.bridge h3{margin:0 0 4px}
-.brc{display:grid;gap:10px;margin:8px 0}.bri{background:var(--card);border-radius:10px;padding:10px 12px}.bri p{margin:0;line-height:1.7}.bra{font-weight:700}.bra::before{content:'もし　';color:var(--sub);font-weight:500;font-size:13px}.brb .linkbtn{font-weight:700;margin-right:6px}.brn{margin-top:4px!important;font-size:14.5px}.brn span{display:block;font-size:12.5px;color:var(--sub);font-weight:700}
+.brc{display:grid;gap:10px;margin:8px 0}.bri{background:var(--card);border-radius:10px;padding:10px 12px}.bri p{margin:0;line-height:1.7}.bra{font-weight:700}.bra::before{content:'こんな気づきがあったなら';display:block;color:var(--sub);font-weight:700;font-size:12.5px}.brb::before{content:'こんな見方も';display:block;color:var(--sub);font-weight:700;font-size:12.5px}.brb .linkbtn{font-weight:700;margin-right:6px}.brn{margin-top:4px!important;font-size:14.5px}.brn span{display:block;font-size:12.5px;color:var(--sub);font-weight:700}
 .trlead{margin:8px 0 0;font-size:14px;color:var(--sub)}.trnot{margin:2px 0 6px;font-size:13.5px;color:var(--sub)}
 .rm-hint{margin:6px 0 0}#runm .brc .bri{font-size:16px}
 .sharedbn{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:light-dark(#fff3f3,#2a1b1b);border:2px solid var(--red)}.sharedbn p{margin:4px 0 0}
@@ -4414,12 +4418,14 @@ const recvOK=g=>g.kind==='app'&&(devKind(g)==='each'||g.modes.includes('self'));
  if(st.view!=='work')return;const g=G.find(x=>x.id===cur);if(!g)return;
  if(!recvOK(g)){const b=stage.querySelector('[data-send="link"]');if(b)b.remove();const r=stage.querySelector('.sendrow');if(r&&!r.querySelector('button'))r.remove()}
  if(document.body.classList.contains('recv')){const bn=stage.querySelector('.sharedbn');if(bn&&!bn.dataset.r){bn.dataset.r=1;
-  bn.innerHTML=`<b>送られてきたワークです</b>${SHARED.q?`<p class="rq">お題：${esc(SHARED.q).replace(/\n/g,' ／ ')}</p>`:''}<p>下の手順で進めてください。終わったら、「コピー」のボタンで結果を写して、送ってくれた人に返してください。見せたくないところは、消してから送って大丈夫です。</p><p class="note">書いた内容は、この画面の中にだけあります。どこにも送られません。</p>`;
+  bn.innerHTML=`<b>送られてきたワークです</b>${SHARED.q?`<p class="rq">お題：${esc(SHARED.q).replace(/\n/g,' ／ ')}</p>`:''}<p>下の手順で進めてください。終わったら、「コピー」のボタンで結果を写して、送ってくれた人に返してください。答えない、一部だけ返す、でも大丈夫です。見せたくないところは消してから送ってください。</p><p class="note">書いた内容は、この画面の中にだけあります。どこにも送られず、自分でコピーして送ったものだけが相手に届きます。</p>`;
   0}}}}
 document.addEventListener('click',e=>{if(e.target.closest('#recvall')){SHARED=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}const b=document.createElement('button');b.dataset.entry='';b.hidden=true;document.body.appendChild(b);b.click();b.remove();window.scrollTo(0,0)}},true);
 {const css=document.createElement('style');css.textContent=`
 body.recv #stage>.bar,body.recv #stage>.chips,body.recv .devl,body.recv .jumprow,body.recv .choose2,body.recv .apply,body.recv .prepbox,body.recv .bridge,body.recv .facself,body.recv details.origin,body.recv details.trouble,body.recv .savenote2,body.recv .sharedbn .linkbtn[data-entry],body.recv .ccnote+.ccnote{display:none!important}
 body.recv header p{display:none}.sharedbn .rq{font-size:17px;font-weight:700}.recvfoot{margin:28px 0 10px;text-align:center}`;document.head.appendChild(css)}
+
+{const css=document.createElement('style');css.textContent=`.copyfb{margin:8px 0}.copyfb textarea{width:100%;font-size:14px}.sdwarn{background:light-dark(#fff8e6,#2a2414);border-radius:8px;padding:8px 10px}`;document.head.appendChild(css)}
 
 /* タイマー */
 {let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
