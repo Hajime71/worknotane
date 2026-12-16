@@ -6,7 +6,7 @@
 <title>ワークのタネ</title>
 <meta name="claude:search" content="研修・会議・面談・セルフワークで使えるワークの道具箱の試作。使い方、トピック、形式、理論から探せる。カードを使ったワークショップ手法6種を1画面で試せる。プランニングポーカー、デリゲーション・ポーカー、ムービング・モチベーターズ、数字並べ（ito風）、価値観カード、発想・制約カードを、端末を回しながら遊べる。各手法の背景、使われる場面、効く理由、注意点の説明と架空のプレー例があり、1on1用の共有カードやデリゲーション・ボードも作れる。赤と白のカードテーブル風の画面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#2b2b2b,#ececec);--sub:light-dark(#6b6b6b,#a8a8a8);--red:#cb1d2b;--card:light-dark(#ffffff,#222);--line:light-dark(#e3e0dc,#3a3a3a);--table:light-dark(#f4f1ec,#1d1d1d);--amber:#f2b544}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,7 +35,7 @@ header .ver{font-size:13px;opacity:.85}
 <header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
 <div><button class="home" data-home><h1>ワークのタネ</h1></button>
 <p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
-<span class="ver">版 0.33.2（2026-12-16）</span>
+<span class="ver">版 0.38.1（2026-12-16）</span>
 </div></header>
 
 <style>
@@ -244,7 +244,7 @@ button:disabled{opacity:.4;cursor:default}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 </style>
 <footer class="band"><div class="wrap">
-版 0.33.2（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+版 0.38.1（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
 </div></footer>
 
 <script>
@@ -454,7 +454,7 @@ const EX={
  val:{lead:'テーマ：チームで成果を出すために、自分が大事にしたいこと',cards:[['1','信頼'],['2','丁寧さ'],['3','学び'],['4','挑戦'],['5','協力']],talk:[['Aさん','信頼が一番。現場では任せ合えないと回らないから'],['手放した言葉','スピード'],['Aさん','本当は大事だけど、急ぐと現場で事故が起きるので5つから外した'],['周りから','「スピード」を残した人と話すと、同じ現場でも見え方が違うと分かった']]},
  os:{lead:'お題：冬の遊園地の入口を、もっと記憶に残る場所にする',cards:[['発想','一番目立たせたい場所を、あえて暗くしてみる']],talk:[['最初の案','ゲートをイルミネーションで明るく飾る'],['カードを引いて','ゲートの手前はあえて暗く、くぐった瞬間に光が広がる'],['さらに制約','「器具は10台まで」を引き、光が広がる演出を足元の数台に絞った']]}
 };
-const EXV=id=>{const e=EX[id];if(!e)return'';return `<details class="ex"><summary>プレー例を見る</summary><p class="note">架空の例です。</p><p><b>${e.lead}</b></p><div class="hand">${e.cards.map(([n,v])=>`<div class="c sm"><b>${v}</b><span>${n}</span></div>`).join('')}</div><ul class="talk">${e.talk.map(([w,t])=>`<li><b>${w}</b><span>${t}</span></li>`).join('')}</ul></details>`};
+let EXV=id=>{const e=EX[id];if(!e)return'';return `<details class="ex"><summary>プレー例を見る</summary><p class="note">架空の例です。</p><p><b>${e.lead}</b></p><div class="hand">${e.cards.map(([n,v])=>`<div class="c sm"><b>${v}</b><span>${n}</span></div>`).join('')}</div><ul class="talk">${e.talk.map(([w,t])=>`<li><b>${w}</b><span>${t}</span></li>`).join('')}</ul></details>`};
 const copy=(btn,text)=>{try{navigator.clipboard.writeText(text).then(()=>{btn.textContent='コピーしました'},()=>{btn.textContent='コピーできませんでした'})}catch(e){btn.textContent='コピーできませんでした'}};
 
 /* 1 プランニングポーカー */
@@ -1028,13 +1028,13 @@ ${sec(2,'曲線を見る',0,'<div id="llfig" class="fig"></div>')}
 ${sec(3,'気づいたことを書く',10,ta('llhi','高いときに共通していること',llS.hi,'例：任されて、自分で決められたとき',2)+ta('lllo','低いときに支えになったもの',llS.lo,'例：同期に話を聞いてもらえた',2)+ta('llnx','これからに生かしたいこと',llS.nx,'',2))}
 <section class="blk share" id="llsh"></section><div class="row"><button id="llrs">入力を消して最初から</button></div>`;
  const rows=()=>{$('#llrows').innerHTML=llS.rows.map((r,i)=>`<div class="llrow"><input type="text" aria-label="時期" data-ll="${i}" data-c="0" value="${esc(r[0])}" placeholder="時期"><input type="number" min="-5" max="5" aria-label="気持ち" data-ll="${i}" data-c="1" value="${esc(r[1])}"><input type="text" aria-label="出来事" data-ll="${i}" data-c="2" value="${esc(r[2])}" placeholder="出来事"><button class="mini" data-lldel="${i}" aria-label="この行を消す">×</button></div>`).join('')};
- const fig=()=>{const r=llS.rows.filter(x=>x[0]||x[2]);const W=640,Hh=260,pad=36,n=r.length;if(!n){$('#llfig').innerHTML='<p class="note">出来事を書き足すと、曲線が描かれます。</p>';return}
-  const X=i=>pad+(n===1?(W-2*pad)/2:i*(W-2*pad)/(n-1)),Y=v=>Hh/2-Math.max(-5,Math.min(5,+v||0))*(Hh/2-pad)/5;
-  const pts=r.map((x,i)=>`${X(i)},${Y(x[1])}`).join(' ');
-  $('#llfig').innerHTML=`<svg viewBox="0 0 ${W} ${Hh+40}" role="img" aria-label="ライフラインの曲線"><line x1="${pad}" x2="${W-pad}" y1="${Hh/2}" y2="${Hh/2}" stroke="var(--line)" stroke-width="2"/><text x="6" y="${pad}" font-size="12" fill="var(--sub)">+5</text><text x="6" y="${Hh-pad+4}" font-size="12" fill="var(--sub)">−5</text><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3"/>${r.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[1])}" r="6" fill="var(--red)"/><text x="${X(i)}" y="${Hh+22}" font-size="12" text-anchor="middle" fill="var(--ink)">${esc(x[0]).slice(0,8)}</text>`).join('')}</svg>`};
- const sh=shareSet($('#llsh'),'ライフラインチャート',()=>[['時期と出来事',llS.rows.filter(x=>x[0]||x[2]).map(x=>`- ${x[0]}（${x[1]}）${x[2]}`).join('\n')],['高いときに共通していること',llS.hi],['低いときに支えになったもの',llS.lo],['これからに生かしたいこと',llS.nx]],['時期と出来事']);
+ const fig=()=>{const r=llS.rows.map((x,i)=>[x[0]||`${i+1}行目`,x[1],x[2]]);const W=640,Hh=260,pad=36,n=r.length;if(!n){$('#llfig').innerHTML='<p class="note">「行を足す」を押すと、曲線が描かれます。</p>';return}
+  const px=70,X=i=>px+(n===1?(W-2*px)/2:i*(W-2*px)/(n-1)),Y=v=>Hh/2-Math.max(-5,Math.min(5,+v||0))*(Hh/2-pad)/5;
+  const P=r.map((x,i)=>[X(i),Y(x[1])]),cy=v=>Math.max(pad-12,Math.min(Hh-pad+12,v));let pts=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;pts+=` C${p1[0]+(p2[0]-p0[0])/6},${cy(p1[1]+(p2[1]-p0[1])/6)} ${p2[0]-(p3[0]-p1[0])/6},${cy(p2[1]-(p3[1]-p1[1])/6)} ${p2[0]},${p2[1]}`}
+  $('#llfig').innerHTML=`<svg viewBox="0 0 ${W} ${Hh+48}" role="img" aria-label="ライフラインの曲線"><line x1="${pad}" x2="${W-pad}" y1="${Hh/2}" y2="${Hh/2}" stroke="var(--line)" stroke-width="2"/><text x="4" y="${pad+6}" font-size="20" fill="var(--sub)">+5</text><text x="4" y="${Hh-pad+6}" font-size="20" fill="var(--sub)">−5</text><path d="${pts}" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>${r.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[1])}" r="8" fill="var(--red)"/><text x="${X(i)}" y="${Y(x[1])+(+x[1]>=0?-16:30)}" font-size="20" font-weight="700" text-anchor="middle" fill="var(--red)">${(+x[1]>0?"+":"")+(+x[1]||0)}</text><text x="${X(i)}" y="${Hh+30}" font-size="${n>6?16:20}" text-anchor="middle" fill="var(--ink)">${esc(x[0]).slice(0,n>6?5:7)}</text>`).join('')}</svg>`};
+ const sh=shareSet($('#llsh'),'ライフラインチャート',()=>[['時期と出来事',llS.rows.filter(x=>x[0]||x[2]||(+x[1]||0)!==0).map((x,i)=>`- ${x[0]||'（時期なし）'}（${(+x[1]>0?'+':'')+(+x[1]||0)}）${x[2]}`).join('\n')],['高いときに共通していること',llS.hi],['低いときに支えになったもの',llS.lo],['これからに生かしたいこと',llS.nx]],['時期と出来事']);
  stage.oninput=e=>{const d=e.target.dataset;if(d.ll!==undefined){llS.rows[d.ll][d.c]=e.target.value;fig()}if(e.target.id==='llhi')llS.hi=e.target.value;if(e.target.id==='lllo')llS.lo=e.target.value;if(e.target.id==='llnx')llS.nx=e.target.value;sh()};
- stage.onclick=e=>{const d=e.target.closest('[data-lldel]');if(d){llS.rows.splice(+d.dataset.lldel,1);rows();fig();sh()}if(e.target.closest('#lladd')){llS.rows.push(['','0','']);rows();fig()}if(e.target.closest('#llrs')){llS={rows:[]};R.ll()}};
+ stage.onclick=e=>{const d=e.target.closest('[data-lldel]');if(d){llS.rows.splice(+d.dataset.lldel,1);rows();fig();sh()}if(e.target.closest('#lladd')){llS.rows.push(['','0','']);rows();fig();sh();const ins=$('#llrows').querySelectorAll('.llrow');const last=ins[ins.length-1];if(last)last.querySelector('input').focus()}if(e.target.closest('#llrs')){llS={rows:[]};R.ll()}};
  rows();fig();sh();
 };
 /* 実地ワーク追加 */
@@ -3238,6 +3238,539 @@ const FLOWCOMMON=['時間が押したときは、ワークを削るより、各�
  const what=stage.querySelector('.what');if(what)what.insertAdjacentHTML('afterend',html);
  const last=stage.querySelector('.crs > .note:last-of-type');if(last)last.insertAdjacentHTML('afterend','<p class="note">この流れの組み立て方の考え方は、理論「<button class="linkbtn" data-theory="wsdesign">ワークショップの組み立て方</button>」で読めます。</p>');}}
 {const css=document.createElement('style');css.textContent=`details.fac .facsub{font-weight:700;margin:12px 0 4px;color:light-dark(#b45309,#f2b544);font-size:13px}details.fac ul{margin:0;padding-left:1.3em;line-height:1.7}.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--red);text-decoration:underline;font:inherit;cursor:pointer;display:inline}`;document.head.appendChild(css)}
+
+/* ===== v0.34：プレー例に図を入れる（試作3本） ===== */
+const pcard=(x,y,w,h,t,s,cls='')=>`<g class="${cls}"><rect class="cd" x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/><text class="t1" x="${x+w/2}" y="${y+(s?h/2-2:h/2+5)}">${t}</text>${s?`<text class="t2" x="${x+w/2}" y="${y+h/2+13}">${s}</text>`:''}</g>`;
+const PFIG={
+ map:`<svg viewBox="0 0 360 250" role="img" aria-label="社内地図の記入例">
+ <rect class="paper" x="4" y="4" width="352" height="242" rx="10"/>
+ <text class="lab" x="16" y="24">誰に聞けばいい？ 社内地図（記入例）</text>
+ <line class="ln" x1="180" y1="132" x2="70" y2="70"/><line class="ln" x1="180" y1="132" x2="290" y2="70"/><line class="ln" x1="180" y1="132" x2="70" y2="200"/><line class="ln" x1="180" y1="132" x2="290" y2="200"/>
+ <circle class="me" cx="180" cy="132" r="30"/><text class="t1 w" x="180" y="137">わたし</text>
+ ${pcard(18,48,104,44,'器具の在庫','→ 倉庫の担当')}
+ ${pcard(238,48,104,44,'図面の場所','→ 設計の先輩')}
+ ${pcard(18,178,104,44,'経費の出し方','→ 総務')}
+ ${pcard(238,178,104,44,'現場の集合','→ 現場リーダー')}
+ <g class="memo"><rect x="132" y="186" width="96" height="40" rx="4"/><text class="t2" x="180" y="202">聞く前に見る：</text><text class="t2" x="180" y="217">共有フォルダ</text></g>
+ <g class="red"><path class="pen" d="M20 98 q46 10 96 0"/><text class="t2 r" x="70" y="114">先輩が書き足した</text></g>
+ </svg>`,
+ skyori:`<svg viewBox="0 0 360 270" role="img" aria-label="距離で置くの配置例">
+ <circle class="ring" cx="180" cy="140" r="122"/><circle class="ring" cx="180" cy="140" r="84"/><circle class="ring" cx="180" cy="140" r="46"/>
+ <text class="lab" x="12" y="20">真ん中に置くのは「場面」</text>
+ ${pcard(130,120,100,40,'場面カード','初めての施主プレゼン','scene')}
+ ${pcard(150,64,64,30,'営業 H','')}
+ ${pcard(258,118,64,30,'制御 I','')}
+ ${pcard(50,206,64,30,'設計 J','')}
+ ${pcard(26,96,64,30,'倉庫 K','')}
+ <text class="t2" x="182" y="58">「最初に話すのはHさん」</text>
+ <g class="red"><text class="t2 r" x="290" y="168">内側か外側か</text><text class="t2 r" x="290" y="182">迷った1枚</text></g>
+ <g class="pin"><circle cx="58" cy="96" r="5"/><circle cx="182" cy="64" r="5"/><circle cx="290" cy="118" r="5"/><circle cx="82" cy="206" r="5"/></g>
+ <text class="t2" x="180" y="266">● 一度置いたら動かせない</text>
+ </svg>`,
+ stsunagi:`<svg viewBox="0 0 360 250" role="img" aria-label="つなぎ並べの地図の例">
+ <text class="lab" x="12" y="20">置くたびに広がる「つながりの地図」</text>
+ <line class="ln" x1="180" y1="125" x2="80" y2="70"/><line class="ln" x1="180" y1="125" x2="285" y2="70"/><line class="ln" x1="80" y1="70" x2="60" y2="190"/><line class="ln" x1="285" y1="70" x2="300" y2="190"/><line class="ln bridge" x1="60" y1="190" x2="300" y2="190"/>
+ ${pcard(140,108,80,34,'制御 D','真ん中','scene')}
+ ${pcard(40,54,80,34,'施工 E','')}
+ ${pcard(245,54,80,34,'総務 L','')}
+ ${pcard(20,174,80,34,'営業 F','')}
+ ${pcard(260,174,80,34,'倉庫 G','')}
+ <g class="memo"><rect x="96" y="80" width="62" height="20" rx="3"/><text class="t2" x="127" y="94">夜間の立会い</text></g>
+ <g class="memo"><rect x="210" y="80" width="62" height="20" rx="3"/><text class="t2" x="241" y="94">社内勉強会</text></g>
+ <g class="memo br"><rect x="140" y="180" width="80" height="22" rx="3"/><text class="t2" x="180" y="195">釣り仲間</text></g>
+ <text class="t2 r" x="180" y="226">遠い部署をつなぐ「橋渡し」</text>
+ </svg>`
+};
+{const exBase=EXV;EXV=id=>{const h=exBase(id);if(!PFIG[id]||!h)return h;return h.replace(/(<p><b>[\s\S]*?<\/b><\/p>)/,`$1<figure class="fig">${PFIG[id]}</figure>`)}}
+{const css=document.createElement('style');css.textContent=`
+figure.fig{margin:8px 0 12px;max-width:480px}figure.fig svg{width:100%;height:auto;display:block}
+.fig .paper{fill:light-dark(#fbf8f2,#1c1c1c);stroke:var(--line);stroke-width:1.5}
+.fig .cd{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.fig .scene .cd{fill:light-dark(#fff1f1,#3a1c1e);stroke:var(--red);stroke-width:2}
+.fig .t1{fill:var(--ink);font-size:12px;font-weight:700;text-anchor:middle}
+.fig .t2{fill:var(--sub);font-size:10px;text-anchor:middle}
+.fig .t2.r,.fig .red .t2{fill:var(--red);font-weight:700}
+.fig .lab{fill:var(--ink);font-size:12px;font-weight:700}
+.fig .ln{stroke:var(--sub);stroke-width:1.5}.fig .ln.bridge{stroke:var(--red);stroke-width:3;stroke-dasharray:6 4}
+.fig .me{fill:var(--red)}.fig .t1.w{fill:#fff}
+.fig .memo rect{fill:light-dark(#fff3b0,#5a5020);stroke:none}.fig .memo .t2{fill:light-dark(#5a4a00,#f6e9a6)}
+.fig .memo.br rect{fill:light-dark(#ffd8d8,#5a2a2a)}
+.fig .pen{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.fig .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.fig .pin circle{fill:var(--red)}`;document.head.appendChild(css)}
+
+/* v0.35 プレー例の図（シートは実物っぽい版、ゲーム・体験型は人がいる版） */
+const ILL=(()=>{
+const F=`font-family="'Klee One','Zen Kaku Gothic New',cursive"`;
+const T=(x,y,s,o={})=>{const fs=o.fs||12,lh=o.lh||fs*1.4,L=Array.isArray(s)?s:[s];return `<text x="${x}" y="${y}" font-size="${fs}" font-weight="${o.w||600}" fill="${o.c||'#222'}" text-anchor="${o.a||'middle'}" ${F}${o.rot?` transform="rotate(${o.rot} ${x} ${y})"`:''}${o.deco?` text-decoration="${o.deco}"`:''}>${L.map((t,i)=>`<tspan x="${x}" dy="${i?lh:0}">${t}</tspan>`).join('')}</text>`};
+const R=(r,x,y,s)=>r?`<g transform="rotate(${r} ${x} ${y})">${s}</g>`:s;
+const wood=()=>`<rect width="420" height="300" fill="#9c6b3f"/><rect width="420" height="300" filter="url(#il-wood)" opacity=".5"/>`;
+const room=(wall='#eef1f4',floor='#d9dee4',fy=236)=>`<rect width="420" height="300" fill="${wall}"/><rect y="${fy}" width="420" height="${300-fy}" fill="${floor}"/>`;
+const floorTop=(c='#e9e4da')=>`<rect width="420" height="300" fill="${c}"/>`;
+const table=(x,y,w,h)=>`<g filter="url(#il-sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#9c6b3f"/></g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" filter="url(#il-wood)" opacity=".45"/>`;
+const paper=(x,y,w,h,o={})=>R(o.rot,x+w/2,y+h/2,`<g filter="url(#il-sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${o.fill||'#fbf8f0'}"/></g>${o.rule?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#il-rule)" opacity=".8"/>`:''}${o.margin?`<line x1="${x+o.margin}" y1="${y}" x2="${x+o.margin}" y2="${y+h}" stroke="#e8a0a0" stroke-width="1.2"/>`:''}`);
+const sticky=(x,y,w,h,col,lines,o={})=>{const top={'#ffe873':'#f5d94e','#ffc2d1':'#f5a8bb','#bfe3ff':'#a3d2f5','#c8f0c0':'#aee0a4','#ffd8a8':'#f7c48a'}[col]||col;const fs=o.fs||9.5,n=lines.length;return R(o.rot,x+w/2,y+h/2,`<g filter="url(#il-soft)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}"/></g><rect x="${x}" y="${y}" width="${w}" height="6" fill="${top}"/>${T(x+w/2,y+h/2+3-(n-1)*fs*.7+fs*.35,lines,{fs,c:o.c||'#3a3000'})}`)};
+const face=(x,y,s=1,c='#c9b8a6')=>`<circle cx="${x}" cy="${y-6*s}" r="${7*s}" fill="${c}"/><path d="M${x-11*s} ${y+10*s} q${11*s} ${-12*s} ${22*s} 0" fill="${c}"/>`;
+const card=(x,y,w,h,o={})=>R(o.rot,x+w/2,y+h/2,`<g filter="url(#${o.lift?'il-sh':'il-soft'})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${o.fill||'#fff'}" stroke="${o.stroke||'#bbb'}" stroke-width="${o.sw||.8}"/></g>${o.face?face(x+w/2,y+h*.42,Math.min(w,h)/48):''}${o.lines?T(x+w/2,o.face?y+h-5:y+h/2+(o.fs||9)*.35-(o.lines.length-1)*(o.fs||9)*.7,o.lines,{fs:o.fs||9,c:o.tc||'#222'}):''}`);
+const pin=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="url(#il-pin)" filter="url(#il-soft)"/>`;
+/* 上から見た人（腕は+y方向＝机のほう） */
+const top=(x,y,r,shirt,hair,o={})=>{const s=o.s||1,re=o.reach||0;return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-26 10 q6 16 16 ${28}" stroke="${shirt}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M26 10 q${re?-2:-4} ${re?8:14} ${re?-4:-10} ${26+re}" stroke="${shirt}" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="4" rx="34" ry="16" fill="${shirt}" filter="url(#il-soft)"/><circle cx="0" cy="-4" r="14" fill="${hair}"/></g>`};
+/* 正面から見た人（b＝足もと／座面の高さ） */
+const HAIR={s:'M-21 -122 q21 -30 42 0 q-4 -14 -21 -15 q-17 1 -21 15z',l:'M-23 -110 q-2 -38 23 -38 q25 0 23 38 l0 18 q-6 -10 -6 -24 q-17 -10 -34 0 q0 14 -6 24z',b:'M-22 -116 q22 -36 44 0 q0 -22 -22 -24 q-22 2 -22 24z'};
+const side=(x,b,o={})=>{const s=o.s||1,sh=o.shirt||'#3d5a80',hr=o.hair||'#3b3b3b',sk=o.skin||'#e9c9a8',fl=o.flip?-1:1;let arm='';
+ const A=d=>`<path d="${d}" stroke="${sh}" stroke-width="11" fill="none" stroke-linecap="round"/>`;
+ if(o.arm==='hold')arm=A('M-24 -64 q2 26 16 32')+A('M24 -64 q-2 26 -16 32')+`<rect x="-15" y="-52" width="30" height="38" rx="3" fill="${o.cardFill||'#fff'}" stroke="${o.cardStroke||'#c0392b'}" stroke-width="1.6"/>${o.cardText?`<text x="0" y="-27" font-size="18" font-weight="600" text-anchor="middle" fill="${o.cardStroke||'#c0392b'}" ${F}>${o.cardText}</text>`:''}`;
+ if(o.arm==='point')arm=A('M24 -66 l46 -28');
+ if(o.arm==='up')arm=A('M24 -66 q18 -26 22 -58');
+ if(o.arm==='phone')arm=A('M22 -66 q20 -10 14 -46')+`<rect x="28" y="-128" width="13" height="20" rx="2" fill="#222"/><rect x="30" y="-126" width="9" height="15" fill="#9fd3ff"/>`;
+ if(o.arm==='desk')arm=A('M24 -64 q14 24 34 30')+A('M-24 -64 q-14 24 -34 30');
+ if(o.arm==='clip')arm=A('M-24 -64 q2 26 14 30')+A('M24 -64 q-2 22 -12 30')+`<rect x="-18" y="-60" width="34" height="44" rx="2" fill="#fff" stroke="#999"/><rect x="-6" y="-63" width="10" height="5" fill="#888"/><line x1="-12" y1="-48" x2="10" y2="-48" stroke="#aaa"/><line x1="-12" y1="-40" x2="10" y2="-40" stroke="#aaa"/><line x1="-12" y1="-32" x2="4" y2="-32" stroke="#aaa"/>`;
+ return `<g transform="translate(${x} ${b}) scale(${s*fl} ${s})">${o.back?arm:''}<path d="M-36 0 q4 -76 36 -82 q32 6 36 82z" fill="${sh}"/><circle cx="0" cy="-118" r="20" fill="${sk}"/><path d="${HAIR[o.hs||'s']}" fill="${hr}"/>${o.back?'':arm}</g>`};
+const bubble=(x,y,w,lines,tx,ty,o={})=>{const fs=o.fs||10.5,h=lines.length*fs*1.4+12;let tail;const below=ty>y+h,bx=Math.max(x+16,Math.min(tx,x+w-16)),ey=below?y+h-1:y+1;
+ if(o.think){const mx=(bx+tx)/2,my=(ey+ty)/2;tail=`<circle cx="${mx}" cy="${my}" r="4" fill="#fff"/><circle cx="${tx+(mx-tx)*.4}" cy="${ty+(my-ty)*.4}" r="2.6" fill="#fff"/>`}
+ else tail=`<path d="M${bx-7} ${ey} L${bx+7} ${ey} L${tx} ${ty}z" fill="#fff"/>`;
+ return `<g filter="url(#il-soft)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.think?h/2.2:8}" fill="#fff"/>${tail}</g>${T(x+w/2,y+6+fs,lines,{fs,c:o.c||'#222'})}`};
+const arrow=(x1,y1,x2,y2,c='#d62828',w=2)=>{const a=Math.atan2(y2-y1,x2-x1),L=8;return `<g stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"><path d="M${x1} ${y1} L${x2} ${y2}"/><path d="M${x2-L*Math.cos(a-.45)} ${y2-L*Math.sin(a-.45)} L${x2} ${y2} L${x2-L*Math.cos(a+.45)} ${y2-L*Math.sin(a+.45)}"/></g>`};
+const pen=(x,y,r)=>R(r,x,y,`<g filter="url(#il-soft)"><rect x="${x}" y="${y}" width="104" height="9" rx="4" fill="#1f2d52"/><rect x="${x}" y="${y}" width="22" height="9" rx="3" fill="#c9ccd6"/><polygon points="${x+104},${y} ${x+116},${y+4.5} ${x+104},${y+9}" fill="#c9ccd6"/></g>`);
+const svg=(cap,body)=>`<svg class="ill" viewBox="0 0 420 300" role="img" aria-label="${cap}">${body}</svg><figcaption>${cap}</figcaption>`;
+const DEFS=`<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<filter id="il-sh" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.4" flood-opacity=".3"/></filter>
+<filter id="il-soft" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="1" dy="2" stdDeviation="1.4" flood-opacity=".25"/></filter>
+<filter id="il-rough" filterUnits="userSpaceOnUse" x="-50" y="-50" width="560" height="420"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<filter id="il-wood" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .2" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .22  0 0 0 0 1"/></filter>
+<pattern id="il-rule" width="420" height="22" patternUnits="userSpaceOnUse"><line x1="0" y1="21" x2="420" y2="21" stroke="#c9d8e8" stroke-width="1"/></pattern>
+<radialGradient id="il-pin" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a80"/><stop offset=".5" stop-color="#d62828"/><stop offset="1" stop-color="#7a0f0f"/></radialGradient>
+<linearGradient id="il-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1630"/><stop offset="1" stop-color="#2d3558"/></linearGradient>
+<radialGradient id="il-warm" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e59a3c" stop-opacity=".55"/><stop offset="1" stop-color="#e59a3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="il-lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+</defs></svg>`;
+const INK='#1d2b4a',RED='#d62828';
+const rough=s=>`<g filter="url(#il-rough)">${s}</g>`;
+const P={};
+
+/* ── 実物っぽい版 ── */
+P.map=svg('入社2週目の新人が書いた地図。先輩が赤で書き足しています',wood()+paper(32,14,356,272,{rot:-1.5,rule:1,margin:36})+R(-1.5,210,150,
+ T(76,40,'誰に聞けばいい？ 社内地図',{fs:14,c:INK,a:'start'})+
+ rough(`<g stroke="${INK}" stroke-width="1.6" fill="none"><line x1="215" y1="150" x2="134" y2="93"/><line x1="215" y1="150" x2="314" y2="93"/><line x1="215" y1="150" x2="134" y2="249"/><line x1="215" y1="150" x2="314" y2="249"/></g><g stroke="${INK}" stroke-width="1.6" fill="#fbf8f0"><rect x="80" y="70" width="108" height="46" rx="6"/><rect x="260" y="70" width="108" height="46" rx="6"/><rect x="80" y="226" width="108" height="46" rx="6"/><rect x="260" y="226" width="108" height="46" rx="6"/><circle cx="215" cy="150" r="26" stroke="#c0392b" stroke-width="2.2"/></g>`)+
+ T(215,155,'わたし',{fs:14,c:'#c0392b'})+T(134,90,'器具の在庫',{fs:13,c:INK})+T(134,108,'→ 上司',{fs:11,c:INK})+`<path d="M116 104 l38 -2" stroke="${RED}" stroke-width="2" stroke-linecap="round"/>`+T(78,134,'倉庫の担当が早いよ！',{fs:11,c:RED,a:'start'})+
+ T(314,90,'図面の場所',{fs:13,c:INK})+T(314,108,'→ 設計の先輩',{fs:11,c:INK})+T(134,246,'経費の出し方',{fs:13,c:INK})+T(134,264,'→ 総務',{fs:11,c:INK})+T(314,246,'現場の集合',{fs:13,c:INK})+T(314,264,'→ 現場リーダー',{fs:11,c:INK}))+
+ sticky(188,188,66,48,'#ffe873',['聞く前に見る','共有フォルダ'],{rot:4})+pen(310,34,-28));
+
+P.wcm=svg('入社2年目のひとりワーク。3つの円が重なるところに、次にやることを書きます',wood()+paper(46,12,330,276,{rot:-1})+R(-1,210,150,
+ T(80,40,'Must → Can → Will',{fs:14,c:INK,a:'start'})+
+ rough(`<g fill="none" stroke-width="1.8"><circle cx="164" cy="134" r="64" stroke="#2a4d8f"/><circle cx="256" cy="134" r="64" stroke="#2f7d4f"/><circle cx="210" cy="204" r="64" stroke="#b5651d"/></g>`)+
+ T(134,108,'Must',{fs:15,c:'#2a4d8f'})+T(134,126,['担当案件の','進行管理'],{fs:10.5,c:INK})+
+ T(286,108,'Can',{fs:15,c:'#2f7d4f'})+T(286,126,['図面の','読み取り'],{fs:10.5,c:INK})+
+ T(210,228,'Will',{fs:15,c:'#b5651d'})+T(210,244,['演出の','プログラミング'],{fs:10,c:INK})+
+ rough(`<circle cx="210" cy="158" r="16" fill="none" stroke="${RED}" stroke-width="2"/>`)+arrow(118,226,196,168,RED,1.8)+T(100,234,['重なり：','演出の確認を','自分が担当'],{fs:10,c:RED,lh:14}))+
+ sticky(312,206,82,58,'#ffe873',['次の一歩','打ち合わせに','同席させてもらう'],{rot:5,fs:9})+pen(296,26,-24));
+
+P.kpt=svg('小さなライトアップ案件のあと、4人・20分で書いたKPT',`<rect width="420" height="300" fill="#e6e3dc"/><g filter="url(#il-sh)"><rect x="20" y="12" width="380" height="250" rx="4" fill="#fdfdfb" stroke="#b9bec6" stroke-width="7"/></g><rect x="40" y="262" width="340" height="10" rx="2" fill="#aab0b8"/>`+
+ rough(`<g stroke="#2a4d8f" stroke-width="2.4" fill="none"><line x1="210" y1="26" x2="210" y2="250"/><line x1="28" y1="140" x2="210" y2="140"/></g>`)+
+ T(38,46,'Keep',{fs:17,c:'#2a4d8f',a:'start'})+T(38,162,'Problem',{fs:17,c:'#2a4d8f',a:'start'})+T(222,46,'Try',{fs:17,c:'#2a4d8f',a:'start'})+
+ sticky(40,58,76,50,'#ffe873',['事前の','現地確認'],{rot:-3})+sticky(124,62,78,58,'#ffe873',['電源の位置の','ずれに','早く気づけた'],{rot:2,fs:8.5})+
+ sticky(40,174,80,52,'#ffc2d1',['操作説明の','準備が当日に'],{rot:2})+sticky(128,178,74,50,'#ffc2d1',['施主を','待たせた'],{rot:-3})+
+ sticky(232,60,110,56,'#bfe3ff',['操作説明の資料を','前日までに','施主へ送る'],{rot:-1.5,fs:9.5})+
+ arrow(196,206,238,128,RED,2.2)+T(236,168,['次回の最初に','「前日に送れたか」','を読み返す'],{fs:10.5,c:RED,a:'start'})+
+ `<g transform="rotate(-4 330 266)" filter="url(#il-soft)"><rect x="290" y="261" width="78" height="10" rx="4" fill="#2a4d8f"/><rect x="352" y="261" width="18" height="10" rx="3" fill="#ddd"/></g>`);
+
+P.kj=svg('施主ヒアリングの声（付箋）を、似たもので集めて名前をつけたところ',wood()+paper(12,10,396,280,{fill:'#fbfaf5',rot:.4})+
+ rough(`<g fill="none" stroke="#555" stroke-width="1.5"><rect x="22" y="40" width="190" height="96" rx="24"/><rect x="226" y="40" width="176" height="96" rx="24"/><rect x="22" y="206" width="190" height="78" rx="24"/></g>`)+
+ card(46,28,142,20,{lines:['季節ごとに変わってほしい'],fs:10.5,stroke:RED,sw:1.6,tc:RED})+card(250,28,128,20,{lines:['操作は簡単にしたい'],fs:10.5,stroke:RED,sw:1.6,tc:RED})+card(40,196,124,20,{lines:['夜遅くは控えめに'],fs:10.5,stroke:RED,sw:1.6,tc:RED})+
+ sticky(34,64,52,40,'#ffe873',['春は','桜色に'],{rot:-4,fs:9})+sticky(94,70,52,40,'#ffe873',['冬は','温かい色'],{rot:3,fs:9})+sticky(152,62,52,40,'#ffe873',['毎月','少し変化'],{rot:-2,fs:9})+
+ sticky(238,66,50,40,'#bfe3ff',['ボタン','1つで'],{rot:3,fs:9})+sticky(294,62,50,40,'#bfe3ff',['説明書','なしで'],{rot:-3,fs:9})+sticky(348,68,46,40,'#bfe3ff',['スマホ','から'],{rot:2,fs:9})+
+ sticky(40,228,60,42,'#c8f0c0',['22時以降は','暗く'],{rot:2,fs:8.5})+sticky(112,230,60,42,'#c8f0c0',['近所への','配慮'],{rot:-3,fs:9})+
+ rough(`<path d="M120 140 Q210 182 300 140" fill="none" stroke="${RED}" stroke-width="2"/>`)+arrow(140,149,121,141,RED,2)+arrow(281,149,300,141,RED,2)+T(232,176,['ぶつかる！','ここが提案の要'],{fs:11,c:RED})+
+ sticky(300,206,66,50,'#ffd8a8',['近所の','子どもに','見せたい'],{rot:6,fs:9})+T(338,276,'一匹狼 → 新しい切り口',{fs:10,c:RED}));
+
+P.charter=svg('新しい案件チーム（5人）が、立ち上げの日に壁に貼った約束',`<rect width="420" height="300" fill="#e9e6df"/>`+paper(52,14,316,274,{rot:-.6})+
+ `<g fill="#e9dcb6" opacity=".85"><rect x="44" y="8" width="40" height="14" transform="rotate(-20 64 15)"/><rect x="336" y="8" width="40" height="14" transform="rotate(18 356 15)"/></g>`+R(-.6,210,150,
+ T(210,46,'チームの約束',{fs:17,c:INK})+`<path d="M152 54 h116" stroke="${INK}" stroke-width="1.5"/>`+
+ T(74,80,['1  目的：施主が自分で季節の演出を替えられる','2  器具の変更は、設計担当が決める','3  遅れそうなら、その日のうちにリーダーへ','4  連絡はチャットで','5  打ち合わせは30分で区切る','6  困ったら、一人で抱えない','7  見直す日：1か月後'],{fs:11.5,c:INK,a:'start',lh:26})+
+ `<path d="M88 154 h90" stroke="${RED}" stroke-width="2"/>`+T(198,158,'→ 毎朝5分の立ち話',{fs:11.5,c:RED,a:'start'})+
+ rough(`<ellipse cx="176" cy="232" rx="24" ry="12" fill="none" stroke="${RED}" stroke-width="1.8"/>`)+
+ T(250,272,'A　B　C　D　E',{fs:12,c:'#555',a:'start'})+T(180,272,'メンバー',{fs:9.5,c:'#888',a:'start'})));
+
+/* ── 人がいる版 ── */
+const C=['#3d5a80','#7a9e7e','#b08968','#c97c5d','#6d597a','#5c7c99'],H=['#3b3b3b','#5a3b2a','#222','#6b4a2b','#2d2d2d','#4a3020'];
+P.karuta=svg('読み手が読んだ札を、新人が探して取ります',floorTop()+table(70,58,280,180)+
+ [[100,80,-6,'設計 J'],[150,128,8,'営業 H'],[212,84,-3,'制御 I'],[262,150,5,'倉庫 K'],[312,92,-8,'総務 L'],[120,180,4,'現場 M'],[200,176,-5,'営業 N'],[300,190,7,'設計 O']].map(([x,y,r,n])=>card(x,y,36,46,{rot:r,face:1,lines:[n],fs:8})).join('')+
+ top(210,26,0,C[0],H[0])+top(40,150,-90,C[1],H[1])+top(384,150,90,C[2],H[2],{reach:30})+top(210,290,180,C[3],H[3])+
+ card(196,256,30,22,{fill:'#fff6e0',stroke:'#c0392b',sw:1.2})+
+ bubble(6,232,150,['好きな色温度は','2700K'],196,276)+bubble(318,74,76,['はい！'],372,132)+T(262,292,'読み手',{fs:10,c:'#666'}));
+
+P.ito=svg('お題に合わせて、自分の数字の大きさを例えで言います',room('#eef1f4','#d9dee4',236)+
+ paper(110,10,200,30,{fill:'#fff'})+T(210,30,'お題：現場で起きたら焦る度合い',{fs:11,c:INK})+T(210,56,'小さい ←――――→ 大きい',{fs:10,c:'#667'})+
+ side(80,272,{s:.92,shirt:C[1],hair:H[1],hs:'l',arm:'hold',cardText:'?'})+side(210,272,{s:.92,shirt:C[0],hair:H[0],arm:'hold',cardText:'?'})+side(340,272,{s:.92,shirt:C[3],hair:H[3],hs:'b',arm:'hold',cardText:'?'})+
+ bubble(8,68,126,['お弁当が','1個足りない、','くらい'],80,150)+bubble(147,68,126,['搬入口の場所を','間違える、','くらい'],210,150)+bubble(286,68,126,['本番10分前に','1台点かない、','くらい'],340,150)+
+ T(80,292,'Cさん',{fs:11,c:'#444'})+T(210,292,'Bさん',{fs:11,c:'#444'})+T(340,292,'Aさん',{fs:11,c:'#444'}));
+
+P.sjun=svg('お題「入社が早い順」に、社員カードを並べていきます',floorTop()+table(40,64,340,168)+
+ paper(64,84,292,22,{fill:'#fbf8f0'})+T(76,100,'早い',{fs:11,c:RED,a:'start'})+T(344,100,'遅い',{fs:11,c:RED,a:'end'})+`<path d="M110 95 H312" stroke="${RED}" stroke-width="1.6"/><path d="M304 90 L312 95 L304 100" stroke="${RED}" stroke-width="1.6" fill="none"/>`+
+ [[70,'営業'],[118,'設計'],[214,'倉庫'],[262,'総務'],[310,'現場']].map(([x,n],i)=>card(x,118,40,52,{rot:[-3,2,-2,3,-1][i],face:1,lines:[n],fs:8.5})).join('')+
+ `<rect x="166" y="118" width="40" height="52" rx="3" fill="none" stroke="#c9b8a6" stroke-dasharray="4 3"/>`+card(172,170,40,52,{rot:-8,face:1,lines:['制御'],fs:8.5,lift:1})+
+ top(130,30,0,C[0],H[0])+top(290,30,0,C[1],H[1])+top(130,268,180,C[2],H[2])+top(200,268,180,C[3],H[3],{reach:24})+top(300,268,180,C[4],H[4])+
+ bubble(4,178,120,['この人は、私が','入社したときには','もういた'],120,258)+bubble(312,170,104,['え、一番の','古株なの？'],300,258));
+
+P.skyori=svg('場面に近いと思う人ほど、内側の円に置きます',floorTop()+table(80,60,260,200)+paper(110,80,200,160,{fill:'#f7f4ec'})+
+ `<g fill="none" stroke="#7a8aa0" stroke-width="1.2"><circle cx="210" cy="160" r="72"/><circle cx="210" cy="160" r="48"/><circle cx="210" cy="160" r="24"/></g>`+card(182,149,56,22,{lines:['場面'],fs:10,stroke:'#c0392b',sw:2,tc:'#c0392b'})+
+ card(196,108,28,20,{})+card(142,132,28,20,{})+card(240,176,28,20,{})+
+ top(210,24,0,C[0],H[0])+top(44,160,-90,C[1],H[1])+top(376,160,90,C[2],H[2])+top(210,284,180,C[3],H[3])+
+ bubble(250,6,162,['最初に話すのはHさん','だから、内側に置くね'],236,32)+bubble(6,226,130,['え、制御のIさんは','もっと近くない？'],50,196));
+
+P.one24=svg('ひとり → ペア → 4人 → 全体と、少しずつ輪を広げます',`<rect width="420" height="300" fill="#f3efe7"/>`+
+ [8,112,216,320].map((x,i)=>`<rect x="${x}" y="40" width="92" height="196" rx="10" fill="#fff" stroke="#ddd"/>`+T(x+46,30,['ひとり','ペア','4人','全体'][i],{fs:13,c:INK})+T(x+80,58,['1分','2分','4分','5分'][i],{fs:10,c:'#888',a:'end'})+T(x+46,226,['書く','話す','選ぶ','共有する'][i],{fs:10.5,c:'#555'})).join('')+
+ [104,208,312].map(x=>`<path d="M${x} 132 l7 6 l-7 6" fill="none" stroke="#aaa" stroke-width="2"/>`).join('')+
+ paper(38,130,32,26,{fill:'#fbf8f0'})+top(54,104,0,C[0],H[0],{s:.6})+
+ paper(142,132,32,24,{fill:'#fbf8f0'})+top(158,100,0,C[0],H[0],{s:.6})+top(158,188,180,C[1],H[1],{s:.6})+
+ `<rect x="244" y="118" width="36" height="52" rx="6" fill="#c9a77f"/>`+top(262,96,0,C[0],H[0],{s:.55})+top(262,192,180,C[1],H[1],{s:.55})+top(232,144,-90,C[2],H[2],{s:.55})+top(292,144,90,C[3],H[3],{s:.55})+
+ `<circle cx="366" cy="144" r="18" fill="#c9a77f"/>`+[0,60,120,180,240,300].map((a,i)=>{const r=a*Math.PI/180;return top(366+Math.sin(r)*36,144-Math.cos(r)*36,a,C[i],H[i],{s:.36})}).join('')+
+ T(210,264,'問い：次の案件で、一番気をつけたいことは？',{fs:11.5,c:INK})+T(210,284,'ふだん発言の少ない人の心配が、全体で一番うなずかれた',{fs:10,c:RED}));
+
+P.hp=svg('一人ずつ違う情報のカードを持って、チームで1つ選びます',floorTop()+table(92,66,236,168)+paper(160,118,100,62,{fill:'#fff'})+
+ T(210,134,'どれにする？',{fs:9.5,c:'#c0392b'})+T(170,150,['A 予定どおり','B 北側だけ止める','C 延期'],{fs:8.5,c:INK,a:'start',lh:11})+
+ card(190,78,40,26,{fill:'#dbe7f5'})+card(106,136,26,40,{fill:'#e2f0dc'})+card(288,136,26,40,{fill:'#f6e3d4'})+card(190,196,40,26,{fill:'#ece0f2'})+
+ top(210,30,0,C[0],H[0])+top(54,154,-90,C[1],H[1])+top(366,154,90,C[2],H[2])+top(210,272,180,C[4],H[4])+
+ bubble(6,8,126,['施主は今日','やりたいって'],192,28)+bubble(298,196,118,['午前のテストは','正常だったよ'],368,176)+
+ bubble(248,250,168,['突風の話、みんな','知ってるよね…'],232,272,{think:1})+T(150,294,'安全担当役',{fs:10,c:'#666'}));
+
+P.close=svg('進行役がハプニングのカードを出し、運用担当役がその場で動いてみます',room('#eef1f4','#d9dee4',230)+
+ [['開場',20],['ハプニング',112],['翌日のタイマー確認',216],['閉館',340]].map(([s,x],i)=>sticky(x,14,[70,82,108,60][i],30,i==1?'#ffc2d1':'#ffe873',[s],{fs:9.5,rot:[-2,1,-1,2][i]})).join('')+
+ [92,196,326].map(x=>`<path d="M${x} 29 h${x==326?12:14}" stroke="#888" stroke-width="1.5"/>`).join('')+rough(`<ellipse cx="153" cy="29" rx="52" ry="22" fill="none" stroke="${RED}" stroke-width="2"/>`)+
+ side(240,240,{s:.86,shirt:C[1],hair:H[1]})+`<rect x="150" y="196" width="190" height="10" rx="3" fill="#8a6440"/><rect x="162" y="206" width="8" height="70" fill="#6f4f32"/><rect x="320" y="206" width="8" height="70" fill="#6f4f32"/><path d="M208 196 l8 -40 h58 l8 40z" fill="#c9ccd3"/><circle cx="245" cy="176" r="4" fill="#fff"/>`+
+ side(74,280,{s:.88,shirt:C[3],hair:H[3],hs:'l',arm:'up'})+card(80,84,74,46,{lines:['担当者が','休み'],fs:11,stroke:'#c0392b',sw:2,tc:'#c0392b',rot:6})+
+ side(370,280,{s:.82,shirt:C[2],hair:H[2],arm:'clip'})+
+ bubble(170,70,150,['えっ、誰が点灯を','確認するんだっけ？'],236,132)+
+ T(74,296,'進行役',{fs:10,c:'#555'})+T(240,294,'運用担当役',{fs:10,c:'#555'})+T(370,296,'見る役',{fs:10,c:'#555'}));
+
+P.fail=svg('新人役が、報告の型（事実・影響・やったこと・相談）で先輩役に伝えます',room('#eef1f4','#d9dee4',236)+
+ paper(254,12,156,40,{fill:'#fff'})+T(332,28,'報告の型',{fs:10,c:'#c0392b'})+T(332,44,'事実→影響→やったこと→相談',{fs:9.5,c:INK})+
+ side(110,286,{s:.95,shirt:C[1],hair:H[1]})+
+ `<g transform="translate(22 262) rotate(-14)"><rect x="0" y="0" width="36" height="20" rx="3" fill="#444"/><rect x="-6" y="5" width="8" height="10" rx="2" fill="#333"/><ellipse cx="36" cy="10" rx="5" ry="10" fill="#cfe6ff" stroke="#666"/><path d="M33 2 l5 6 l-4 4 l5 6 M36 8 l-4 3" stroke="#222" stroke-width="1" fill="none"/></g><path d="M66 284 l4 -3 l2 4z M74 288 l5 -2 l-1 4z" fill="#cfe6ff" stroke="#888" stroke-width=".6"/>`+
+ side(330,250,{s:.86,shirt:C[0],hair:H[0]})+`<rect x="250" y="210" width="166" height="10" rx="3" fill="#8a6440"/><rect x="262" y="220" width="8" height="70" fill="#6f4f32"/><rect x="398" y="220" width="8" height="70" fill="#6f4f32"/>`+
+ bubble(6,30,232,['Bさん、今いいですか。器具を1台落として、','レンズを割ってしまいました。','明後日の本番で、1台足りないかもしれません'],110,150,{fs:10})+
+ bubble(250,60,166,['教えてくれて助かる。','17時までなら','予備が間に合うよ'],330,150)+T(110,298,'新人役',{fs:10,c:'#555'})+T(330,298,'先輩役',{fs:10,c:'#555'}));
+
+P.vts=svg('ライトアップの写真を見て、「どこを見てそう感じたか」を話します',room('#e9e6e1','#d6d1c8',236)+
+ `<g filter="url(#il-sh)"><rect x="100" y="18" width="200" height="128" fill="url(#il-night)"/></g><rect x="150" y="58" width="100" height="88" fill="#3a3f55"/><rect x="128" y="96" width="144" height="50" fill="url(#il-warm)"/><g fill="#ffe2a6">${[160,182,204,226,248].map(x=>`<circle cx="${x}" cy="143" r="2.4"/>`).join('')}</g><rect x="100" y="146" width="200" height="4" fill="#2a2a2a"/>`+
+ side(370,276,{s:.88,shirt:C[3],hair:H[3],hs:'l',arm:'point',flip:1})+
+ side(70,296,{s:.82,shirt:C[0],hair:H[0]})+side(200,296,{s:.82,shirt:C[1],hair:H[1],hs:'b'})+
+ bubble(4,130,104,['落ち着いた','感じ'],62,180)+bubble(222,130,96,['少し寂しい','感じ'],206,180)+bubble(306,10,110,['どこを見て、','そう感じ','ましたか？'],368,150)+T(370,294,'進行役',{fs:10,c:'#555'}));
+
+P.yoru=svg('夕方の街を歩いて、気になった光を撮り、その場で話します。気づくのは新人、先輩は短く補足',`<rect width="420" height="300" fill="url(#il-night)"/><rect y="236" width="420" height="64" fill="#1b1f30"/>`+
+ `<rect x="14" y="112" width="160" height="124" fill="#e9eef5"/><rect x="14" y="112" width="160" height="16" fill="#2f8f5b"/><rect x="24" y="136" width="140" height="92" fill="#f8fbff"/><g stroke="#cfd8e3">${[52,80,108,136].map(x=>`<line x1="${x}" y1="136" x2="${x}" y2="228"/>`).join('')}</g>`+
+ `<rect x="226" y="132" width="150" height="104" fill="#5a4636"/><path d="M220 132 h162 l-10 -16 h-142z" fill="#8c3b2f"/><rect x="238" y="146" width="126" height="78" fill="#3b2d24"/><rect x="246" y="150" width="110" height="60" fill="#ffd89a"/><rect x="238" y="146" width="126" height="78" fill="url(#il-warm)"/><g fill="#a56b3b">${[262,290,318,342].map(x=>`<rect x="${x}" y="196" width="14" height="10" rx="4"/>`).join('')}</g>`+
+ `<rect x="196" y="70" width="4" height="166" fill="#555"/><rect x="186" y="66" width="24" height="6" rx="3" fill="#777"/><circle cx="198" cy="80" r="34" fill="url(#il-lamp)"/>`+
+ side(118,304,{s:.66,shirt:'#56607f',hair:'#111'})+side(178,304,{s:.7,shirt:'#7c6a58',hair:'#111',hs:'l',arm:'phone'})+side(290,304,{s:.68,shirt:'#4e6b62',hair:'#111'})+side(350,304,{s:.72,shirt:'#6b5a7a',hair:'#111',hs:'b'})+
+ bubble(8,40,140,['パン屋のほうが','入りたくなる'],172,206)+bubble(272,40,140,['奥の壁が明るい','からだね'],350,212));
+
+P.jitest=svg('読み手が手順書だけで操作し、書き手は黙って止まった回数を数えます',floorTop()+table(56,78,300,136)+
+ paper(90,92,70,96,{fill:'#fff',rot:-4})+R(-4,125,140,T(98,108,['手順書','1 電源を入れる','2 設定画面を開く','3 季節を選ぶ','4 保存する'],{fs:7.5,c:INK,a:'start',lh:14})+T(152,128,'?',{fs:14,c:RED}))+
+ `<rect x="186" y="98" width="96" height="62" rx="4" fill="#3b3f4a" filter="url(#il-soft)"/><rect x="190" y="102" width="88" height="38" rx="2" fill="#9fc3e6"/><rect x="190" y="144" width="88" height="12" rx="2" fill="#555c68"/>`+
+ paper(292,96,54,70,{fill:'#fff',rot:6})+R(6,319,131,T(298,110,['止まった','|||','聞きたい','||'],{fs:8,c:INK,a:'start',lh:14}))+
+ top(214,248,180,C[1],H[1])+top(388,130,90,C[0],H[0])+
+ bubble(6,218,160,['「設定画面を開く」…','どのソフトのこと？'],196,246,{think:1})+T(388,206,['書き手','（口は','出さない）'],{fs:9.5,c:'#555'})+T(266,292,'読み手',{fs:10,c:'#555'}));
+
+P.eval=svg('上司役と部下役が面談し、見る役が気づいたことをメモします',room('#eef1f4','#d9dee4',232)+
+ side(210,180,{s:.75,shirt:C[2],hair:H[2],arm:'clip'})+
+ `<rect x="120" y="200" width="180" height="12" rx="3" fill="#8a6440"/><rect x="134" y="212" width="8" height="60" fill="#6f4f32"/><rect x="278" y="212" width="8" height="60" fill="#6f4f32"/>`+
+ side(88,236,{s:1,shirt:C[0],hair:H[0],arm:'desk'})+side(332,236,{s:1,shirt:C[1],hair:H[1],hs:'b',arm:'desk',flip:1})+
+ card(150,188,30,14,{stroke:'#c0392b',rot:-6})+card(240,188,30,14,{stroke:'#c0392b',rot:5})+
+ bubble(6,16,162,['この半期、ほかに','力を入れたことは？'],88,96)+bubble(252,16,162,['実は、新人の現場に','何度もつき添っていて…'],332,96)+
+ T(88,272,'上司役',{fs:12,c:'#333'})+T(332,272,'部下役',{fs:12,c:'#333'})+T(262,104,['見る役','（メモをとる）'],{fs:10,c:'#555',lh:13}));
+
+return {P,DEFS,K:{T,R,wood,room,floorTop,table,paper,sticky,face,card,pin,top,side,bubble,arrow,pen,svg,rough,INK,RED,C,H}}})();
+document.body.insertAdjacentHTML('afterbegin',ILL.DEFS);
+for(const k in ILL.P)PFIG[k]=ILL.P[k];
+{const exB=EXV;EXV=id=>{const h=exB(id);return h&&ILL.P[id]?h.replace('<figure class="fig"><svg class="ill"','<figure class="fig ill"><svg class="ill"'):h}}
+{const st=document.createElement('style');st.textContent=`figure.fig.ill{max-width:520px;margin:8px 0 14px}figure.fig.ill svg{border-radius:12px;box-shadow:0 1px 0 var(--line)}figure.fig.ill figcaption{font-size:.82rem;color:var(--sub);margin-top:6px;line-height:1.5}`;document.head.appendChild(st)}
+
+/* v0.36 プレー例の図 第2弾（18本） */
+{const {T,R,wood,room,floorTop,table,paper,sticky,card,top,side,bubble,arrow,pen,svg,rough,INK,RED,C,H}=ILL.K,P={};
+const num=(x,y,w,h,n,o={})=>card(x,y,w,h,{lines:[String(n)],fs:o.fs||20,rot:o.rot,stroke:o.stroke||'#bbb',sw:o.sw||.8,tc:o.tc||INK,fill:o.fill,lift:o.lift});
+const back=(x,y,w,h,r=0)=>R(r,x+w/2,y+h/2,`<g filter="url(#il-soft)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#2f4a70" stroke="#fff" stroke-width="2"/></g><rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="2" fill="none" stroke="#8fa8c8" stroke-width="1"/>`);
+const scrib=(x,y,w,n,c='#9aa')=>Array.from({length:n},(_,i)=>`<path d="M${x} ${y+i*9} q${w*.25} -3 ${w*.5} 0 t${w*.5} 0" stroke="${c}" stroke-width="1.2" fill="none"/>`).join('');
+
+/* ── 人がいる版 ── */
+P.bw635=svg('6人が3案ずつ書き、5分ごとに紙を隣へ回します。前の人の案に乗っかって書き足します',floorTop()+table(36,86,232,128)+
+ [[62,92,4],[134,92,-3],[206,92,2],[62,180,-2],[134,180,3],[206,180,-4]].map(([x,y,r])=>paper(x,y,36,28,{fill:'#fff',rot:r})+R(r,x+18,y+14,scrib(x+6,y+8,24,3))).join('')+
+ top(80,52,0,C[0],H[0],{s:.8})+top(152,52,0,C[1],H[1],{s:.8})+top(224,52,0,C[2],H[2],{s:.8})+top(80,248,180,C[3],H[3],{s:.8})+top(152,248,180,C[4],H[4],{s:.8})+top(224,248,180,C[5],H[5],{s:.8})+
+ `<ellipse cx="152" cy="150" rx="64" ry="16" fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="6 4"/>`+arrow(110,162,96,159,RED,2)+arrow(194,138,208,141,RED,2)+T(152,154,'5分ごとに隣へ',{fs:10,c:RED})+
+ paper(284,22,128,232,{fill:'#fffdf6',rot:1.5})+R(1.5,348,138,
+  T(348,42,['冬の駅前広場に、','立ち止まる光を'],{fs:9,c:'#888',lh:12})+`<g stroke="#ccd" stroke-width="1"><line x1="290" y1="66" x2="406" y2="66"/><line x1="290" y1="128" x2="406" y2="128"/><line x1="290" y1="190" x2="406" y2="190"/></g>`+
+  T(296,82,'Aさん',{fs:9,c:'#2a4d8f',a:'start'})+T(348,100,['足元に雪の結晶','の影を落とす'],{fs:10,c:INK,lh:13})+
+  T(296,144,'Bさん',{fs:9,c:'#2f7d4f',a:'start'})+T(348,162,['人が歩くと','影が溶けて消える'],{fs:10,c:INK,lh:13})+
+  T(296,206,'Cさん',{fs:9,c:'#b5651d',a:'start'})+T(348,224,['消えた場所に','次の人への言葉'],{fs:10,c:INK,lh:13}))+
+ arrow(342,116,342,132,RED,1.6)+arrow(344,178,344,194,RED,1.6)+T(210,290,'回ってきた紙は、前の人の案に乗っかって書く',{fs:10.5,c:'#555'}));
+
+P.wcafew=svg('ホストはテーブルに残り、ほかの人は別のテーブルへ移って話をつなぎます',floorTop('#ece7dd')+
+ [[100,78],[320,78],[100,204],[320,204]].map(([x,y],t)=>`<circle cx="${x}" cy="${y}" r="38" fill="#9c6b3f" filter="url(#il-sh)"/><circle cx="${x}" cy="${y}" r="30" fill="#fbf8f0"/>`+scrib(x-18,y-10,36,3,['#2a4d8f','#2f7d4f','#b5651d','#6d597a'][t])+
+  [0,90,180,270].map((a,i)=>{const r=a*Math.PI/180;return top(x+Math.sin(r)*52,y-Math.cos(r)*52,a,i==0?'#c0392b':C[(t+i)%6],H[(t+i)%6],{s:.48})}).join('')).join('')+
+ `<rect x="8" y="270" width="12" height="12" rx="6" fill="#c0392b"/>`+T(24,280,'＝ホスト（残る）',{fs:9.5,c:RED,a:'start'})+
+ rough(`<g fill="none" stroke="${RED}" stroke-width="2" stroke-dasharray="5 4"><path d="M156 70 Q210 52 262 70"/><path d="M372 116 Q388 141 372 166"/><path d="M262 214 Q210 232 156 214"/><path d="M48 166 Q32 141 48 116"/></g>`)+
+ arrow(252,64,264,72,RED,2)+arrow(380,154,372,166,RED,2)+arrow(166,222,154,214,RED,2)+arrow(40,128,48,116,RED,2)+
+ bubble(146,118,128,['前のテーブルでは','こんな話が出たよ'],120,108)+T(250,292,'問い：10年後、光でどんなことができたら、うれしい？',{fs:10,c:INK}));
+
+P.pp=svg('「せーの」で一斉にカードを出し、一番大きい人と小さい人が理由を話します',floorTop()+table(92,66,236,168)+
+ paper(170,124,80,48,{fill:'#fff'})+T(210,142,['3分のショー演出を','プログラミング'],{fs:9,c:INK,lh:12})+
+ num(194,80,32,40,5,{rot:-3})+num(116,128,32,40,3,{rot:4,stroke:'#2a4d8f',sw:2,tc:'#2a4d8f'})+num(272,128,32,40,13,{rot:-4,stroke:RED,sw:2,tc:RED,fs:18})+num(194,180,32,40,5,{rot:2})+
+ top(210,30,0,C[1],H[1])+top(54,150,-90,C[0],H[0])+top(366,150,90,C[2],H[2])+top(210,272,180,C[3],H[3])+
+ bubble(250,4,166,['音と合わせるなら、','タイムコードの調整で','半日はかかるかと'],372,128,{fs:10})+bubble(4,6,150,['前の案件の設定が','使い回せると思った'],46,128,{fs:10})+
+ T(36,224,'Aさん 3',{fs:11,c:'#2a4d8f',a:'start'})+T(384,224,'Cさん 13',{fs:11,c:RED,a:'end'})+T(300,292,'理由を聞いて、もう一度出す',{fs:10.5,c:'#555'}));
+
+P.dp=svg('同じ仕事について、どこまで任せたいかを1〜7のカードで一斉に出します',room('#eef1f4','#d9dee4',236)+
+ paper(18,10,384,40,{fill:'#fff'})+[...'1234567'].map((n,i)=>T(46+i*54,30,n,{fs:13,c:i==1||i==4||i==5?RED:INK})).join('')+T(46,44,'上司が決める',{fs:8,c:'#777'})+T(370,44,'部下に任せる',{fs:8,c:'#777'})+`<path d="M80 26 H340" stroke="#ccd" stroke-width="1"/>`+
+ side(80,272,{s:.9,shirt:C[0],hair:H[0],arm:'hold',cardText:'2'})+side(210,272,{s:.9,shirt:C[1],hair:H[1],hs:'b',arm:'hold',cardText:'5'})+side(340,272,{s:.9,shirt:C[3],hair:H[3],hs:'l',arm:'hold',cardText:'6'})+
+ bubble(6,62,136,['予算に関わるから、','私が決めて','理由を話すつもり'],80,150,{fs:10})+bubble(152,62,118,['助言をもらえれば、','自分たちで','決められます'],210,150,{fs:10})+
+ T(80,292,'上司 Aさん',{fs:10.5,c:'#444'})+T(210,292,'担当 Bさん',{fs:10.5,c:'#444'})+T(340,292,'担当 Cさん',{fs:10.5,c:'#444'})+T(340,96,['お題：現場の機材を','最終的に決める'],{fs:10,c:INK}));
+
+P.need=svg('お願いに対して、相手のチームが緑・黄・赤のカードで返事をします',floorTop()+table(40,90,340,120)+
+ paper(130,126,160,48,{fill:'#fff'})+T(210,142,'お願い（現場 → 設計）',{fs:9,c:'#888'})+T(210,160,['器具の変更は、施工の','2週間前までに決めて'],{fs:9.5,c:INK,lh:12})+
+ card(92,98,30,22,{fill:'#7cc07a',stroke:'#4f8f4c'})+card(196,98,30,22,{fill:'#f4cf4a',stroke:'#c49a12',lift:1})+card(298,98,30,22,{fill:'#f4cf4a',stroke:'#c49a12'})+
+ top(108,58,0,C[0],H[0])+top(210,58,0,C[1],H[1])+top(312,58,0,C[2],H[2])+top(108,244,180,C[3],H[3])+top(210,244,180,C[4],H[4])+top(312,244,180,C[5],H[5])+
+ T(18,30,'設計',{fs:12,c:INK,a:'start'})+T(18,286,'現場',{fs:12,c:INK,a:'start'})+
+ bubble(240,4,176,['条件付きで。施主の確定が','遅れたときはどうする？'],226,36,{fs:10})+
+ `<g transform="translate(330 252)"><rect width="18" height="14" rx="2" fill="#7cc07a"/><rect x="22" width="18" height="14" rx="2" fill="#f4cf4a"/><rect x="44" width="18" height="14" rx="2" fill="#e07a6b"/></g>`+T(361,282,'はい・条件付き・いいえ',{fs:8.5,c:'#666'}));
+
+P.listen=svg('3人1組。聴き手の返し方を、観察者が4つの印で数えます',room('#f0eee9','#ddd8cf',236)+
+ `<rect x="40" y="236" width="80" height="10" rx="3" fill="#777"/><rect x="214" y="236" width="80" height="10" rx="3" fill="#777"/>`+
+ side(80,240,{s:.95,shirt:C[1],hair:H[1],hs:'l'})+side(254,240,{s:.95,shirt:C[0],hair:H[0],flip:1})+side(370,286,{s:.82,shirt:C[2],hair:H[2],arm:'clip'})+
+ bubble(6,26,152,['現場の段取りを任されて、','少し不安で…'],80,96,{fs:10})+bubble(176,26,150,['それなら、まず','工程表をつくって…'],250,96,{fs:10})+
+ bubble(318,64,98,['3回目で、','もう助言'],372,150,{think:1,fs:10})+
+ T(80,268,'話し手',{fs:11,c:'#444'})+T(254,268,'聴き手',{fs:11,c:'#444'})+T(370,298,'観察者',{fs:10,c:'#444'})+
+ paper(140,200,74,62,{fill:'#fff',rot:-3})+R(-3,177,231,T(146,214,['気持ちを聴いた ||','言い換えた |||','すぐ助言した ||||','自分の話 |'],{fs:7.5,c:INK,a:'start',lh:12})));
+
+P.ngo=svg('3人がそれぞれ秘密の事情を持って交渉します。理由を聞くと、話が動きます',floorTop()+
+ `<g filter="url(#il-sh)"><path d="M210 70 L330 234 H90 Z" fill="#9c6b3f" stroke="#8a5d35" stroke-width="10" stroke-linejoin="round"/></g>`+
+ paper(162,166,96,46,{fill:'#fff'})+T(210,182,'決めること',{fs:8.5,c:'#888'})+T(210,198,['予算・日にち・','どの木を照らすか'],{fs:9,c:INK,lh:11})+
+ back(196,96,26,34,-4)+back(118,204,26,34,8)+back(276,204,26,34,-8)+
+ top(210,40,0,C[0],H[0])+top(86,262,130,C[1],H[1])+top(334,262,-130,C[2],H[2])+
+ bubble(250,6,166,['12月1日が動かせない','理由は？'],226,34,{fs:10})+bubble(4,6,166,['実は、社長が来る','イベントなんです'],192,34,{fs:10})+
+ bubble(280,140,136,['昼に配線できるって','言ってみようかな'],328,240,{think:1,fs:9.5})+
+ T(210,12,'',{})+T(56,286,'施主役',{fs:10,c:'#555'})+T(364,292,'施工会社役',{fs:10,c:'#555'})+T(150,58,'AT役',{fs:10,c:'#555'})+T(184,252,'秘密のカード',{fs:9,c:RED}));
+
+/* ── 社員カード ── */
+P.spair=svg('裏向きの人物カードを2枚めくり、2人のつながりを話せたら山にします',floorTop()+table(60,52,300,196)+
+ [0,1,2,3].map(r=>[0,1,2,3,4].map(c=>{const x=86+c*52,y=64+r*44,i=r*5+c;if(i==6)return card(x,y,38,38,{face:1,lines:['制御 B'],fs:8,stroke:RED,sw:1.6});if(i==13)return card(x,y,38,38,{face:1,lines:['総務 C'],fs:8,stroke:RED,sw:1.6});if(i==3||i==17)return '';return back(x,y,38,38,(i*7%5)-2)}).join('')).join('')+
+ [0,1,2].map(i=>card(318+i*2,194-i*3,34,34,{face:1})).join('')+T(338,244,'つながりの山',{fs:9,c:'#fff'})+
+ top(130,20,0,C[0],H[0],{s:.8})+top(290,20,0,C[1],H[1],{s:.8})+top(30,150,-90,C[2],H[2],{s:.8})+top(210,282,180,C[3],H[3],{s:.8,reach:20})+
+ bubble(250,252,166,['2人とも、去年の','勉強会の講師だった！'],226,276,{fs:10})+rough(`<path d="M196 108 Q230 122 240 150" fill="none" stroke="${RED}" stroke-width="2"/>`));
+
+P.stsunagi=svg('真ん中の1枚から、つながりのある人を隣に置いていきます。つながりの言葉をメモで添えます',wood()+
+ rough(`<g stroke="#f5efe0" stroke-width="2" stroke-dasharray="4 3" fill="none"><path d="M210 150 L210 70"/><path d="M210 150 L320 150"/><path d="M210 150 L100 150"/><path d="M100 150 L100 232"/><path d="M320 150 L320 232"/><path d="M100 232 L320 232"/></g>`)+
+ card(186,120,48,60,{face:1,lines:['制御 D'],fs:9,stroke:RED,sw:2})+card(186,40,48,60,{face:1,lines:['施工 E'],fs:9,rot:-3})+card(296,120,48,60,{face:1,lines:['総務 L'],fs:9,rot:4})+card(76,120,48,60,{face:1,lines:['営業 F'],fs:9,rot:-2})+card(76,204,48,60,{face:1,lines:['倉庫 G'],fs:9,rot:3})+card(296,204,48,60,{face:1,lines:['設計 J'],fs:9,rot:-4})+
+ sticky(240,62,74,26,'#ffe873',['夜間の立会い'],{fs:8.5,rot:-4})+sticky(238,176,58,24,'#ffe873',['社内勉強会'],{fs:8,rot:3})+sticky(26,186,56,26,'#ffd8a8',['釣り仲間'],{fs:8.5,rot:-5})+
+ T(210,290,'営業と倉庫を「釣り仲間」でつないだ ＝ 橋渡し',{fs:11,c:'#fff3c4'})+top(380,286,200,C[0],H[0],{s:.8,reach:22})+T(150,24,'真ん中',{fs:10,c:'#fff3c4'})+arrow(166,30,194,128,'#fff3c4',1.6));
+
+P.spoker=svg('場面のカードに合わせて、手札の人物で「役」をつくり、名前をつけます',floorTop()+table(60,60,300,180)+
+ paper(160,76,100,34,{fill:'#fff'})+T(210,90,'場面',{fs:8.5,c:RED})+T(210,104,'経験が残っていない',{fs:9.5,c:INK})+
+ [0,1,2,3].map(i=>card(130+i*42,128,38,52,{face:1,lines:[['制御','施工','設計','営業'][i]],fs:8.5,rot:[-4,2,-2,4][i]})).join('')+
+ sticky(156,190,108,30,'#ffe873',['役：夜の記録係'],{fs:10,rot:-1})+
+ [[96,214,-20],[324,214,20],[96,96,20],[324,96,-20]].map(([x,y,r])=>[0,1,2].map(j=>back(x-16+j*8,y-18,22,30,r+(j-1)*10)).join('')).join('')+
+ top(80,30,30,C[0],H[0],{s:.8})+top(340,30,-30,C[1],H[1],{s:.8})+top(80,270,150,C[2],H[2],{s:.8})+top(340,270,210,C[3],H[3],{s:.8})+
+ `<circle cx="110" cy="152" r="15" fill="#f2c14e" stroke="#b58a12" stroke-width="2" filter="url(#il-soft)"/>`+T(110,156,'賞',{fs:11,c:'#7a5a00'})+
+ bubble(250,246,166,['4人とも夜間の立ち会い','経験があるから成立！'],250,234,{fs:10})+T(100,180,'意外な連携賞',{fs:8,c:'#fff'}));
+
+/* ── 実物っぽい版 ── */
+P.bmc=svg('9つの欄に付箋を貼ったビジネスモデル・キャンバス。空いた欄が弱いところです',wood()+paper(10,10,400,280,{fill:'#fbfaf5'})+
+ rough(`<g stroke="#556" stroke-width="1.3" fill="none"><rect x="20" y="24" width="380" height="252"/><line x1="96" y1="24" x2="96" y2="200"/><line x1="172" y1="24" x2="172" y2="200"/><line x1="248" y1="24" x2="248" y2="200"/><line x1="324" y1="24" x2="324" y2="200"/><line x1="96" y1="112" x2="172" y2="112"/><line x1="248" y1="112" x2="324" y2="112"/><line x1="20" y1="200" x2="400" y2="200"/><line x1="210" y1="200" x2="210" y2="276"/></g>`)+
+ [['パートナー',24,36],['主な活動',100,36],['資源',100,124],['価値',176,36],['関係',252,36],['届け方',252,124],['顧客',328,36],['コスト',24,212],['収入',214,212]].map(([s,x,y])=>T(x,y,s,{fs:8.5,c:'#778',a:'start'})).join('')+
+ T(58,120,'?',{fs:30,c:RED})+T(58,146,['まだ','空いている'],{fs:9,c:RED,lh:12})+
+ sticky(102,44,62,40,'#ffe873',['演出の','制作'],{fs:8.5,rot:-3})+sticky(178,46,64,52,'#ffc2d1',['季節ごとに','新しい','景色'],{fs:9,rot:2})+
+ sticky(254,46,64,40,'#bfe3ff',['年4回、','入れ替え時'],{fs:8.5,rot:-2})+sticky(254,134,64,46,'#bfe3ff',['1年後点検','で提案'],{fs:8.5,rot:3})+
+ sticky(330,46,64,58,'#c8f0c0',['既存の照明','がある','商業施設'],{fs:8.5,rot:-3})+sticky(40,222,96,40,'#ffd8a8',['制作と','現地の切替作業'],{fs:8.5,rot:1})+sticky(240,222,80,40,'#ffd8a8',['年間契約'],{fs:9.5,rot:-2}));
+
+P.vpc=svg('右の円に相手の用事・悩み・得たいこと、左の四角にこちらの打ち手。線がつながるかを見ます',wood()+paper(10,14,400,272,{fill:'#fbfaf5',rot:-.5})+
+ rough(`<g stroke="#556" stroke-width="1.4" fill="none"><rect x="28" y="54" width="150" height="150"/><line x1="28" y1="104" x2="178" y2="104"/><line x1="28" y1="154" x2="178" y2="154"/><circle cx="318" cy="129" r="78"/><line x1="318" y1="51" x2="318" y2="129"/><line x1="318" y1="129" x2="250" y2="168"/><line x1="318" y1="129" x2="386" y2="168"/></g>`)+
+ T(103,42,'こちらの打ち手',{fs:10,c:INK})+T(318,42,'相手（施主）',{fs:10,c:INK})+
+ sticky(40,64,110,32,'#ffc2d1',['遠隔で季節の演出替え'],{fs:8.5,rot:-1})+sticky(40,114,120,32,'#ffc2d1',['SNS向けの撮影スポット'],{fs:8.5,rot:1})+sticky(40,164,96,32,'#ffc2d1',['高度な操作画面'],{fs:8.5,rot:-2})+
+ sticky(254,82,58,40,'#bfe3ff',['毎年同じ','だと飽きる'],{fs:8.5,rot:2})+sticky(326,82,58,40,'#bfe3ff',['SNSで','話題に'],{fs:8.5,rot:-2})+sticky(290,164,58,32,'#bfe3ff',['冬も集客'],{fs:8.5,rot:1})+
+ `<g stroke="${RED}" stroke-width="2" fill="none"><path d="M150 80 Q210 80 256 98"/><path d="M160 130 Q262 150 336 116"/></g>`+
+ rough(`<path d="M138 172 l14 14 M152 172 l-14 14" stroke="${RED}" stroke-width="2.4"/>`)+T(103,234,['つながらなかった：','施主は自分で操作したいとは','思っていなかった'],{fs:9.5,c:RED,lh:13}));
+
+P.ll=svg('記入例の絵です（入社5年目の振り返り）。下の欄に時期と気持ちを書くと、「曲線を見る」に自分の曲線が描かれます',wood()+paper(26,12,368,276,{rule:1,margin:30,rot:-1})+R(-1,210,150,
+ T(66,38,'ライフラインチャート',{fs:13,c:INK,a:'start'})+
+ rough(`<g stroke="${INK}" stroke-width="1.4"><line x1="70" y1="150" x2="380" y2="150"/><line x1="70" y1="60" x2="70" y2="250"/></g><path d="M86 118 C110 100 126 160 150 166 S200 100 214 72 S262 130 280 132 S330 90 350 96" fill="none" stroke="#c0392b" stroke-width="2.6"/>`)+
+ T(62,74,'+',{fs:14,c:INK,a:'end'})+T(62,240,'−',{fs:14,c:INK,a:'end'})+
+ [['1年目',100],['2年目',150],['3年目',214],['4年目',280],['5年目',350]].map(([s,x])=>T(x,268,s,{fs:9.5,c:'#556'})).join('')+
+ T(100,108,'+2',{fs:10,c:RED})+T(150,186,['−1','忙しくて','つまずく'],{fs:9,c:RED,lh:11})+T(214,62,'+4',{fs:10,c:RED})+T(250,62,['任されて、','自分で決めた'],{fs:9,c:INK,a:'start',lh:12}))+
+ sticky(290,198,88,50,'#ffe873',['支えになったもの','同期に話を','聞いてもらえた'],{fs:8.5,rot:4}));
+
+P.story=svg('サービスの流れを6コマの紙芝居に。質問が集まったコマ（赤枠）を、付箋で描き直しました',wood()+paper(14,12,392,276,{fill:'#fdfbf6'})+
+ [0,1,2,3,4,5].map(i=>{const x=26+(i%3)*128,y=24+Math.floor(i/3)*130;const cap=['① カレンダーが届く','② 冬の演出を選ぶ','③ 演出替えの日','④ 誰が立ち会う？','⑤ 夜の景色が変わる','⑥ 来場者が撮る'][i];
+  const pic=[`<rect x="${x+40}" y="${y+20}" width="40" height="50" fill="none" stroke="#556" stroke-width="1.5"/><g stroke="#556">${[0,1,2].map(k=>`<line x1="${x+46}" y1="${y+34+k*10}" x2="${x+74}" y2="${y+34+k*10}"/>`).join('')}</g>`,
+   `<circle cx="${x+48}" cy="${y+44}" r="12" fill="#bfe3ff"/><circle cx="${x+74}" cy="${y+44}" r="12" fill="#ffd8a8"/><path d="M${x+52} ${y+70} l8 -10 l8 10" stroke="${RED}" fill="none" stroke-width="2"/>`,
+   `<rect x="${x+30}" y="${y+30}" width="60" height="40" fill="#2d3558"/><circle cx="${x+60}" cy="${y+42}" r="6" fill="#ffd27a"/>`,
+   `<circle cx="${x+60}" cy="${y+38}" r="10" fill="none" stroke="#556" stroke-width="1.5"/><path d="M${x+48} ${y+76} q12 -26 24 0" fill="none" stroke="#556" stroke-width="1.5"/>`+T(x+86,y+40,'?',{fs:18,c:RED}),
+   `<rect x="${x+24}" y="${y+28}" width="72" height="44" fill="#1f2647"/><rect x="${x+24}" y="${y+56}" width="72" height="16" fill="url(#il-warm)"/>`,
+   `<rect x="${x+44}" y="${y+28}" width="26" height="40" rx="4" fill="#333"/><rect x="${x+47}" y="${y+32}" width="20" height="30" fill="#ffd27a"/>`][i];
+  return rough(`<rect x="${x}" y="${y}" width="112" height="98" fill="#fff" stroke="#556" stroke-width="1.4"/>`)+pic+T(x+56,y+116,cap,{fs:9.5,c:i==3?RED:INK})}).join('')+
+ rough(`<rect x="20" y="150" width="124" height="128" fill="none" stroke="${RED}" stroke-width="2.4"/>`)+
+ sticky(52,176,94,46,'#ffe873',['夜中に遠隔で。','立ち会いは','いらない'],{fs:8.5,rot:5}));
+
+P.val=svg('カードから大事な5つを選んで順番に並べ、手放した言葉も残しておきます',wood()+
+ ['信頼','丁寧さ','学び','挑戦','協力'].map((s,i)=>T(46,54+i*48,String(i+1),{fs:15,c:'#fff3c4'})+card(60,32+i*48,96,38,{lines:[s],fs:13,rot:[-1,1,-2,1,-1][i]})).join('')+
+ card(210,120,96,38,{lines:['スピード'],fs:13,rot:-6,stroke:RED,sw:1.6,tc:RED,lift:1})+T(258,180,'手放した言葉',{fs:11,c:'#fff3c4'})+
+ ['安心','誇り','楽しさ','公平','探究','調和','表現'].map((s,i)=>card(320+(i%2)*46-(i>3?10:0),22+i*38,80,30,{lines:[s],fs:11,rot:(i*13%9)-4,fill:'#f2ede2'})).join('')+
+ T(372,292,'選ばなかったカード',{fs:9.5,c:'#fff3c4'})+bubble(180,24,128,['急ぐと現場で','事故が起きるから','5つから外した'],250,118,{fs:10}));
+
+P.mm=svg('10枚のカードを大事な順に左から並べ、変化が起きたら上がる・下がるカードを上下にずらします',wood()+
+ ['熟達','好奇心','目的','関係性','自由','名誉','受容','秩序','力','地位'].map((s,i)=>{const dy=s=='自由'?-40:s=='秩序'?40:0;return card(14+i*40,124+dy,36,52,{lines:[s],fs:s.length>2?8.5:10,stroke:dy?RED:'#bbb',sw:dy?1.6:.8,tc:dy?RED:INK,lift:!!dy})}).join('')+
+ arrow(190,124,190,96,'#fff3c4',2)+arrow(310,176,310,206,'#fff3c4',2)+T(208,100,'▲ 上がる',{fs:10,c:'#fff3c4',a:'start'})+T(328,214,'▼ 下がる',{fs:10,c:'#fff3c4',a:'start'})+
+ T(20,110,'← 大事',{fs:11,c:'#fff3c4',a:'start'})+T(404,110,'そうでもない →',{fs:11,c:'#fff3c4',a:'end'})+
+ sticky(24,20,150,40,'#ffe873',['変化：大型案件の','リーダーを任される'],{fs:10,rot:-2})+
+ bubble(16,224,220,['秩序が下がるのは、','どんなところが心配？'],120,220,{fs:10})+T(318,282,'1on1で、ずらしたカードから話す',{fs:10,c:'#fff3c4'}));
+
+P.jcs=svg('仕事のカードを「惹かれる・どちらでもない・惹かれない」に分け、惹かれる山の共通点を探します',wood()+
+ [['惹かれる',20,'#c8f0c0'],['どちらでもない',152,'#f2ede2'],['惹かれない',284,'#ffc2d1']].map(([s,x,c])=>card(x,14,116,28,{lines:[s],fs:12,fill:c})).join('')+
+ [['演出の','プログラミング'],['施主への','操作説明'],['現場の','点灯調整']].map((l,i)=>card(28,56+i*54,100,46,{lines:l,fs:10,rot:[-2,1,-1][i],stroke:i<2?RED:'#bbb',sw:i<2?1.8:.8})).join('')+
+ [['図面の','チェック'],['資料づくり']].map((l,i)=>card(160,56+i*54,100,46,{lines:l,fs:10,rot:[2,-1][i]})).join('')+
+ [['見積もり'],['経費の','精算'],['在庫の','確認']].map((l,i)=>card(292,56+i*54,100,46,{lines:l,fs:10,rot:[1,-2,2][i]})).join('')+
+ rough(`<path d="M132 80 q20 26 0 52" fill="none" stroke="${RED}" stroke-width="2"/>`)+bubble(134,218,184,['どちらも「人に届く瞬間」が','共通してる？'],100,160,{fs:10})+T(78,236,'',{}));
+
+P.scen=svg('不確かなことを2つ選んで軸にし、4つの未来を書きます。真ん中には、どの未来でも効く手',wood()+paper(14,12,392,276,{fill:'#fbfaf5',rot:.6})+R(.6,210,150,
+ rough(`<g stroke="${INK}" stroke-width="1.6"><line x1="40" y1="150" x2="380" y2="150"/><line x1="210" y1="30" x2="210" y2="270"/></g>`)+
+ T(210,26,'予算↑',{fs:10,c:INK})+T(210,284,'予算↓',{fs:10,c:INK})+T(384,146,'AI↑',{fs:10,c:INK,a:'end'})+T(40,146,'AI↓',{fs:10,c:INK,a:'start'})+
+ T(300,60,['① 演出の量が増え、','品質の監修が中心に'],{fs:9.5,c:INK,lh:13})+T(120,60,['② 職人の演出が','高く評価される'],{fs:9.5,c:INK,lh:13})+
+ T(120,222,['④ 既存設備の改修と','保守が中心に'],{fs:9.5,c:INK,lh:13})+T(300,222,['③ 安い自動演出が','広がる'],{fs:9.5,c:INK,lh:13}))+
+ sticky(146,116,128,62,'#ffe873',['どの未来でも効く手','見て判断する力と','説明する力を育てる'],{fs:9,rot:-2})+T(338,272,'目印：AI演出の依頼件数',{fs:9.5,c:RED}));
+
+for(const k in P){ILL.P[k]=P[k];PFIG[k]=P[k]}}
+
+/* v0.37 考え方を読む（理論を読みものとして） */
+const TFIRST={learn:'exp',team:'psafe',career:'sdt',talk:'rogers',judge:'anchor',meet2:'wsdesign',expr:'lightdet',mba:'case'};
+const tGroup=id=>TMAP.find(g=>g[3].includes(id));
+const tOne=t=>{const s=(t.sum||'').split('。')[0];return (s.length>70?s.slice(0,68)+'…':s)+'。'};
+function readPage(){
+ const card=(id,gid)=>{const t=TH.find(x=>x.id===id);if(!t)return '';const n=G.filter(w=>w.th.includes(id)).length;const first=TFIRST[gid]===id;
+  return `<button class="wcard th rd${first?' first':''}" data-theory="${id}"><span class="tag">${first?'まず読む':'理論'}</span><b>${t.name}</b><small>${tOne(t)}</small><small class="not">${n?`関連するワーク ${n}本`:'読みもの（ワークなし）'}</small></button>`};
+ const groups=TMAP.map(([k,n,d,ids])=>{const order=[...ids].sort((a,b)=>(TFIRST[k]===b)-(TFIRST[k]===a));return `<h3 class="tgh" id="rd-${k}">${n}</h3><p class="note rdd">${d}</p><div class="cards">${order.map(i=>card(i,k)).join('')}</div>`}).join('');
+ stage.innerHTML=`<section class="home rdp"><div class="crumb"><button data-entry>← はじめの画面</button></div>
+<h2>考え方を読む</h2><p class="note">ワークの裏にある理論を、読みものとして並べています。どのテーマも「まず読む」の1本から入ると読みやすいです。理論のページの下に、同じテーマの「次に読む」があります。</p>
+<div class="chips rdj">${TMAP.map(([k,n,,ids])=>`<button class="chip" data-rdj="${k}">${n}<em>${ids.length}</em></button>`).join('')}</div>${groups}</section>`;
+}
+{const hb=home;home=function(){if(st.path==='read'){readPage();return}hb()}}
+{const eb=entry;entry=function(){eb();const paths=stage.querySelector('.paths');if(!paths)return;
+ paths.insertAdjacentHTML('beforeend',`<button class="path go2 rdpath" data-path="read"><b>考え方を読む</b><span class="sub">理論の読みもの</span><p>ワークの裏にある理論${TH.length}件を、${TMAP.length}つのテーマに分けて読めます。</p><span class="arrow">考え方を読む →</span></button>`)}}
+{const tb=theory;theory=function(id){tb(id);const g=tGroup(id);if(!g)return;const ids=g[3].filter(i=>TH.find(t=>t.id===i));const i=ids.indexOf(id);
+ const nx=[1,2,3].map(k=>ids[(i+k)%ids.length]).filter((x,j,a)=>x!==id&&a.indexOf(x)===j);
+ stage.insertAdjacentHTML('beforeend',`<section class="rdnext"><h3>次に読む</h3><p class="note">同じテーマ「${g[1]}」の理論です。</p><div class="row">${nx.map(x=>`<button data-theory="${x}">${TH.find(t=>t.id===x).name}</button>`).join('')}</div><p class="note"><button class="linkbtn" data-path="read">考え方を読む（全${TH.length}件）へ</button></p></section>`);
+ const h2=stage.querySelector('h2');if(h2&&!stage.querySelector('.rdg'))h2.insertAdjacentHTML('beforebegin',`<p class="rdg">テーマ：${g[1]}</p>`);}}
+{const rb=render;render=function(){rb();if(st.view==='theory'&&st.path==='read')stage.querySelectorAll('.bar [data-home]').forEach(b=>b.textContent='← 考え方を読むへ')}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rdj]');if(!t)return;const el=document.getElementById('rd-'+t.dataset.rdj);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});e.stopPropagation()},true);
+document.addEventListener('click',e=>{const t=e.target.closest('.rdnext [data-path="read"]');if(!t)return;st.view='home'},true);
+{const css=document.createElement('style');css.textContent=`.rdj{margin:6px 0 4px}.rdj .chip em{margin-left:4px}.rdd{margin:-4px 0 8px}.wcard.rd.first{border:2px solid var(--red)}.wcard.rd.first .tag{background:var(--red);color:#fff}.rdg{margin:0 0 2px;font-size:13px;color:var(--sub)}.rdnext{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}.path.rdpath{background:var(--card)}`;document.head.appendChild(css)}
+
+/* v0.38 オンラインとハイブリッド（補足トピックと、各ワークの「オンラインでは」） */
+const ONL={
+pp:['b','チャットに数字を書き、「せーの」で一斉に送る。先に見えると、ほかの人の数字が引っぱられる'],
+dp:['b','1〜7をチャットで一斉に送る。上司が先に出さないよう、送るタイミングをそろえる'],
+mm:['b','共有ボードに10枚を置き、各自が並べて画面共有する。1on1なら画面共有だけで足りる'],
+ito:['b','進行役が数字を個別チャットで配る。並び順は、共有ボードに名前を置いて動かす'],
+val:['a','事前にひとりで選んでもらい、当日は画面共有で見せ合う'],
+os:['a','カードの文を画面共有で1枚ずつ見せる。案はチャットか共有ボードに出す'],
+ho:['a','小部屋に分かれ、共有ドキュメントの2列に書く'],
+rep:['a','共有ドキュメントに書き、画面共有で見せ合う'],
+aar:['a','4つの問いを画面に出したまま進める。書記を決めて、共有ドキュメントに残す'],
+w3:['a','3つの問いを順に画面に出す。チャットで一言ずつ出してもらうと、全員が話せる'],
+pm:['a','「失敗した理由」はチャットで一斉に出すと、言いにくいことも出やすい'],
+lt:['a','案を画面共有し、条件を読み上げる。直した案は共有ボードに描く'],
+jcs:['b','カードを共有ボードに並べ、各自が3つの枠へ動かす。事前にひとりでやっておくと当日が短い'],
+one24:['a','ひとり → ペアの小部屋 → 4人の小部屋 → 全体。小部屋に入る前に、問いと時間をチャットに残す'],
+kpt:['a','共有ボードの3つの枠に付箋を貼る。全員が同時に書けるので、対面より速いこともある'],
+listen:['a','3人の小部屋で行う。観察者はカメラをオフにして、メモに集中してよい'],
+role:['a','1対1の通話で足りる。先輩の現場写真を画面共有すると話が広がる'],
+grow:['a','シートを画面共有しながら。オンラインの1on1でもそのまま使える'],
+scale:['a','点数はチャットで出してもらう。理由は口で話す'],
+joy:['a','ひとりで書く時間は、カメラオフでよい。共有は3人ずつの小部屋で'],
+amo:['a','シートを画面共有しながら話す。ひとりでも使える'],
+itc:['a','2人なら画面共有で。内面に触れる話なので、録画やAIのメモは使わない'],
+ll:['b','線は紙に描いてカメラに見せるか、写真で共有する。画面上で線を引くより話しやすい'],
+wcm:['a','ひとりで書き、画面共有で見せ合う'],
+luck:['a','ひとりで書き、小部屋で共有する'],
+jcraft:['a','ひとりで書き、小部屋で共有する'],
+s4:['a','ひとりで書き、1on1で画面共有する'],
+vts:['a','写真を画面共有すると、全員が同じ大きさで見られる。話す順番は挙手で'],
+three:['a','立場を1つずつ割り振って小部屋で話し、全体で3つを並べる'],
+close:['c','現場の機材があると臨場感が違う。オンラインなら、運用画面を画面共有して進める'],
+sbi:['a','ペアの小部屋で、書き直した言葉を読み上げ合う'],
+thanks:['a','ひとりで書く。伝えるのはチャットでもよい'],
+need:['b','返事は🟢🟡🔴のリアクションで出す。条件付きの話し合いは、チーム同士の小部屋で'],
+bound:['a','共有ドキュメントで、決めごとを1〜7の列に置いていく'],
+jitest:['b','読み手が画面共有で操作し、書き手はマイクをオフにして見守る'],
+draw:['b','図面と現場写真を画面共有する。予想は、答え合わせの前にチャットで一斉に出す'],
+bmc:['a','共有ボードのテンプレートで。全員が同時に付箋を貼れる'],
+scen:['a','共有ボードに2本の軸を引いて書く'],
+bw635:['a','共有スプレッドシートを6列にして、5分ごとに隣の列へ移る'],
+bs:['a','共有ボードに付箋を貼る。ルールを画面に出したまま進める'],
+kj:['a','共有ボードで付箋を動かす。まとめるのは2〜3人の小部屋で'],
+osb:['a','ひとりで書き、いいと思った案だけチャットに出す'],
+atcase:['a','最初の判断は投票機能で匿名に。討論は小部屋で行う'],
+casew:['a','ひとりで書く。下書きは共有ドキュメントで先輩に読んでもらう'],
+ngo:['b','秘密の指示は、進行役が個別チャットで送る。交渉は3人の小部屋で'],
+hp:['b','一人ずつ違う情報を、個別チャットで配る。チームで選ぶのは小部屋で'],
+map:['a','紙に描いてカメラに見せるか、写真で共有する'],
+fail:['a','実際の報告もオンラインで受けることが多いので、そのまま練習になる'],
+lightq:['b','問題は投票機能でクイズにできる。光そのものの見比べは、カメラが色味や明るさを自動で直すので画面越しには向かない'],
+client:['a','実際の施主説明もオンラインが多いので、本番に近い練習になる'],
+stretch:['a','ひとりで書き、面談で画面共有する'],
+teach:['b','操作を画面共有で見せ、次に相手にも画面共有で操作してもらう。機材を触るなら対面で'],
+tacit:['a','聞き手と通話しながら、共有ドキュメントに書いていく'],
+charter:['a','共有ドキュメントに書き、最後に全員の名前を入れる'],
+trans:['a','ひとりで書き、管理職同士なら小部屋で見せ合う'],
+eval:['a','実際の面談もオンラインが増えているので、そのまま練習になる。見る役はカメラオフでよい'],
+assign:['a','割り振り表を共有スプレッドシートに置き、比べるときは画面共有する'],
+ambiw:['a','共有ボードで書く'],
+jtbd:['a','相手に画面共有や現場の写真を見せてもらいながら聞く'],
+vpc:['a','共有ボードのテンプレートで書く'],
+effect:['a','共有ドキュメントで書く'],
+hypo:['a','共有ボードで、思い込みを2本の軸の上に置く'],
+kill:['a','共有ドキュメントに書き、決める人全員が読んで確かめる'],
+story:['b','紙に描いてカメラに見せるか、写真で共有する。描くのが苦手なら、共有スライドの図形で'],
+karuta:['c','札を取る速さと手の動きが楽しさの中心なので、対面向き'],
+yoru:['b','帰り道にそれぞれ撮っておき、翌日にオンラインで共有する（全員が同時でなくてよい）'],
+yesand:['a','ペアの小部屋で。「でも」の回と「それなら」の回を続けて行う'],
+wcafew:['b','ホストを小部屋に残し、ほかの人を組み替える。記録は小部屋ごとの共有ボードに'],
+sjun:['c','対面向き。オンラインなら、共有ボードに名前のカードを置いて動かす'],
+spair:['c','裏返したカードをめくる楽しさが中心なので、対面向き'],
+stsunagi:['c','対面向き。オンラインなら、共有ボードにカードと線を置いていく'],
+skyori:['c','対面向き。オンラインなら、共有ボードに同心円を描いて置く'],
+spoker:['c','手札を持って役をそろえる感覚が中心なので、対面向き']
+};
+const ONLV={a:['そのまま','オンラインでもそのままできる'],b:['工夫して','少し変えればオンラインでもできる'],c:['対面向き','対面のほうが向いている']};
+TH.push({id:'online',name:'オンラインとハイブリッドの場',by:'Bailenson（2021）、Shockley ほか（2021）、Microsoft Research（Rintel ほか）ほか',
+sum:'ビデオ会議でワークをするときや、会場とオンラインが混ざる場で、何が起きやすく、どう組み立てるかをまとめた補足トピックです。コロナ禍以降の研究と、Zoom・Google Meet の機能をもとにしています。',
+pts:['対面の再現ではなく、目的から組み直す','小部屋・チャット・投票・共有ボードを使い分ける','カメラは任意にして、短く区切る','ハイブリッドでは、オンライン側を先に気づかう'],
+at:'',src:'Bailenson (2021)、Shockley ほか (2021)、Fauville ほか (2023)、Microsoft Research「Hybrid meetings guide」、Zoom・Google Meet の公式ヘルプ',
+easy:['オンラインの場で、対面と同じことをそのまま画面に移すと、疲れやすく、話す人も偏りがちです。','画面越しでは、うなずきや目くばせが伝わりにくく、全員とずっと見つめ合っている状態になるためです。','そこで、小部屋に分ける、チャットで一斉に書く、投票で匿名にする、といったオンラインならではの道具を使って、全員が話せるように組み直します。'],
+like:'電話で道案内をするとき、指さしの代わりに「右手にコンビニが見えたら」と言葉を足すのに似ています。伝わる道が変わるので、伝え方も変えます。',
+tryit:['次のオンライン会議で、最初の質問を「チャットに書いて、せーので送ってください」にしてみてください','いつもより、誰の答えが多く出てきましたか？'],
+myth:[['カメラはオンのほうが、ちゃんと参加している','カメラをオンにした日のほうが疲れが強く、発言が減ったという実験があります。カメラは任意にし、話すときだけオンにする、などで十分です。'],['オンラインは対面の代わりにすぎない','遠くの人も参加できる、全員が同時に書ける、記録が残る、など、オンラインのほうが得意なこともあります。']],
+atx:'各ワークのページに「オンラインでは」の一行があり、「そのまま」「工夫して」「対面向き」の目安と、変えるところを書いています。',deep:'',read:[]});
+DEEP.online={bg:'コロナ禍の2020年以降、会議や研修の多くがビデオ会議に移りました。スタンフォード大学のベイレンソンは、ビデオ会議が疲れる理由を「非言語の過負荷」として整理しました。その後、カメラの使い方や、会場とオンラインが混ざるハイブリッド会議について、研究や実践の手引きが増えています。日本でも、ワークショップの実践者が、対面のプログラムをオンライン向けに組み直す工夫を共有してきました。',
+core:[['近い距離で見つめ合い続ける','話していない人も含めて、全員の顔が近くに見え続けるので、緊張が続く'],['自分の顔を見続ける','自分の映像がいつも見えていることが負担になる'],['動けない','カメラの枠に入っている必要があり、体の動きが減る'],['合図を大げさにしないと伝わらない','うなずきや目くばせが伝わりにくく、わざわざ大きく示す必要がある'],['道具で補う','小部屋（ブレイクアウト）、チャット、投票、共有ボード、リアクションを、ワークの目的に合わせて使い分ける'],['ハイブリッドでは、オンライン側が不利になりやすい','会場組とオンライン組に分かれやすい。会場の人も各自のPCで入る、オンラインの人を名前で呼ぶ、返事を長めに待つ、チャットを読み上げる係を置く']],
+ev:['ベイレンソンの4つの理由は、約1万人の調査で支持され、女性のほうが強く出ました（Fauville ほか 2023）','カメラのオンとオフを入れ替えた4週間の実験では、オンの日に疲れが強く、発言と関与が下がりました。新人と女性で強く出ました（Shockley ほか 2021）','Microsoft Research の手引きは、オンラインでの参加が、新人や少数派にとって特に不利になりやすいと述べています'],
+lim:['機能はプランや時期で変わります。Google Meet の小部屋・投票・Q&Aは、一部の有料プランだけで使えます','研究の多くは欧米の職場が対象で、日本の職場で同じ結果になるかは確かめられていません','カメラは明るさや色味を自動で直すので、光の見え方の比較は、画面越しでは当てになりません（仮説）'],
+refs:['Bailenson, J. N. (2021). Nonverbal overload: A theoretical argument for the causes of Zoom fatigue. Technology, Mind, and Behavior, 2(1).','Fauville, G., Luo, M., Queiroz, A. C. M., Lee, A., Bailenson, J. N., & Hancock, J. (2023). Video-conferencing usage dynamics and nonverbal mechanisms exacerbate Zoom Fatigue, particularly for women. Computers in Human Behavior Reports, 10.','Shockley, K. M., Gabriel, A. S., Robertson, D., Rosen, C. C., Chawla, N., Ganster, M. L., & Ezerins, M. E. (2021). The fatiguing effects of camera use in virtual meetings: A within-person field experiment. Journal of Applied Psychology, 106(8), 1137–1155.','Rintel, S., Sellen, A., Jaffe, S., Hecht, B., Tang, J., Inkpen, K., & Buxton, B. Hybrid meetings guide. Microsoft Research.','小田裕和（ミミクリデザイン）へのインタビュー「オンラインワークショップ」MarkeZine（2020年）','Google Meet ヘルプ「ビデオ会議で共同作業を行うためのヒント」「Premium Meet features」、Zoom「Breakout rooms」（2026年12月に確認）']};
+{const g=TMAP.find(x=>x[0]==='meet2');if(g&&!g[3].includes('online')){const i=g[3].indexOf('wsdesign');g[3].splice(i+1,0,'online')}}
+['mid','mgr','p-team','p-idea'].forEach(id=>{const c=COURSE.find(x=>x.id===id);if(c&&!c.th.includes('online'))c.th.push('online')});
+/* ワークのページ：オンラインでは */
+{const rb=render;render=function(){rb();if(st.view!=='work'||mode!=='play')return;const o=ONL[cur];if(!o||stage.querySelector('.onl'))return;
+ const html=`<p class="onl onl-${o[0]}"><span class="onlt">オンライン：${ONLV[o[0]][0]}</span>${o[1]}　<button class="linkbtn" data-theory="online">オンラインの場について</button></p>`;
+ const anchor=stage.querySelector('details.fac')||stage.querySelector('.what');if(anchor)anchor.insertAdjacentHTML('afterend',html);else{const h2=stage.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html)}}}
+/* 理論ページ：道具の表と、ワークの目安一覧 */
+{const tb=theory;theory=function(id){tb(id);if(id!=='online')return;
+ const n=[...stage.querySelectorAll('.note')].find(p=>/ワークはありません/.test(p.textContent));if(n)n.textContent='特定のワークではなく、すべてのワークをオンラインで行うときの補足です。下に、ワークごとの目安があります。';
+ const h2=stage.querySelector('h2');if(h2)h2.insertAdjacentHTML('beforebegin','<p class="rdg">補足トピック</p>');
+ const tools=[['小部屋（ブレイクアウト）','あり。時間が来たら全員を戻すタイマー、全部屋への一斉メッセージ、参加者が部屋を選ぶ設定','最大100室。カレンダーで事前に割り当て、シャッフルも可。小部屋は録画できない','ペアや少人数の対話、1-2-4-All、ワールドカフェ'],['投票','投票とクイズ（順位づけ、自由記述など）','あり','最初の判断を匿名で、クイズ'],['ホワイトボード','Zoom Whiteboard','Jamboard は2024年末で終了。FigJam・Lucidspark・Miro と連携','付箋、KJ法、ブレスト、キャンバス'],['挙手・リアクション','あり','あり','🟢🟡🔴で返事、話す順番'],['映像を隠す','フォーカスモード（参加者どうしの映像を隠す）','―','ひとりで書く時間、疲れを減らす'],['AIのメモ','AI Companion（有料プラン）','Gemini の自動メモ。Docs に保存される','記録係の代わり。対応言語とプランは要確認']];
+ const lists=['a','b','c'].map(k=>{const ws=G.filter(w=>ONL[w.id]&&ONL[w.id][0]===k);return `<h4>${ONLV[k][1]}（${ws.length}本）</h4><div class="row">${ws.map(w=>`<button data-open="${w.id}">${w.name}</button>`).join('')}</div>`}).join('');
+ const html=`<section class="onlx"><h3>道具：Zoom と Google Meet</h3><p class="note">2026年12月時点の公式ヘルプで確認した内容です。Google Meet の小部屋・投票・Q&Aは、Business Standard 以上などの一部プランだけで使えます。社内のプランで使えるか、先に確かめてください。</p><div class="onlt2">${tools.map(r=>`<div class="onlc"><b>${r[0]}</b><dl><dt>Zoom</dt><dd>${r[1]}</dd><dt>Meet</dt><dd>${r[2]}</dd><dt>使い道</dt><dd>${r[3]}</dd></dl></div>`).join('')}</div>
+<h3>オンラインで効く進め方</h3><ul><li><b>チャットで一斉に出す</b>：答えを書いて「せーの」で送る。声の大きい人や、立場の上の人に引っぱられない</li><li><b>小部屋に入る前に残す</b>：問い・時間・役割・書く場所を、画面とチャットに。小部屋に入ると主会場の画面が見えなくなる</li><li><b>書く場所は1つに</b>：共有スライド・ボード・スプレッドシートのどれか。グループの枠だけでなく、一人ずつの枠を用意すると、場所の譲り合いが減る</li><li><b>進行役と技術係を分ける</b>：小部屋の割り当て、チャットの確認、困った人の手伝い</li><li><b>短く区切る</b>：1つの活動を短く。カメラは任意にし、ひとりで書く時間はオフでよい</li><li><b>前後に回す</b>：資料やひとりのワークは事前に、記録は事後に。全員が同時でなくてよい部分は、別の時間に</li><li><b>手と目を使う</b>：紙に描いてカメラに見せる、手元のあかりを映す、事前に物を送る</li></ul>
+<h3>ワークごとの目安</h3><p class="note">各ワークのページにも「オンラインでは」の一行があります。</p>${lists}</section>`;
+ const nx=stage.querySelector('.rdnext');if(nx)nx.insertAdjacentHTML('beforebegin',html);else stage.insertAdjacentHTML('beforeend',html)}}
+/* 一覧の札 */
+{const hb=home;home=function(){hb();stage.querySelectorAll('[data-theory="online"] .tag').forEach(t=>{if(t.textContent==='理論')t.textContent='補足トピック'})}}
+{const css=document.createElement('style');css.textContent=`.onl{margin:0 0 14px;padding:9px 12px;border-radius:10px;background:var(--card);border-left:5px solid #3b6fb6;line-height:1.7;font-size:15px}.onl-b{border-left-color:var(--amber)}.onl-c{border-left-color:#8a8a8a}.onlt{display:inline-block;font-weight:700;font-size:13px;margin-right:8px;padding:1px 8px;border-radius:999px;background:light-dark(#e6eef9,#1e2a3d);color:light-dark(#2b5797,#9cc0f2)}.onl-b .onlt{background:light-dark(#fff1d6,#3a2d12);color:light-dark(#8a5a00,#f2c46b)}.onl-c .onlt{background:light-dark(#eee,#333);color:light-dark(#555,#ccc)}.onl .linkbtn{font-size:13px}.onlx{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}.onlx h4{margin:14px 0 6px;font-size:15px}.onlx ul{padding-left:1.2em;line-height:1.8}.onlt2{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.onlc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.onlc b{display:block;margin-bottom:4px}.onlc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px;line-height:1.6}.onlc dt{color:var(--sub);font-weight:700}.onlc dd{margin:0}.onltbl{overflow-x:auto}.onltbl table{border-collapse:collapse;font-size:13.5px;min-width:560px}.onltbl th,.onltbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.onltbl thead th{background:var(--card)}`;document.head.appendChild(css)}
 
 /* タイマー */
 {let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
