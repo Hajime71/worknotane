@@ -35,7 +35,7 @@ header .ver{font-size:13px;opacity:.85}
 <header class="band" style="padding-block:clamp(18px,2.5vw,32px)"><div class="wrap hdr">
 <div><button class="home" data-home><h1>ワークのタネ</h1></button>
 <p style="margin:0">研修・会議・面談・ひとりの時間に使える、ワークの道具箱（社内試作版）</p></div>
-<span class="ver">版 0.39（2026-12-16）</span>
+<span class="ver">版 0.42（2026-12-16）</span>
 </div></header>
 
 <style>
@@ -244,7 +244,7 @@ button:disabled{opacity:.4;cursor:default}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 </style>
 <footer class="band"><div class="wrap">
-版 0.39（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
+版 0.42（2026-12-16）。最新版は、共有されたURLで開いてください。<br>カードに書かれた言葉・お題・プロンプトは、この試作用に書いたものです。元の製品やゲームのカードとは異なります。元の手法はそれぞれの作者・発行元のものです。
 </div></footer>
 
 <script>
@@ -3881,6 +3881,120 @@ ONL.rpmake=['a','共有ドキュメントで一緒に書く。ためしに回す
 WHAT.rpmake='練習したい場面を1つ選び、共通の状況、役、その役だけが知っている秘密、見る役のポイント、答え合わせを書いて、ロールプレイにします。つくる過程で、その場面で何が大事かを考えること自体が練習になります。迷ったら「お題を引く」で、場所・相手・困りごとの組み合わせを出せます。';
 ['mid','mgr','p-grow'].forEach(cid=>{const c=COURSE.find(x=>x.id===cid);if(!c)return;const s=JSON.stringify(c.steps||[]);if(s.includes('rpmake'))return;if(c.steps&&c.steps.length){c.steps[c.steps.length-1][2].push(['w','rpmake','練習したい場面を、ロールプレイにします。'])}});
 {const css=document.createElement('style');css.textContent=`.scpick{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.scpick .row{margin:6px 0 4px;flex-wrap:wrap}.scpick button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.scpick .note{margin:4px 0 0}.rpd{font-size:18px;line-height:1.7;background:var(--card);border-radius:10px;padding:10px 14px;margin:6px 0}.rpd b{color:var(--red)}details.rptips{margin-top:10px}details.rptips dt::before{content:''}`;document.head.appendChild(css)}
+
+/* v0.40 「もうやっていること」に名前をつける */
+{const eb=entry;entry=function(){eb();const p=stage.querySelector('.about p');if(p&&!/名前がつく/.test(p.textContent))p.insertAdjacentHTML('beforeend','<br>ふだん自然にやっていることにも、名前をつけて載せています。名前がつくと、人に教えやすくなります。')}}
+{const tb=theory;theory=function(id){tb(id);if(stage.querySelector('.already'))return;
+ const html=`<section class="already"><h3>もう、やっていませんか？</h3><ol><li>この考え方に近いことを、ふだん自然にやっていませんか？</li><li>やっているなら、それを誰かに教えたことはありますか？ 新人に説明するとしたら、どう言いますか？</li><li>いつもできていますか？ うまくいかなかったのは、どんなときでしたか？</li></ol><p class="note">言葉にして人に渡すときは、ワーク「<button class="linkbtn" data-open="tacit">自分の技を手順にする</button>」や「<button class="linkbtn" data-open="rpmake">ロールプレイをつくる</button>」が使えます。</p></section>`;
+ const t=stage.querySelector('section.tryit');if(t)t.insertAdjacentHTML('afterend',html);else{const n=stage.querySelector('.rdnext');if(n)n.insertAdjacentHTML('beforebegin',html);else stage.insertAdjacentHTML('beforeend',html)}}}
+{const css=document.createElement('style');css.textContent=`.already{background:var(--card);border-radius:16px;padding:14px 20px;margin:14px 0}.already ol{margin:0;padding-left:1.3em}.already li{margin:4px 0;line-height:1.7}.already h3{margin-top:0}`;document.head.appendChild(css)}
+
+/* v0.40 ピンときた1つを試す（迷ったら3枚引く・件数を前に出さない） */
+const pickW=()=>{const a=G.filter(g=>WHAT[g.id]);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,3)};
+const draw3=()=>pickW().map(g=>`<button class="wcard p3" data-open="${g.id}"><b>${g.name}</b><small>${g.sub||''}</small><small class="not">${g.time||''}${g.people?'・'+g.people:''}</small></button>`).join('');
+{const eb=entry;entry=function(){eb();const ab=stage.querySelector('.about');if(ab&&!ab.querySelector('.p3box')){
+  ab.insertAdjacentHTML('beforeend',`<p class="p3lead"><b>全部読まなくて大丈夫です。</b>ピンときた1つを、次の場で試してみてください。</p><div class="p3box"><button class="go" id="p3go">迷ったら、3枚引いてみる</button><div class="cards p3cards" id="p3cards" hidden></div></div>`)}
+ stage.querySelectorAll('.path p').forEach(p=>{p.innerHTML=p.innerHTML.replace(/ワーク\d+件、理論\d+件。/,'').replace(/ワークの裏にある理論\d+件を、/,'ワークの裏にある理論を、')})}}
+document.addEventListener('click',e=>{const b=e.target.closest('#p3go');if(!b)return;const c=stage.querySelector('#p3cards');if(!c)return;c.innerHTML=draw3();c.hidden=false;b.textContent='ほかの3枚を引く';e.stopPropagation()},true);
+{const css=document.createElement('style');css.textContent=`.p3lead{margin:8px 0 6px}.about .p3lead b{display:inline}.p3box{margin-top:6px}.p3cards{margin-top:10px}.wcard.p3 b{font-size:16px}`;document.head.appendChild(css)}
+
+/* v0.41 切り出しの一言／ひとりで試せる入口 */
+const KIRI={
+pp:'見積もりの数字がばらつくので、今日は全員で一斉に出してみませんか。5分で終わります',
+dp:'この仕事を誰がどこまで決めるか、一度そろえておきたいです。数字のカードで、5分だけ出し合わせてください',
+mm:'今度の役割の変化で、何が気になっているかを聞きたくて。カードを並べるだけなので、気楽にやってみてください',
+ito:'始める前に5分だけ、頭をほぐすゲームをさせてください',
+val:'チームで大事にしたいことを、言葉にしておきたいです。カードから5つ選ぶだけです',
+os:'いつもの案から一歩出たいので、カードを1枚引いて、それに合わせて考えてみませんか',
+ho:'誰が悪いかではなく、どこで見え方がずれたかを見たいので、両方の見え方を並べてみませんか',
+rep:'今回うまくいった理由を、次も使えるように取り出しておきたいです。15分ください',
+aar:'次に生かしたいので、15分だけ、狙いと実際を並べて振り返らせてください',
+w3:'感想で終わらせずに、次に何をするかまで決めたいです。3つの問いで10分だけ話しませんか',
+pm:'始める前に、わざと「失敗した」と想像してみたいです。言いにくいことほど出してください',
+lt:'もし条件が1つ変わったら、この案はどうなるか、試しに考えてみませんか',
+jcs:'どんな仕事に惹かれるかを知りたいので、カードを分けてきてもらえますか。正解はありません',
+one24:'全員の考えを聞きたいので、最初の1分は、黙って書く時間にさせてください',
+kpt:'次も同じことで困らないように、20分だけ、続けること・困ったこと・次に試すことを出しませんか',
+listen:'聴く練習をしたいです。3人で、話す・聴く・見る役を回してみませんか',
+role:'〇〇さんの働き方から学びたくて、30分だけお話を聞かせてもらえませんか',
+grow:'今日は、私が答えを言うより、〇〇さんの考えを聞く時間にしたいです',
+scale:'今の感じを10点満点で言うと、何点くらいですか？ 点数より、その理由を聞きたくて',
+joy:'自分が部下だったときに、嬉しかったことと嫌だったことを思い出すところから始めませんか',
+amo:'うまくいかない理由を、人のせいにせずに、3つに分けて見てみたいです',
+itc:'変えたいのに変わらないことを、自分を責めずに整理する時間を、15分とってみます',
+ll:'これまでの浮き沈みを、1本の線にしてみませんか。話すのは、話せるところだけで大丈夫です',
+wcm:'やらなきゃいけないこと、できること、やりたいことの重なりを、一緒に見てみませんか',
+luck:'今の仕事につながった「たまたま」を、思い出してみませんか',
+jcraft:'仕事の中身はそのままで、やり方や見方を少し変えられないか、考えてみませんか',
+s4:'変化の前に、使える備えを4つの面から書き出しておきませんか',
+vts:'この写真に正解はないので、感じたことを、どこを見てそう思ったかと一緒に言ってみてください',
+three:'この案を、来場者・運営・近所の3つの立場から見てみませんか',
+close:'引き渡しの前に、施主の立場で、閉館まで一度やってみませんか',
+sbi:'伝える前に、自分の言葉が何を見て言ったものか、書き直してみたいです',
+thanks:'最近助けてもらった人に、短い手紙を書いてみませんか。渡すかどうかは、あとで決めていいです',
+need:'お互いのチームにお願いしたいことを、一度テーブルに出しませんか。返事は「条件付き」でも大丈夫です',
+bound:'どこまで任せていいかを、この機会にそろえておきたいです',
+jitest:'引き継ぎ書がちゃんと伝わるか、私は口を出さずに見ているので、これだけで操作してみてもらえますか',
+draw:'図面からどう見えるかを予想して、現場の写真で答え合わせしてみませんか',
+bmc:'このアイデアを、9つの欄に一度並べてみませんか。空いた欄が、次に考えることです',
+scen:'5年後を当てるのではなく、4つの未来で考えてみませんか',
+bw635:'声を出さずに、紙を回して案を足していく方法を試してみたいです。発言が苦手でも大丈夫です',
+bs:'今日の15分は、決めないで出すだけの時間にさせてください',
+kj:'出た意見を、先に分類を決めずに、近いもので集めてみませんか',
+osb:'この案を、9つの問いで変えてみたいです。ひとりで10分でできます',
+atcase:'正解のない場面を1つ読んで、自分ならどうするかを話してみませんか',
+casew:'あのとき迷った場面を、次の人の教材にしたいです。結末は書かずに残してみます',
+ngo:'交渉の練習に、役のカードを使ったゲームをしてみませんか。勝ち負けではありません',
+hp:'チームでの決め方を体験するゲームを、20分だけやってみませんか',
+map:'誰に何を聞けばいいか、一度地図にしてみませんか。あとで先輩にも見てもらいましょう',
+fail:'失敗の報告を練習しておきたいです。役のカードを使って、2人で5分ずつやってみませんか',
+lightq:'光の感覚を、クイズで確かめてみませんか。間違えても大丈夫です',
+client:'施主説明の練習を、役のカードでやってみませんか。本番より気楽に失敗できます',
+stretch:'これまでの背伸びした経験を書き出して、次にほしい経験を一緒に考えたいです',
+teach:'教え方を練習したいので、〇〇の設定を、4つの段階で教えさせてもらえますか',
+tacit:'〇〇さんのやり方を、ほかの人にも渡せるように、手順にさせてもらえませんか',
+charter:'立ち上げの最初に、チームの約束を30分で決めておきませんか',
+trans:'会社の方針を、うちのチームの言葉にしてみたいです',
+eval:'面談の練習を、役のカードを使って3人でしてみませんか',
+assign:'仕事の割り振り方を、架空のチームで比べてみませんか。自分のくせが見えます',
+ambiw:'今の仕事と、新しく探していることの割合を、一度地図にしてみませんか',
+jtbd:'何を売るかより、相手が何を片づけたいのかを、聞きに行きたいです',
+vpc:'相手の悩みと、こちらの打ち手が本当につながっているか、線を引いてみませんか',
+effect:'大きな計画の前に、今の手持ちで始められることを探してみませんか',
+hypo:'このアイデアの、一番危ない思い込みはどれか、先に確かめておきたいです',
+kill:'始める前に、やめる条件を決めておきませんか。そのほうが思い切って試せます',
+story:'説明の代わりに、6コマの紙芝居で見せてみたいです。絵は下手で大丈夫です',
+karuta:'名前と顔を覚えるのに、カルタを作って遊んでみませんか',
+yoru:'帰りに少しだけ、街の光を見ながら歩いてみませんか',
+yesand:'最初の10分だけ、「でも」を使わずに話してみたいです',
+wcafew:'結論は出さなくていいので、テーブルを移りながら話をつないでいく場にさせてください',
+sjun:'社員カードで、少しゲームをしてみませんか。お互いのことを知るきっかけになります',
+spair:'社員カードで神経衰弱をしてみませんか。めくった2人のつながりを話すゲームです',
+stsunagi:'社員カードを、つながりのある人同士で並べていくゲームをしてみませんか',
+skyori:'この場面で頼りになる人を、カードで置いてみませんか',
+spoker:'社員カードで、場面に合うチームを組むゲームをしてみませんか',
+rpmake:'自分たちの仕事に合ったロールプレイを、一緒につくってみませんか'
+};
+{const rb=render;render=function(){rb();if(st.view!=='work'||mode!=='play')return;const k=KIRI[cur];if(!k||stage.querySelector('.kiri'))return;
+ const html=`<div class="kiri"><span class="kirit">切り出しの一言（例）</span><p>「${k}」</p></div>`;
+ const w=stage.querySelector('.what');if(w)w.insertAdjacentHTML('afterend',html);else{const h2=stage.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html)}}}
+/* ひとりで試せる入口 */
+const SOLO=()=>G.filter(g=>g.modes.includes('self')&&/1人|ひとり/.test(g.people||'')).sort((a,b)=>a.min-b.min);
+{const eb=entry;entry=function(){eb();const box=stage.querySelector('.p3box');if(!box||box.querySelector('#solgo'))return;
+ box.querySelector('#p3go').insertAdjacentHTML('afterend',`<button id="solgo">まずひとりで試せるもの</button>`);
+ box.insertAdjacentHTML('beforeend',`<div id="solbox" hidden><p class="note">人を集めなくても、ひとりで、短い時間で試せるものです。</p><div class="cards p3cards">${SOLO().slice(0,8).map(g=>`<button class="wcard p3" data-open="${g.id}"><b>${g.name}</b><small>${g.sub||''}</small><small class="not">${g.time||''}</small></button>`).join('')}</div><p class="note"><button class="linkbtn" id="solall">ひとりで考えるワークを、すべて見る</button></p></div>`)}}
+document.addEventListener('click',e=>{if(e.target.closest('#solgo')){const b=stage.querySelector('#solbox');if(b){b.hidden=!b.hidden;const p=stage.querySelector('#p3cards');if(p&&!b.hidden)p.hidden=true}e.stopPropagation();return}
+ if(e.target.closest('#p3go')){const b=stage.querySelector('#solbox');if(b)b.hidden=true}
+ if(e.target.closest('#solall')){st.path='use';st.mode='self';st.view='home';render();e.stopPropagation()}},true);
+{const css=document.createElement('style');css.textContent=`.kiri{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--line)}.kiri p{margin:4px 0 0;line-height:1.8}.kirit{font-size:13px;font-weight:700;color:var(--sub)}.p3box{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.p3box>.p3cards,.p3box>#solbox{flex-basis:100%}#solbox .note{margin:6px 0}`;document.head.appendChild(css)}
+
+/* v0.42 ワークページ上部の枠を「はじめる前に」にまとめる */
+{const rb=render;render=function(){rb();if(st.view!=='work'||mode!=='play'||stage.querySelector('.prepbox'))return;
+ const parts=['.kiri','details.fac','p.onl','.fieldnote','p.savenote'].map(s=>stage.querySelector(s)).filter(Boolean);if(!parts.length)return;
+ const box=document.createElement('section');box.className='prepbox';box.innerHTML='<h3>はじめる前に</h3>';
+ const anchor=stage.querySelector('.what')||stage.querySelector('h2');anchor.insertAdjacentElement('afterend',box);
+ parts.forEach(p=>box.appendChild(p));}}
+{const css=document.createElement('style');css.textContent=`.prepbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 16px}.prepbox h3{margin:0 0 8px;font-size:16px}.prepbox .kiri{background:none;border:0;padding:0;margin:0 0 10px}.prepbox p.onl{background:none;border:0;padding:0;margin:0 0 10px;font-size:14.5px}.prepbox details.fac{margin:0 0 10px}.prepbox .fieldnote,.prepbox p.savenote{background:none;color:var(--sub);font-weight:400;font-size:13px;border:0;padding:0;margin:6px 0 0;line-height:1.6}`;document.head.appendChild(css)}
 
 /* タイマー */
 {let left=180,base=180,iv=null;const d=$('#tmd'),go=$('#tmgo'),box=$('#tm');
